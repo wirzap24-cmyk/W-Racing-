@@ -37,3 +37,49 @@ export function daysSince(s: string | null | undefined) {
 export function fillTemplate(body: string, vars: Record<string, string>) {
   return body.replace(/\{(\w+)\}/g, (_, k: string) => (vars[k] ?? '').trim() || '—');
 }
+
+// ---------- Échéances (dates locales YYYY-MM-DD) ----------
+const pad = (n: number) => String(n).padStart(2, '0');
+export const ymd = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+
+/** Date locale dans `days` jours, au format YYYY-MM-DD. */
+export function todayPlus(days: number) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return ymd(d);
+}
+
+export function parseYmd(s: string | null | undefined): Date | null {
+  if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  const [y, m, d] = s.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+/** "lun. 8 déc." */
+export function formatDay(s: string | null | undefined) {
+  const d = parseYmd(s);
+  return d ? d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }) : '';
+}
+
+/** Nombre de jours entre aujourd'hui et la date (négatif = dépassée). */
+export function daysUntil(s: string | null | undefined): number | null {
+  const d = parseYmd(s);
+  if (!d) return null;
+  const today = parseYmd(ymd(new Date()))!;
+  return Math.round((d.getTime() - today.getTime()) / 86400000);
+}
+
+export function deadlineLabel(s: string | null | undefined): { label: string; tone: 'red' | 'warning' | 'info' | 'mute' } | null {
+  const n = daysUntil(s);
+  if (n === null) return null;
+  if (n < 0) return { label: `En retard ${-n} j`, tone: 'red' };
+  if (n === 0) return { label: "Aujourd'hui", tone: 'red' };
+  if (n === 1) return { label: 'Demain', tone: 'warning' };
+  return { label: `J-${n}`, tone: n <= 3 ? 'warning' : 'info' };
+}
+
+/** "08/12/2026 14:30" à partir d'une date SQLite UTC. */
+export function dateTime(s: string | null | undefined) {
+  const d = sqlDate(s);
+  return d ? d.toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+}

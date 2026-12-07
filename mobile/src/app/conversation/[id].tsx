@@ -11,6 +11,7 @@ import {
   getConversation,
   getListing,
   listMessages,
+  listOrdersForConversation,
   listQuickReplies,
   saveClient,
   updateConversation,
@@ -41,12 +42,13 @@ export default function ConversationScreen() {
     async (db) => {
       const conv = await getConversation(db, Number(id));
       if (!conv) return null;
-      const [messages, quick, listing] = await Promise.all([
+      const [messages, quick, listing, orders] = await Promise.all([
         listMessages(db, conv.id),
         listQuickReplies(db),
         conv.listing_id ? getListing(db, conv.listing_id) : Promise.resolve(null),
+        listOrdersForConversation(db, conv.id),
       ]);
-      return { conv, messages, quick, listing };
+      return { conv, messages, quick, listing, orders };
     },
     [id],
   );
@@ -68,7 +70,7 @@ export default function ConversationScreen() {
   }, [nav, data?.conv]);
 
   if (!data) return <Screen>{null}</Screen>;
-  const { conv, messages, quick, listing } = data;
+  const { conv, messages, quick, listing, orders } = data;
 
   const listingCtx: ListingContext = listing
     ? { title: listing.title, price_eur: listing.price_cents / 100, description: listing.description, condition: listing.condition }
@@ -184,11 +186,24 @@ export default function ConversationScreen() {
           <Txt variant="h3" numberOfLines={1}>{listing ? listing.title : 'Associer une annonce'}</Txt>
         </Card>
         <ChipGroup label="Classer" options={STATUSES} value={conv.status} onChange={setStatus} labels={Object.fromEntries(STATUSES.map((s) => [s, CONVERSATION_STATUS[s].label]))} />
-        {conv.client_id ? (
-          <Button label="Voir la fiche client" icon="person-outline" variant="ghost" small onPress={() => router.push(`/client/${conv.client_id}`)} />
-        ) : (
-          <Button label="Créer une fiche client" icon="person-add-outline" variant="ghost" small onPress={createClient} />
-        )}
+        <Row>
+          {conv.client_id ? (
+            <Button label="Fiche client" icon="person-outline" variant="ghost" small style={{ flex: 1 }} onPress={() => router.push(`/client/${conv.client_id}`)} />
+          ) : (
+            <Button label="Créer fiche client" icon="person-add-outline" variant="ghost" small style={{ flex: 1 }} onPress={createClient} />
+          )}
+          {orders.length ? (
+            <Button label={`Commande #${orders[0].id}`} icon="receipt-outline" variant="secondary" small style={{ flex: 1 }} onPress={() => router.push(`/commande/${orders[0].id}`)} />
+          ) : (
+            <Button
+              label="Créer la commande"
+              icon="receipt-outline"
+              small
+              style={{ flex: 1 }}
+              onPress={() => router.push({ pathname: '/commande/[id]', params: { id: 'new', conversationId: String(conv.id) } })}
+            />
+          )}
+        </Row>
       </Card>
 
       {/* Résumé IA */}

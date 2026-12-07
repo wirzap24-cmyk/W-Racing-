@@ -5,7 +5,7 @@ import { Alert, View } from 'react-native';
 import { ListingPreview } from '../../components/ListingPreview';
 import { Badge, Button, Card, Field, FadeIn, Notice, Row, Screen, SectionTitle, Sheet, Txt } from '../../components/ui';
 import { LISTING_STATUS } from '../../constants';
-import { deleteListing, getListing, markListingPublished, markListingRefreshed, saveOrder, setListingStatus } from '../../db/repo';
+import { deleteListing, emptyOrder, getListing, markListingPublished, markListingRefreshed, saveOrder, setListingStatus } from '../../db/repo';
 import { daysSince, euros } from '../../lib/format';
 import { copy, getLbcLinks, isLbcAdUrl, listingClipboardText, openLbc } from '../../lib/leboncoin';
 import { savePhotosToGallery } from '../../lib/photos';
@@ -61,26 +61,28 @@ export default function ListingDetail() {
   };
 
   const markSold = () => {
-    Alert.alert('Annonce vendue', l.product_id ? 'Enregistrer la vente et retirer 1 pièce du stock ?' : 'Marquer cette annonce comme vendue ?', [
+    Alert.alert('Annonce vendue 🏁', 'Créer la commande pour suivre le paiement, la préparation et l\u2019envoi ?', [
       { text: 'Annuler', style: 'cancel' },
       {
-        text: 'Confirmer',
+        text: 'Vendue sans suivi',
         onPress: async () => {
           await setListingStatus(db, l.id, 'vendu');
-          if (l.product_id) {
-            await saveOrder(db, {
-              kind: 'commande',
-              client_id: null,
-              product_id: l.product_id,
-              title: `Vente Leboncoin – ${l.title}`,
-              quantity: 1,
-              price_cents: l.price_cents,
-              status: 'livree',
-              notes: l.lbc_url,
-            });
-          }
+          // Vente directe déjà conclue : enregistrée comme terminée (le stock lié est décrémenté).
+          await saveOrder(db, emptyOrder({
+            listing_id: l.id,
+            product_id: l.product_id,
+            title: l.title,
+            price_cents: l.price_cents,
+            status: 'livree',
+            payment: 'verse',
+            notes: l.lbc_url,
+          }));
           reload();
         },
+      },
+      {
+        text: 'Créer la commande',
+        onPress: () => router.push({ pathname: '/commande/[id]', params: { id: 'new', listingId: String(l.id) } }),
       },
     ]);
   };

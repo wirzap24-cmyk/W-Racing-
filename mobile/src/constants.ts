@@ -48,19 +48,95 @@ export type ConversationStatus = keyof typeof CONVERSATION_STATUS;
 
 export const ORDER_STATUS = {
   demande: { label: 'Demande', tone: 'info' },
-  a_preparer: { label: 'À préparer', tone: 'warning' },
+  attente_paiement: { label: 'Attente paiement', tone: 'warning' },
+  a_preparer: { label: 'À préparer', tone: 'red' },
   prete: { label: 'Prête', tone: 'info' },
   expediee: { label: 'Expédiée', tone: 'success' },
-  livree: { label: 'Livrée', tone: 'success' },
+  livree: { label: 'Terminée', tone: 'success' },
+  litige: { label: 'Litige', tone: 'red' },
   annulee: { label: 'Annulée', tone: 'mute' },
 } as const;
 export type OrderStatus = keyof typeof ORDER_STATUS;
+
+/** Statuts pour lesquels la commande reste « à traiter ». */
+export const OPEN_ORDER_STATUSES: OrderStatus[] = ['demande', 'attente_paiement', 'a_preparer', 'prete', 'litige'];
+/** Statuts qui comptent comme vente (stock décrémenté, chiffre d'affaires). */
+export const SOLD_ORDER_STATUSES: OrderStatus[] = ['expediee', 'livree'];
 
 export const ORDER_KINDS = {
   commande: 'Commande',
   demande: 'Demande particulière',
 } as const;
 export type OrderKind = keyof typeof ORDER_KINDS;
+
+/**
+ * Mode de vente d'une commande.
+ * - lbc_envoi : paiement sécurisé + envoi via Leboncoin (bordereau fourni par Leboncoin).
+ * - main_propre : remise en main propre (paiement en main propre ou paiement sécurisé Leboncoin).
+ * - direct : vente conclue via Leboncoin mais payée / expédiée hors Leboncoin.
+ */
+export const ORDER_CHANNELS = {
+  lbc_envoi: 'Envoi Leboncoin',
+  main_propre: 'Main propre',
+  direct: 'Envoi hors Leboncoin',
+} as const;
+export type OrderChannel = keyof typeof ORDER_CHANNELS;
+
+export const PAYMENT_STATUS = {
+  attente: { label: 'En attente', tone: 'warning' },
+  paye: { label: 'Payé (bloqué)', tone: 'info' },
+  verse: { label: 'Argent reçu', tone: 'success' },
+  rembourse: { label: 'Remboursé', tone: 'mute' },
+} as const;
+export type PaymentStatus = keyof typeof PAYMENT_STATUS;
+
+// Transporteurs courants. `track` : page de suivi publique ({n} = numéro de suivi), à vérifier si le transporteur la modifie.
+export const CARRIERS: { name: string; track: string }[] = [
+  { name: 'Mondial Relay', track: 'https://www.mondialrelay.fr/suivi-de-colis/' },
+  { name: 'Colissimo', track: 'https://www.laposte.fr/outils/suivre-vos-envois?code={n}' },
+  { name: 'Relais Colis', track: 'https://www.relaiscolis.com/suivi-de-colis/' },
+  { name: 'Chronopost', track: 'https://www.chronopost.fr/tracking-no-cms/suivi-page?listeNumerosLT={n}' },
+  { name: 'Lettre suivie', track: 'https://www.laposte.fr/outils/suivre-vos-envois?code={n}' },
+  { name: 'Autre', track: '' },
+];
+
+/** Étapes de préparation d'un colis (cochées dans la fiche commande). */
+export const PACKING_CHECKLIST: { key: string; label: string }[] = [
+  { key: 'piece', label: 'Pièce retrouvée et contrôlée' },
+  { key: 'photo', label: 'Photo de la pièce avant emballage' },
+  { key: 'emballage', label: 'Colis emballé et protégé' },
+  { key: 'bordereau', label: 'Bordereau imprimé et collé' },
+  { key: 'pesee', label: 'Poids vérifié' },
+];
+
+/** Messages pour l'acheteur. Variables : {client} {titre} {transporteur} {suivi} {date} */
+export const ORDER_MESSAGES: { key: string; label: string; body: string }[] = [
+  {
+    key: 'merci',
+    label: 'Remerciement',
+    body: 'Bonjour {client}, merci pour votre achat ! Votre commande « {titre} » est en préparation, elle sera expédiée au plus tard le {date}. – WR Racing',
+  },
+  {
+    key: 'expedie',
+    label: 'Colis expédié',
+    body: 'Bonjour {client}, votre colis « {titre} » vient de partir avec {transporteur}. Numéro de suivi : {suivi}. Merci pour votre confiance ! – WR Racing',
+  },
+  {
+    key: 'reception',
+    label: 'Confirmer réception',
+    body: 'Bonjour {client}, avez-vous bien reçu votre pièce « {titre} » ? Si tout est en ordre, pensez à confirmer la réception sur Leboncoin et à nous laisser un avis 🙏 – WR Racing',
+  },
+  {
+    key: 'rdv',
+    label: 'Rendez-vous',
+    body: 'Bonjour {client}, je vous confirme le rendez-vous pour la remise de « {titre} » le {date}. À bientôt ! – WR Racing',
+  },
+  {
+    key: 'retard',
+    label: 'Petit retard',
+    body: 'Bonjour {client}, petit contretemps : votre commande « {titre} » partira le {date}. Désolé pour l’attente, merci de votre compréhension. – WR Racing',
+  },
+];
 
 export const DEFAULT_QUICK_REPLIES: { label: string; body: string }[] = [
   { label: 'Disponible', body: 'Bonjour, oui la pièce est disponible.' },

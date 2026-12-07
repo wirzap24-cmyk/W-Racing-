@@ -5,7 +5,7 @@ import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { Alert } from 'react-native';
 import { Badge, Button, Field, ListItem, Row, Screen, SectionTitle } from '../../components/ui';
 import { CONVERSATION_STATUS, ORDER_STATUS } from '../../constants';
-import { Conversation, Order, deleteClient, getClient, saveClient } from '../../db/repo';
+import { Conversation, Order, deleteClient, getClient, listOrdersForClient, saveClient } from '../../db/repo';
 import { euros } from '../../lib/format';
 
 export default function ClientScreen() {
@@ -23,7 +23,7 @@ export default function ClientScreen() {
     if (isNew) return;
     const cid = Number(id);
     getClient(db, cid).then((c) => c && setF({ name: c.name, lbc_pseudo: c.lbc_pseudo, phone: c.phone, email: c.email, city: c.city, notes: c.notes }));
-    db.getAllAsync<Order>('SELECT * FROM orders WHERE client_id = ? ORDER BY updated_at DESC', cid).then(setOrders);
+    listOrdersForClient(db, cid).then(setOrders);
     db.getAllAsync<Conversation>('SELECT * FROM conversations WHERE client_id = ? ORDER BY last_message_at DESC', cid).then(setConvs);
   }, [db, id, isNew]);
 

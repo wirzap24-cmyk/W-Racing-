@@ -1,5 +1,5 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
-import type { ConversationStatus, ListingStatus, OrderKind, OrderStatus } from '../constants';
+import { SOLD_ORDER_STATUSES, type ConversationStatus, type ListingStatus, type OrderChannel, type OrderKind, type OrderStatus, type PaymentStatus } from '../constants';
 
 // ---------- Types ----------
 export type Product = {
@@ -73,15 +73,31 @@ export type Order = {
   kind: OrderKind;
   client_id: number | null;
   product_id: number | null;
+  listing_id: number | null;
+  conversation_id: number | null;
   title: string;
   quantity: number;
   price_cents: number;
+  shipping_cents: number;
   status: OrderStatus;
+  channel: OrderChannel;
+  payment: PaymentStatus;
+  carrier: string;
+  tracking: string;
+  /** Date limite d'envoi / de remise, format YYYY-MM-DD (heure locale). */
+  ship_by: string | null;
+  checklist: string[];
   stock_applied: number;
   notes: string;
+  paid_at: string | null;
+  shipped_at: string | null;
+  delivered_at: string | null;
   created_at: string;
   updated_at: string;
+  // Jointures
   client_name?: string | null;
+  listing_title?: string | null;
+  listing_photo?: string | null;
 };
 
 export type QuickReply = { id: number; label: string; body: string; position: number };
@@ -295,55 +311,174 @@ export async function addMessage(db: SQLiteDatabase, conversationId: number, dir
 }
 
 // ---------- Commandes / demandes ----------
-export async function listOrders(db: SQLiteDatabase, status?: OrderStatus | 'open') {
-  return db.getAllAsync<Order>(
-    `SELECT o.*, c.name AS client_name FROM orders o LEFT JOIN clients c ON c.id = o.client_id
-     WHERE (? IS NULL)
-        OR (? = 'open' AND o.status IN ('demande','a_preparer','prete'))
-        OR (o.status = ?)
-     ORDER BY CASE o.status WHEN 'a_preparer' THEN 0 WHEN 'demande' THEN 1 WHEN 'prete' THEN 2 ELSE 3 END, o.updated_at DESC`,
-    status ?? null, status ?? null, status ?? null,
+type OrderRow = Omit<Order, 'checklist' | 'listing_photo'> & { checklist: string; listing_photos?: string | null };
+const parseOrder = (r: OrderRow): Order => {
+  const { listing_photos, ...rest } = r;
+  return { ...rest, checklist: safeJson(r.checklist), listing_photo: listing_photos ? safeJson(listing_photos)[0] ?? null : null };
+};
+
+const ORDER_SELECT = `SELECT o.*, c.name AS client_name, l.title AS listing_title, l.photos AS listing_photos
+  FROM orders o
+  LEFT JOIN clients c ON c.id = o.client_id
+  LEFT JOIN listings l ON l.id = o.listing_id`;
+
+export type OrderFilter = 'all' | 'open' | 'transit' | 'done' | 'demandes' | 'annulees' | 'late';
+
+/**
+ * Liste des commandes. Tri : en retard / échéance la plus proche d'abord pour les commandes à traiter,
+ * plus récentes d'abord pour l'historique.
+ */
+export async function listOrders(db: SQLiteDatabase, filter: OrderFilter | OrderStatus = 'all', search = '') {
+  const q = `%${search.trim()}%`;
+  const where: Record<string, string> = {
+    all: '1=1',
+    open: `o.kind = 'commande' AND o.status IN ('attente_paiement','a_preparer','prete','litige')`,
+    late: `o.status IN ('attente_paiement','a_preparer','prete') AND o.ship_by IS NOT NULL AND o.ship_by < date('now','localtime')`,
+    transit: `o.status = 'expediee'`,
+    done: `o.status = 'livree'`,
+    demandes: `o.kind = 'demande' AND o.status NOT IN ('annulee','livree')`,
+    annulees: `o.status = 'annulee'`,
+  };
+  const cond = where[filter] ?? 'o.status = ?';
+  const params: (string | number)[] = where[filter] ? [] : [filter];
+  const rows = await db.getAllAsync<OrderRow>(
+    `${ORDER_SELECT}
+     WHERE ${cond}
+       AND (o.title LIKE ? OR IFNULL(c.name,'') LIKE ? OR IFNULL(c.lbc_pseudo,'') LIKE ? OR o.tracking LIKE ? OR o.notes LIKE ?)
+     ORDER BY
+       CASE o.status WHEN 'litige' THEN 0 WHEN 'a_preparer' THEN 1 WHEN 'prete' THEN 1 WHEN 'attente_paiement' THEN 2 WHEN 'demande' THEN 3 WHEN 'expediee' THEN 4 ELSE 5 END,
+       CASE WHEN o.status IN ('attente_paiement','a_preparer','prete') THEN IFNULL(o.ship_by, '9999') ELSE '9999' END,
+       o.updated_at DESC`,
+    ...params, q, q, q, q, q,
   );
+  return rows.map(parseOrder);
 }
-export const getOrder = (db: SQLiteDatabase, id: number) =>
-  db.getFirstAsync<Order>(
-    'SELECT o.*, c.name AS client_name FROM orders o LEFT JOIN clients c ON c.id = o.client_id WHERE o.id = ?',
-    id,
-  );
 
-const SOLD_STATUSES: OrderStatus[] = ['expediee', 'livree'];
+export async function getOrder(db: SQLiteDatabase, id: number) {
+  const r = await db.getFirstAsync<OrderRow>(`${ORDER_SELECT} WHERE o.id = ?`, id);
+  return r ? parseOrder(r) : null;
+}
 
-/** Enregistre une commande. Le stock du produit lié est décrémenté une seule fois, lorsqu'elle passe à « Expédiée » ou « Livrée ». */
-export async function saveOrder(
-  db: SQLiteDatabase,
-  o: Omit<Order, 'id' | 'created_at' | 'updated_at' | 'stock_applied' | 'client_name'> & { id?: number },
-) {
+export const listOrdersForClient = async (db: SQLiteDatabase, clientId: number) =>
+  (await db.getAllAsync<OrderRow>(`${ORDER_SELECT} WHERE o.client_id = ? ORDER BY o.updated_at DESC`, clientId)).map(parseOrder);
+
+export const listOrdersForConversation = async (db: SQLiteDatabase, conversationId: number) =>
+  (await db.getAllAsync<OrderRow>(`${ORDER_SELECT} WHERE o.conversation_id = ? ORDER BY o.updated_at DESC`, conversationId)).map(parseOrder);
+
+export type OrderInput = Omit<
+  Order,
+  'id' | 'created_at' | 'updated_at' | 'stock_applied' | 'client_name' | 'listing_title' | 'listing_photo' | 'paid_at' | 'shipped_at' | 'delivered_at'
+> & { id?: number };
+
+/** Valeurs par défaut d'une nouvelle commande. */
+export const emptyOrder = (patch: Partial<OrderInput> = {}): OrderInput => ({
+  kind: 'commande',
+  client_id: null,
+  product_id: null,
+  listing_id: null,
+  conversation_id: null,
+  title: '',
+  quantity: 1,
+  price_cents: 0,
+  shipping_cents: 0,
+  status: 'attente_paiement',
+  channel: 'lbc_envoi',
+  payment: 'attente',
+  carrier: '',
+  tracking: '',
+  ship_by: null,
+  checklist: [],
+  notes: '',
+  ...patch,
+});
+
+/**
+ * Enregistre une commande.
+ * - Horodate automatiquement paiement / envoi / fin.
+ * - Le stock de la pièce liée est décrémenté une seule fois, au passage à « Expédiée » ou « Terminée »,
+ *   et réintégré si la commande est ensuite annulée.
+ */
+export async function saveOrder(db: SQLiteDatabase, o: OrderInput) {
   let id = o.id;
+  const checklist = JSON.stringify(o.checklist);
   await db.withTransactionAsync(async () => {
+    const values = [
+      o.kind, o.client_id, o.product_id, o.listing_id, o.conversation_id, o.title, o.quantity, o.price_cents, o.shipping_cents,
+      o.status, o.channel, o.payment, o.carrier, o.tracking, o.ship_by, checklist, o.notes,
+    ];
     if (id) {
       await db.runAsync(
-        `UPDATE orders SET kind=?, client_id=?, product_id=?, title=?, quantity=?, price_cents=?, status=?, notes=?, updated_at=datetime('now') WHERE id=?`,
-        o.kind, o.client_id, o.product_id, o.title, o.quantity, o.price_cents, o.status, o.notes, id,
+        `UPDATE orders SET kind=?, client_id=?, product_id=?, listing_id=?, conversation_id=?, title=?, quantity=?, price_cents=?, shipping_cents=?,
+           status=?, channel=?, payment=?, carrier=?, tracking=?, ship_by=?, checklist=?, notes=?, updated_at=datetime('now') WHERE id=?`,
+        ...values, id,
       );
     } else {
       const r = await db.runAsync(
-        `INSERT INTO orders (kind, client_id, product_id, title, quantity, price_cents, status, notes) VALUES (?,?,?,?,?,?,?,?)`,
-        o.kind, o.client_id, o.product_id, o.title, o.quantity, o.price_cents, o.status, o.notes,
+        `INSERT INTO orders (kind, client_id, product_id, listing_id, conversation_id, title, quantity, price_cents, shipping_cents,
+           status, channel, payment, carrier, tracking, ship_by, checklist, notes) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+        ...values,
       );
       id = r.lastInsertRowId;
     }
+    // Horodatages des étapes (une seule fois)
+    await db.runAsync(
+      `UPDATE orders SET
+         paid_at = CASE WHEN paid_at IS NULL AND payment IN ('paye','verse') THEN datetime('now') ELSE paid_at END,
+         shipped_at = CASE WHEN shipped_at IS NULL AND status IN ('expediee','livree') AND channel <> 'main_propre' THEN datetime('now') ELSE shipped_at END,
+         delivered_at = CASE WHEN delivered_at IS NULL AND status = 'livree' THEN datetime('now') ELSE delivered_at END
+       WHERE id = ?`,
+      id!,
+    );
+    // Stock
     const cur = await db.getFirstAsync<{ stock_applied: number; product_id: number | null; quantity: number; status: OrderStatus }>(
       'SELECT stock_applied, product_id, quantity, status FROM orders WHERE id = ?',
       id!,
     );
-    if (cur && cur.product_id && !cur.stock_applied && SOLD_STATUSES.includes(cur.status)) {
+    if (cur?.product_id && !cur.stock_applied && SOLD_ORDER_STATUSES.includes(cur.status)) {
       await db.runAsync('UPDATE products SET stock = MAX(stock - ?, 0) WHERE id = ?', cur.quantity, cur.product_id);
       await db.runAsync('UPDATE orders SET stock_applied = 1 WHERE id = ?', id!);
+    } else if (cur?.product_id && cur.stock_applied && cur.status === 'annulee') {
+      await db.runAsync('UPDATE products SET stock = stock + ? WHERE id = ?', cur.quantity, cur.product_id);
+      await db.runAsync('UPDATE orders SET stock_applied = 0 WHERE id = ?', id!);
     }
   });
   return id!;
 }
-export const deleteOrder = (db: SQLiteDatabase, id: number) => db.runAsync('DELETE FROM orders WHERE id = ?', id);
+
+/** Supprime une commande et réintègre le stock s'il avait été décompté. */
+export async function deleteOrder(db: SQLiteDatabase, id: number) {
+  await db.withTransactionAsync(async () => {
+    const cur = await db.getFirstAsync<{ stock_applied: number; product_id: number | null; quantity: number }>(
+      'SELECT stock_applied, product_id, quantity FROM orders WHERE id = ?',
+      id,
+    );
+    if (cur?.product_id && cur.stock_applied) {
+      await db.runAsync('UPDATE products SET stock = stock + ? WHERE id = ?', cur.quantity, cur.product_id);
+    }
+    await db.runAsync('DELETE FROM orders WHERE id = ?', id);
+  });
+}
+
+export async function getOrderStats(db: SQLiteDatabase) {
+  const r = await db.getFirstAsync<{
+    to_ship: number; late: number; waiting_payment: number; transit: number; disputes: number; demandes: number;
+    month_sales: number; month_revenue: number; total_sales: number; total_revenue: number; money_pending: number;
+  }>(
+    `SELECT
+      (SELECT COUNT(*) FROM orders WHERE kind='commande' AND status IN ('a_preparer','prete')) AS to_ship,
+      (SELECT COUNT(*) FROM orders WHERE status IN ('attente_paiement','a_preparer','prete') AND ship_by IS NOT NULL AND ship_by < date('now','localtime')) AS late,
+      (SELECT COUNT(*) FROM orders WHERE kind='commande' AND status='attente_paiement') AS waiting_payment,
+      (SELECT COUNT(*) FROM orders WHERE status='expediee') AS transit,
+      (SELECT COUNT(*) FROM orders WHERE status='litige') AS disputes,
+      (SELECT COUNT(*) FROM orders WHERE kind='demande' AND status NOT IN ('annulee','livree')) AS demandes,
+      (SELECT COUNT(*) FROM orders WHERE kind='commande' AND status IN ('expediee','livree') AND strftime('%Y-%m', IFNULL(shipped_at, IFNULL(delivered_at, updated_at))) = strftime('%Y-%m','now')) AS month_sales,
+      (SELECT IFNULL(SUM(price_cents*quantity),0) FROM orders WHERE kind='commande' AND status IN ('expediee','livree') AND strftime('%Y-%m', IFNULL(shipped_at, IFNULL(delivered_at, updated_at))) = strftime('%Y-%m','now')) AS month_revenue,
+      (SELECT COUNT(*) FROM orders WHERE kind='commande' AND status IN ('expediee','livree')) AS total_sales,
+      (SELECT IFNULL(SUM(price_cents*quantity),0) FROM orders WHERE kind='commande' AND status IN ('expediee','livree')) AS total_revenue,
+      (SELECT IFNULL(SUM(price_cents*quantity),0) FROM orders WHERE kind='commande' AND payment='paye' AND status NOT IN ('annulee')) AS money_pending`,
+  );
+  return r!;
+}
 
 // ---------- Réponses rapides & modèles ----------
 export const listQuickReplies = (db: SQLiteDatabase) =>
@@ -385,10 +520,10 @@ export async function getDashboard(db: SQLiteDatabase, refreshDays: number) {
     one(`SELECT COUNT(*) n FROM conversations WHERE unread > 0`),
     one(`SELECT COUNT(*) n FROM conversations WHERE status IN ('interesse','negociation')`),
     one(
-      `SELECT (SELECT COUNT(*) FROM orders WHERE status IN ('expediee','livree') AND kind='commande' AND strftime('%Y-%m', updated_at) = strftime('%Y-%m','now'))
-            + (SELECT COUNT(*) FROM listings WHERE status='vendu' AND strftime('%Y-%m', updated_at) = strftime('%Y-%m','now')) AS n`,
+      `SELECT COUNT(*) AS n FROM orders WHERE kind='commande' AND status NOT IN ('annulee','demande')
+         AND strftime('%Y-%m', created_at) = strftime('%Y-%m','now')`,
     ),
-    one(`SELECT COUNT(*) n FROM orders WHERE status='a_preparer'`),
+    one(`SELECT COUNT(*) n FROM orders WHERE kind='commande' AND status IN ('a_preparer','prete')`),
     one(`SELECT COUNT(*) n FROM listings WHERE status IN ('brouillon','pret')`),
     one(`SELECT IFNULL(SUM(stock),0) n FROM products`),
     one(`SELECT IFNULL(SUM(quantity),0) n FROM orders WHERE status IN ('expediee','livree')`),
@@ -400,7 +535,11 @@ export async function getDashboard(db: SQLiteDatabase, refreshDays: number) {
     )
   ).map(parsePhotos<Listing>);
   const latest = (await listConversations(db)).slice(0, 5);
-  return { activeListings, unread, interested, salesMonth, ordersToPrepare, drafts, stockTotal, soldPieces, toRefresh, latest };
+  const urgentOrders = (await listOrders(db, 'open')).filter((o) => o.status !== 'attente_paiement').slice(0, 3);
+  const lateOrders = await one(
+    `SELECT COUNT(*) n FROM orders WHERE status IN ('attente_paiement','a_preparer','prete') AND ship_by IS NOT NULL AND ship_by < date('now','localtime')`,
+  );
+  return { activeListings, unread, interested, salesMonth, ordersToPrepare, lateOrders, urgentOrders, drafts, stockTotal, soldPieces, toRefresh, latest };
 }
 
 // ---------- Effacement ----------

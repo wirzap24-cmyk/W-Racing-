@@ -7,6 +7,7 @@ import { CONVERSATION_STATUS } from '../../constants';
 import { getDashboard, getSetting } from '../../db/repo';
 import { daysSince, relative } from '../../lib/format';
 import { useFocusData } from '../../lib/useData';
+import { OrderRow } from '../../components/OrderRow';
 import { colors } from '../../theme';
 
 export default function Dashboard() {
@@ -35,13 +36,30 @@ export default function Dashboard() {
         </View>
       </FadeIn>
 
+      {data && data.lateOrders > 0 ? (
+        <FadeIn delay={100}>
+          <Notice tone="red" icon="alarm" title={`${data.lateOrders} commande(s) en retard d'envoi`}>
+            Ouvrez l'onglet Commandes pour expédier ou prévenir l'acheteur.
+          </Notice>
+        </FadeIn>
+      ) : null}
+
+      {data?.urgentOrders.length ? (
+        <FadeIn delay={110} style={{ gap: 10 }}>
+          <SectionTitle action={{ label: 'Tout voir', onPress: () => router.push('/gestion') }}>Commandes à expédier</SectionTitle>
+          {data.urgentOrders.map((o) => (
+            <OrderRow key={o.id} o={o} />
+          ))}
+        </FadeIn>
+      ) : null}
+
       {data && (data.ordersToPrepare > 0 || data.drafts > 0) ? (
         <FadeIn delay={120}>
           <Row style={{ gap: 10 }}>
             {data.ordersToPrepare > 0 && (
               <Card style={{ flex: 1 }} onPress={() => router.push('/gestion')}>
                 <Txt variant="h2">{data.ordersToPrepare}</Txt>
-                <Txt variant="small" color={colors.textDim}>Commande(s) à préparer</Txt>
+                <Txt variant="small" color={colors.textDim}>Colis à préparer / expédier</Txt>
               </Card>
             )}
             {data.drafts > 0 && (

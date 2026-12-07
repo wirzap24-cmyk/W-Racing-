@@ -20,6 +20,7 @@ export default function Settings() {
   const [testing, setTesting] = useState(false);
   const [bio, setBio] = useState(false);
   const [refreshDays, setRefreshDays] = useState('7');
+  const [shipDays, setShipDays] = useState('3');
 
   useEffect(() => {
     getServerConfig().then((c) => {
@@ -28,6 +29,7 @@ export default function Settings() {
     });
     getBiometricLock().then(setBio);
     getSetting(db, 'refresh_days', '7').then(setRefreshDays);
+    getSetting(db, 'ship_days', '3').then(setShipDays);
   }, [db]);
 
   const saveServer = async () => {
@@ -82,6 +84,14 @@ export default function Settings() {
         value={refreshDays}
         onChangeText={setRefreshDays}
         onEndEditing={() => setSetting(db, 'refresh_days', String(Math.max(1, parseInt(refreshDays, 10) || 7)))}
+        keyboardType="number-pad"
+      />
+      <Field
+        label="Délai d'envoi par défaut d'une commande (jours)"
+        hint="Date limite proposée à la création d'une commande. Vérifiez le délai imposé par Leboncoin pour l'envoi sécurisé."
+        value={shipDays}
+        onChangeText={setShipDays}
+        onEndEditing={() => setSetting(db, 'ship_days', String(Math.max(0, parseInt(shipDays, 10) || 3)))}
         keyboardType="number-pad"
       />
 

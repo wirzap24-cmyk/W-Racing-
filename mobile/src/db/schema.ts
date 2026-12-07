@@ -6,7 +6,7 @@ import { DEFAULT_QUICK_REPLIES, DEFAULT_TEMPLATES } from '../constants';
 
 export const DB_NAME = 'wrracing.db';
 const DB_KEY_ID = 'wrracing_db_key';
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 
 function toHex(bytes: Uint8Array) {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
@@ -141,6 +141,27 @@ export async function initDatabase(db: SQLiteDatabase) {
         await db.runAsync('INSERT INTO templates (name, category, body) VALUES (?, ?, ?)', t.name, t.category, t.body);
       }
     });
+  }
+
+  if (version < 2) {
+    // v2 : suivi complet des commandes Leboncoin (mode de vente, paiement, envoi, échéance, préparation).
+    await db.execAsync(`
+      ALTER TABLE orders ADD COLUMN channel TEXT NOT NULL DEFAULT 'lbc_envoi';
+      ALTER TABLE orders ADD COLUMN payment TEXT NOT NULL DEFAULT 'attente';
+      ALTER TABLE orders ADD COLUMN carrier TEXT NOT NULL DEFAULT '';
+      ALTER TABLE orders ADD COLUMN tracking TEXT NOT NULL DEFAULT '';
+      ALTER TABLE orders ADD COLUMN shipping_cents INTEGER NOT NULL DEFAULT 0;
+      ALTER TABLE orders ADD COLUMN ship_by TEXT;
+      ALTER TABLE orders ADD COLUMN listing_id INTEGER REFERENCES listings(id) ON DELETE SET NULL;
+      ALTER TABLE orders ADD COLUMN conversation_id INTEGER REFERENCES conversations(id) ON DELETE SET NULL;
+      ALTER TABLE orders ADD COLUMN checklist TEXT NOT NULL DEFAULT '[]';
+      ALTER TABLE orders ADD COLUMN paid_at TEXT;
+      ALTER TABLE orders ADD COLUMN shipped_at TEXT;
+      ALTER TABLE orders ADD COLUMN delivered_at TEXT;
+      UPDATE orders SET payment = 'verse', delivered_at = updated_at WHERE status = 'livree';
+      UPDATE orders SET payment = 'paye', shipped_at = updated_at WHERE status = 'expediee';
+      CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status, ship_by);
+    `);
   }
 
   await db.execAsync(`PRAGMA user_version = ${SCHEMA_VERSION}`);

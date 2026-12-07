@@ -24,7 +24,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="annonces" options={{ title: 'Annonces', tabBarIcon: icon('pricetags-outline', 'pricetags') }} />
       <Tabs.Screen name="messages" options={{ title: 'Messages', tabBarIcon: icon('chatbubbles-outline', 'chatbubbles') }} />
       <Tabs.Screen name="catalogue" options={{ title: 'Catalogue', tabBarIcon: icon('cube-outline', 'cube') }} />
-      <Tabs.Screen name="gestion" options={{ title: 'Gestion', tabBarIcon: icon('briefcase-outline', 'briefcase') }} />
+      <Tabs.Screen name="gestion" options={{ title: 'Commandes', tabBarIcon: icon('receipt-outline', 'receipt') }} />
     </Tabs>
   );
 }
