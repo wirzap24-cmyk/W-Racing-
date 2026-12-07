@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WR Racing Commandes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atelier de course, direct et efficace, comme un tableau de bord de stand.
+   IDEA: la feuille de route du stand : chaque colis avance d'étape en étape jusqu'au drapeau.
+   PICTURE: l'outil lui-même : compteurs, liste des colis, fiche avec frise d'étapes.
+   COLOUR and TYPE: noir carbone, blanc, rouge WR #E10600 ; Barlow Condensed italique + Barlow.
+   LAYOUT: une colonne pour le téléphone, compteurs en haut, liste, fiche en panneau glissant. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#0b0b0c);--card:light-dark(#fff,#151517);--alt:light-dark(#ececea,#1e1e21);--line:light-dark(#dcdcd8,#2a2a2e);--ink:light-dark(#111,#f4f4f4);--dim:light-dark(#5d5d63,#a1a1aa);--red:#E10600;--ok:light-dark(#13803d,#22c55e);--warn:light-dark(#b45309,#f59e0b);--info:light-dark(#1d4ed8,#60a5fa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Barlow Condensed",Barlow,sans-serif;font-style:italic;font-weight:800;margin:0;line-height:1.05}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 120px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.logo{background:var(--red);color:#fff;padding:6px 12px;transform:skewX(-12deg);font:italic 800 22px "Barlow Condensed"}
+.logo span{display:inline-block;transform:skewX(12deg)}
+header h1{font-size:32px}
+.sync{margin-left:auto;font-size:13px;color:var(--dim);text-align:right}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left}
+.stat.on{background:var(--red);border-color:var(--red);color:#fff}
+.stat .num{font-size:34px}.stat small{display:block;font-size:13px;color:inherit;opacity:.8}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.alert{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--red);background:color-mix(in srgb,var(--red) 12%,transparent);font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 10px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;min-height:40px;font-weight:600;font-size:15px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip b{margin-left:6px;background:var(--red);color:#fff;border-radius:999px;padding:0 7px;font-size:13px}
+.search{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.list{display:grid;gap:10px;margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;text-align:left;width:100%}
+.row strong{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .sub{color:var(--dim);font-size:14px}
+.row .side{display:grid;gap:5px;justify-items:end}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.b-red{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.b-ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.b-warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.b-info{background:color-mix(in srgb,var(--info) 16%,transparent);color:var(--info)}
+.b-mute{background:var(--alt);color:var(--dim)}
+.empty{text-align:center;color:var(--dim);padding:40px 10px}
+.empty h2{color:var(--ink);font-size:26px;margin-bottom:6px}
+.fab{position:fixed;right:max(4vw,16px);bottom:20px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:0 22px;height:56px;font-weight:700;font-size:17px;box-shadow:0 10px 30px rgba(225,6,0,.35)}
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:5}
+.panel{position:fixed;inset:auto 0 0 0;max-height:92vh;overflow-y:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:18px max(4vw,16px) 40px;z-index:6;transform:translateY(105%);transition:transform .25s ease;max-width:760px;margin:0 auto}
+.open .veil{display:block}.open .panel{transform:none}
+@media(prefers-reduced-motion:reduce){.panel{transition:none}}
+.ph{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+.ph h2{font-size:28px;flex:1}
+.x{border:0;background:var(--alt);border-radius:999px;width:44px;height:44px;font-size:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 10px;font-size:13px;color:var(--dim);font-weight:700}
+.next{border-color:var(--red)}
+.next h3{color:var(--red)}
+.steps{display:flex;gap:6px;margin-top:12px}
+.steps div{flex:1;font-size:12px;font-weight:700;color:var(--dim)}
+.steps i{display:block;height:6px;border-radius:9px;background:var(--alt);margin-bottom:5px}
+.steps .d i{background:var(--ok)}.steps .d{color:var(--ok)}.steps .a i{background:var(--warn)}.steps .a{color:var(--ink)}
+.big{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:700;font-size:17px}
+.btn{min-height:44px;border:1px solid var(--line);background:var(--alt);border-radius:10px;padding:0 14px;font-weight:600}
+.btn.danger{color:var(--red)}.btn.sure{background:var(--red);color:#fff;border-color:var(--red)}
+.line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.check{display:flex;gap:12px;align-items:center;width:100%;min-height:44px;border:0;background:none;text-align:left;padding:4px 0}
+.check span{width:24px;height:24px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:#fff;font-weight:800}
+.check.on span{background:var(--ok);border-color:var(--ok)}.check.on{color:var(--dim);text-decoration:line-through}
+label{display:block;font-size:14px;font-weight:600;color:var(--dim);margin:10px 0 5px}
+input,select,textarea{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px 12px;font-size:16px}
+textarea{min-height:110px;resize:vertical}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:420px){.g3{grid-template-columns:1fr 1fr}}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:15px}.kv span:first-child{color:var(--dim)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+.note{font-size:13px;color:var(--dim)}
+.price{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><span>WR</span></div>
+    <h1>Commandes</h1>
+    <div class="sync" id="sync">Chargement…</div>
+  </header>
+  <div class="stats" id="stats"></div>
+  <div id="alert"></div>
+  <div class="chips" id="chips"></div>
+  <input class="search" id="q" type="search" placeholder="Rechercher : pièce, acheteur, n° de suivi…" aria-label="Rechercher">
+  <div class="list" id="list"></div>
+</div>
+<button class="fab" id="add">+ Commande</button>
+<div id="sheet"><div class="veil" id="veil"></div><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST = {attente:['Attente paiement','warn'],preparer:['À préparer','red'],prete:['Prête','info'],expediee:['Expédiée','ok'],terminee:['Terminée','ok'],litige:['Litige','red'],annulee:['Annulée','mute']};
+const PAY = {attente:['Paiement en attente','warn'],paye:['Payé (bloqué)','info'],verse:['Argent reçu','ok'],rembourse:['Remboursé','mute']};
+const CH = {lbc:'Envoi Leboncoin',main:'Main propre',direct:'Envoi hors Leboncoin'};
+const CARRIERS = [['Mondial Relay','https://www.mondialrelay.fr/suivi-de-colis/',0],['Colissimo','https://www.laposte.fr/outils/suivre-vos-envois?code=',1],['Relais Colis','https://www.relaiscolis.com/suivi-de-colis/',0],['Chronopost','https://www.chronopost.fr/tracking-no-cms/suivi-page?listeNumerosLT=',1],['Lettre suivie','https://www.laposte.fr/outils/suivre-vos-envois?code=',1],['Autre','',0]];
+const CHECK = [['piece','Pièce retrouvée et contrôlée'],['photo','Photo de la pièce avant emballage'],['emballage','Colis emballé et protégé'],['bordereau','Bordereau imprimé et collé'],['poids','Poids vérifié']];
+const MSG = [
+  ['merci','Remerciement','Bonjour {client}, merci pour votre achat ! Votre commande « {titre} » est en préparation, elle sera expédiée {date}. – WR Racing'],
+  ['expedie','Colis expédié','Bonjour {client}, votre colis « {titre} » vient de partir avec {transporteur}. Numéro de suivi : {suivi}. Merci pour votre confiance ! – WR Racing'],
+  ['reception','Confirmer réception','Bonjour {client}, avez-vous bien reçu votre pièce « {titre} » ? Si tout est en ordre, pensez à confirmer la réception sur Leboncoin et à nous laisser un avis 🙏 – WR Racing'],
+  ['rdv','Rendez-vous','Bonjour {client}, je vous confirme le rendez-vous pour la remise de « {titre} » {date}. À bientôt ! – WR Racing'],
+  ['retard','Petit retard','Bonjour {client}, petit contretemps : votre commande « {titre} » partira {date}. Désolé pour l’attente, merci de votre compréhension. – WR Racing']];
+const OPEN = ['attente','preparer','prete','litige'];
+const FILTERS = [['traiter','À traiter'],['retard','En retard'],['transit','En transit'],['terminees','Terminées'],['annulees','Annulées'],['toutes','Toutes']];
+
+let orders = [], filter = 'traiter', q = '', openId = null, msgKey = null, shipMode = false, armed = null, coll = null;
+
+// ---------- dates & montants ----------
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const plus = n => { const d = new Date(); d.setDate(d.getDate()+n); return ymd(d); };
+const parseD = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s||''); return m ? new Date(+m[1], m[2]-1, +m[3]) : null; };
+const until = s => { const d = parseD(s); return d ? Math.round((d - parseD(ymd(new Date())))/864e5) : null; };
+const day = s => { const d = parseD(s); return d ? d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}) : ''; };
+const stamp = s => s ? new Date(s).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '';
+const eur = c => (c/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:c%100?2:0});
+const cents = s => { const n = Number(String(s||'').replace(/[€\s]/g,'').replace(',','.')); return Number.isFinite(n) && n >= 0 ? Math.round(n*100) : null; };
+const toIn = c => c ? String(c/100).replace('.',',') : '';
+const total = o => (o.price||0)*(o.qty||1);
+const isLate = o => ['attente','preparer','prete'].includes(o.status) && o.shipBy && until(o.shipBy) < 0;
+function deadline(o){
+  if (!['attente','preparer','prete'].includes(o.status)) return null;
+  const n = until(o.shipBy); if (n === null) return null;
+  if (n < 0) return [`En retard ${-n} j`,'red'];
+  if (n === 0) return ["Aujourd'hui",'red'];
+  if (n === 1) return ['Demain','warn'];
+  return [`J-${n}`, n <= 3 ? 'warn' : 'info'];
+}
+const badge = (t,k) => `<span class="badge b-${k}">${esc(t)}</span>`;
+
+// ---------- stockage ----------
+const LS = 'wr-commandes';
+const loadLocal = () => { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch { return []; } };
+const saveLocal = () => { try { localStorage.setItem(LS, JSON.stringify(orders)); } catch {} };
+const queue = {};
+function persist(o){
+  o.updated = new Date().toISOString();
+  const i = orders.findIndex(x => x.id === o.id);
+  if (i < 0) orders.push(o); else orders[i] = o;
+  if (!coll) { saveLocal(); return; }
+  const { id, ...body } = o;
+  queue[id] = (queue[id] || Promise.resolve()).then(() => coll.doc(id).set(JSON.parse(JSON.stringify(body)))).catch(e => toast(e?.code === 'quota_exceeded' ? 'Stockage plein : supprimez d’anciennes commandes.' : 'Enregistrement impossible, réessayez.'));
+}
+function destroy(id){
+  orders = orders.filter(o => o.id !== id);
+  if (!coll) return saveLocal();
+  (queue[id] || Promise.resolve()).then(() => coll.doc(id).delete()).catch(() => toast('Suppression impossible.'));
+}
+async function connect(){
+  try {
+    const db = await window.claude?.use('db'), user = await window.claude?.use('user');
+    const uid = db && user ? await user.id() : null;
+    if (!db || !uid) throw 0;
+    coll = db.collection('data/users/' + uid);
+    const timer = setTimeout(() => $('#sync').textContent = 'Connexion lente…', 10000);
+    coll.onSnapshot(snap => {
+      clearTimeout(timer);
+      orders = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+      $('#sync').textContent = snap.metadata.fromCache ? 'Synchronisation…' : 'Enregistré en ligne ✓';
+      renderList();
+      if (openId && openId !== 'new' && !shipMode && !document.activeElement?.closest('#panel')) renderPanel();
+    }, () => { clearTimeout(timer); $('#sync').textContent = 'Hors ligne'; });
+  } catch {
+    coll = null; orders = loadLocal();
+    $('#sync').textContent = 'Sur cet appareil uniquement';
+    renderList();
+  }
+}
+
+// ---------- liste ----------
+function visible(){
+  const t = q.trim().toLowerCase();
+  const pick = { traiter: o => OPEN.includes(o.status), retard: isLate, transit: o => o.status === 'expediee', terminees: o => o.status === 'terminee', annulees: o => o.status === 'annulee', toutes: () => true }[filter];
+  const rank = { litige:0, preparer:1, prete:1, attente:2, expediee:3, terminee:4, annulee:5 };
+  return orders.filter(pick).filter(o => !t || [o.title,o.buyer,o.tracking,o.notes,'#'+o.num].join(' ').toLowerCase().includes(t))
+    .sort((a,b) => rank[a.status]-rank[b.status] || (OPEN.includes(a.status) ? String(a.shipBy||'9').localeCompare(String(b.shipBy||'9')) : 0) || String(b.updated).localeCompare(String(a.updated)));
+}
+function renderList(){
+  const now = ymd(new Date()).slice(0,7);
+  const toShip = orders.filter(o => ['preparer','prete'].includes(o.status)).length;
+  const late = orders.filter(isLate).length;
+  const transit = orders.filter(o => o.status === 'expediee').length;
+  const month = orders.filter(o => ['expediee','terminee'].includes(o.status) && (o.shippedAt || o.doneAt || o.created || '').slice(0,7) === now);
+  const pending = orders.filter(o => o.payment === 'paye' && o.status !== 'annulee').reduce((s,o) => s+total(o), 0);
+  $('#stats').innerHTML = [
+    ['traiter', toShip, 'Colis à expédier', 1], ['retard', late, 'En retard'], ['transit', transit, 'En transit'],
+    ['terminees', eur(month.reduce((s,o) => s+total(o), 0)), `Ventes du mois · ${month.length}`]
+  ].map(([f,v,l,on]) => `<button class="stat${on?' on':''}" data-f="${f}"><span class="num">${esc(v)}</span><small>${esc(l)}</small></button>`).join('');
+  $('#alert').innerHTML = (late ? `<div class="alert">⏰ ${late} commande(s) en retard d’envoi : expédiez ou prévenez l’acheteur (message « Petit retard »).</div>` : '') +
+    (pending ? `<p class="note">💶 ${eur(pending)} payés, en attente de confirmation de réception par l’acheteur.</p>` : '');
+  const counts = { traiter: orders.filter(o => OPEN.includes(o.status)).length, retard: late, transit };
+  $('#chips').innerHTML = FILTERS.map(([k,l]) => `<button class="chip${filter===k?' on':''}" data-f="${k}">${l}${counts[k]?`<b>${counts[k]}</b>`:''}</button>`).join('');
+  const rows = visible();
+  $('#list').innerHTML = rows.length ? rows.map(o => {
+    const dl = deadline(o), s = ST[o.status];
+    const det = o.status === 'expediee' ? [o.carrier,o.tracking].filter(Boolean).join(' · ') || 'Expédiée'
+      : OPEN.includes(o.status) && o.shipBy ? `${o.channel==='main'?'RDV':'Envoi avant'} ${day(o.shipBy)}` : CH[o.channel];
+    return `<button class="row" data-open="${esc(o.id)}"><div><strong>${esc(o.title)}</strong><div class="sub">${esc(o.buyer||'Acheteur ?')} · <span class="price">${eur(total(o))}</span></div><div class="sub">${esc(det)}</div></div>
+      <div class="side">${badge(s[0],s[1])}${dl ? badge(dl[0],dl[1]) : `<span class="note">#${esc(o.num)}</span>`}</div></button>`;
+  }).join('') : `<div class="empty"><h2>${filter==='traiter'?'Tout est à jour':'Rien ici'}</h2>Une vente sur Leboncoin ? Appuyez sur « + Commande » pour la suivre jusqu’à la livraison.</div>`;
+}
+
+// ---------- fiche ----------
+function nextStep(o){
+  const main = o.channel === 'main';
+  return {
+    attente: [o.channel==='lbc' ? 'Attendez la confirmation du paiement sécurisé dans Leboncoin.' : 'Attendez le paiement de l’acheteur.', 'Paiement reçu', 'pay'],
+    preparer: [main ? 'Préparez la pièce pour la remise.' : 'Préparez le colis avec la liste ci-dessous.', main ? 'Prête à remettre' : 'Colis prêt', 'ready'],
+    prete: main ? ['Remettez la pièce à l’acheteur.', 'Remise effectuée', 'handover'] : ['Déposez le colis, puis notez le transporteur et le numéro de suivi.', 'Marquer comme expédiée', 'ship'],
+    expediee: [o.channel==='lbc' ? 'Quand l’acheteur confirme la réception sur Leboncoin, l’argent arrive sur votre porte-monnaie.' : 'Attendez que l’acheteur confirme la réception.', 'Reçue par l’acheteur', 'received'],
+    litige: ['Réglez le litige dans la messagerie ou l’aide Leboncoin.', 'Litige réglé : terminer', 'resolve'],
+  }[o.status];
+}
+function steps(o){
+  const main = o.channel === 'main';
+  const names = main ? ['Paiement','Préparation','Remise'] : ['Paiement','Préparation','Envoi','Terminée'];
+  const idx = (main ? {attente:0,preparer:1,prete:2,terminee:3,litige:2} : {attente:0,preparer:1,prete:2,expediee:3,terminee:4,litige:3})[o.status] ?? 0;
+  return `<div class="steps">${names.map((n,i) => `<div class="${i<idx?'d':i===idx?'a':''}"><i></i>${n}</div>`).join('')}</div>`;
+}
+function message(o, key){
+  const t = MSG.find(m => m[0] === key)[2];
+  const vals = { client: (o.buyer||'').split(' ')[0], titre: o.title, transporteur: o.carrier || 'le transporteur', suivi: o.tracking || '(à compléter)', date: o.shipBy ? 'le ' + day(o.shipBy) : 'très rapidement' };
+  return t.replace(/\{(\w+)\}/g, (_,k) => vals[k] ?? '').replace('Bonjour ,','Bonjour,').replace(/\.\./g,'.');
+}
+function form(o){
+  const opt = (obj,v) => Object.entries(obj).map(([k,l]) => `<option value="${k}"${k===v?' selected':''}>${esc(Array.isArray(l)?l[0]:l)}</option>`).join('');
+  return `<label for="f-title">Pièce vendue</label><input id="f-title" value="${esc(o.title)}" placeholder="Ex. : Faisceau AM6 racing">
+  <label for="f-buyer">Acheteur (pseudo Leboncoin)</label><input id="f-buyer" value="${esc(o.buyer)}" placeholder="Ex. : Kevin_51" autocomplete="off">
+  <div class="g3"><div><label for="f-qty">Quantité</label><input id="f-qty" inputmode="numeric" value="${esc(o.qty||1)}"></div>
+  <div><label for="f-price">Prix (€)</label><input id="f-price" inputmode="decimal" value="${esc(toIn(o.price))}"></div>
+  <div><label for="f-port">Port payé (€)</label><input id="f-port" inputmode="decimal" value="${esc(toIn(o.port))}"></div></div>
+  <div class="g2"><div><label for="f-channel">Mode de vente</label><select id="f-channel">${opt(CH,o.channel)}</select></div>
+  <div><label for="f-pay">Paiement</label><select id="f-pay">${opt(PAY,o.payment)}</select></div></div>
+  <label for="f-status">Statut</label><select id="f-status">${opt(ST,o.status)}</select>
+  <label for="f-notes">Notes (point relais, demande du client…)</label><textarea id="f-notes">${esc(o.notes)}</textarea>
+  <p></p><button class="big" data-act="save">${openId==='new'?'Créer la commande':'Enregistrer'}</button>`;
+}
+function renderPanel(){
+  const p = $('#panel');
+  if (openId === 'new') {
+    p.innerHTML = `<div class="ph"><h2>Nouvelle commande</h2><button class="x" data-act="close" aria-label="Fermer">✕</button></div><div class="card">${form({qty:1,channel:'lbc',payment:'attente',status:'attente'})}</div>`;
+    return;
+  }
+  const o = orders.find(x => x.id === openId); if (!o) return close();
+  const s = ST[o.status], dl = deadline(o), nx = nextStep(o), main = o.channel === 'main';
+  const car = CARRIERS.find(c => c[0] === o.carrier);
+  const track = car && car[1] && o.tracking ? car[1] + (car[2] ? encodeURIComponent(o.tracking) : '') : '';
+  const sure = k => armed === k ? ' sure' : '';
+  p.innerHTML = `<div class="ph"><h2>${esc(o.title)}</h2><button class="x" data-act="close" aria-label="Fermer">✕</button></div>
+  <div class="card"><div class="line">${badge(s[0],s[1])}${badge(PAY[o.payment][0],PAY[o.payment][1])}${dl?badge(dl[0],dl[1]):''}<span class="num price" style="margin-left:auto;font-size:28px">${eur(total(o))}</span></div>
+    <div class="sub note" style="margin-top:6px">#${esc(o.num)} · ${esc(o.buyer||'Acheteur non renseigné')} · ${CH[o.channel]}${o.qty>1?` · ${o.qty} × ${eur(o.price)}`:''}</div>
+    ${o.status !== 'annulee' ? steps(o) : ''}</div>
+  ${nx ? `<div class="card next"><h3>Prochaine étape</h3><p style="margin:0 0 12px">${nx[0]}</p>
+    ${shipMode ? `<label>Transporteur</label><div class="line">${CARRIERS.map(c => `<button class="chip${o.carrier===c[0]?' on':''}" data-act="carrier" data-v="${esc(c[0])}">${c[0]}</button>`).join('')}</div>
+      <label for="ship-n">Numéro de suivi</label><input id="ship-n" value="${esc(o.tracking)}" autocapitalize="characters" placeholder="Ex. : 6A12345678901"><p></p>
+      <button class="big" data-act="shipok">Confirmer l’expédition</button>`
+    : `<button class="big" data-act="${nx[2]}">${nx[1]}</button>`}
+    ${o.status==='attente'&&o.channel==='lbc' ? `<p style="margin:10px 0 0"><a class="btn" href="https://www.leboncoin.fr/compte" target="_blank" rel="noopener">Ouvrir Leboncoin ↗</a></p>` : ''}</div>` : ''}
+  ${['attente','preparer','prete'].includes(o.status) ? `<div class="card"><h3>Préparation · ${(o.checklist||[]).length}/${CHECK.length - (main?2:0)}</h3>
+    ${CHECK.filter(c => !main || !['bordereau','poids'].includes(c[0])).map(([k,l]) => { const on = (o.checklist||[]).includes(k); return `<button class="check${on?' on':''}" data-act="check" data-v="${k}" role="checkbox" aria-checked="${on}"><span>${on?'✓':''}</span>${l}</button>`; }).join('')}
+    <h3 style="margin-top:14px">${main?'Date du rendez-vous':'Date limite d’envoi'} : ${o.shipBy ? esc(day(o.shipBy)) : 'aucune'}</h3>
+    <div class="line">${[["Aujourd'hui",0],['Demain',1],['+2 j',2],['+3 j',3],['+5 j',5],['+7 j',7]].map(([l,n]) => `<button class="chip${o.shipBy===plus(n)?' on':''}" data-act="due" data-v="${n}">${l}</button>`).join('')}<button class="chip" data-act="due" data-v="">Aucune</button></div></div>` : ''}
+  ${!main && ['expediee','terminee','litige'].includes(o.status) ? `<div class="card"><h3>Suivi du colis</h3><div class="kv"><span>Transporteur</span><span>${esc(o.carrier||'—')}</span></div>
+    <label for="trk">Numéro de suivi</label><input id="trk" value="${esc(o.tracking)}" autocapitalize="characters"><p></p>
+    <div class="line">${o.tracking?`<button class="btn" data-act="copy" data-v="${esc(o.tracking)}">Copier le numéro</button>`:''}${track?`<a class="btn" href="${esc(track)}" target="_blank" rel="noopener">Suivre le colis ↗</a>`:''}</div>
+    ${o.tracking && car && !car[2] && car[1] ? '<p class="note">Sur cette page, collez le numéro copié.</p>' : ''}</div>` : ''}
+  ${o.status !== 'annulee' ? `<div class="card"><h3>Message à l’acheteur</h3><div class="line">${MSG.filter(m => main ? m[0]!=='expedie' : m[0]!=='rdv').map(m => `<button class="chip${msgKey===m[0]?' on':''}" data-act="msg" data-v="${m[0]}">${m[1]}</button>`).join('')}</div>
+    ${msgKey ? `<label for="m-body">Message (modifiable)</label><textarea id="m-body">${esc(message(o,msgKey))}</textarea><p></p>
+      <div class="line"><button class="btn" data-act="copymsg">Copier le message</button><a class="btn" href="https://www.leboncoin.fr/messages" target="_blank" rel="noopener">Ouvrir la messagerie Leboncoin ↗</a></div>
+      <p class="note">Copiez, puis collez le message dans la conversation Leboncoin : rien n’est envoyé automatiquement.</p>` : ''}</div>` : ''}
+  <details class="card"><summary style="font-weight:700;cursor:pointer;min-height:30px">Modifier la commande</summary>${form(o)}</details>
+  <div class="card"><h3>Historique</h3><div class="kv"><span>Créée</span><span>${stamp(o.created)}</span></div>
+    ${o.paidAt?`<div class="kv"><span>Payée</span><span>${stamp(o.paidAt)}</span></div>`:''}${o.shippedAt?`<div class="kv"><span>Expédiée</span><span>${stamp(o.shippedAt)}</span></div>`:''}${o.doneAt?`<div class="kv"><span>Terminée</span><span>${stamp(o.doneAt)}</span></div>`:''}
+    ${o.notes?`<div class="kv"><span>Notes</span><span>${esc(o.notes)}</span></div>`:''}</div>
+  <div class="line">${['expediee','terminee'].includes(o.status)?`<button class="btn" data-act="litige">Signaler un litige</button>`:''}
+    ${!['terminee','annulee'].includes(o.status)?`<button class="btn danger${sure('cancel')}" data-act="cancel">${armed==='cancel'?'Confirmer l’annulation':'Annuler la commande'}</button>`:''}
+    <button class="btn danger${sure('delete')}" data-act="delete">${armed==='delete'?'Confirmer la suppression':'Supprimer'}</button></div>`;
+}
+function open(id){ openId = id; msgKey = null; shipMode = false; armed = null; renderPanel(); document.body.classList.add('open'); $('#panel').scrollTop = 0; }
+function close(){ openId = null; document.body.classList.remove('open'); renderList(); }
+let tt; function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2200); }
+async function copyText(t){ try { await navigator.clipboard.writeText(t); toast('Copié ✓'); } catch { toast('Copie refusée : sélectionnez le texte.'); } }
+
+function saveForm(){
+  const v = id => $('#panel #' + id)?.value ?? '';
+  const title = v('f-title').trim(), price = cents(v('f-price')), port = cents(v('f-port')), qty = parseInt(v('f-qty') || '1', 10);
+  if (!title) return toast('Indiquez la pièce vendue.');
+  if (price === null || port === null || !(qty >= 1)) return toast('Vérifiez le prix, le port et la quantité.');
+  const now = new Date().toISOString();
+  const base = openId === 'new'
+    ? { id: 'c' + Date.now().toString(36), num: Math.max(0, ...orders.map(o => o.num || 0)) + 1, created: now, checklist: [], carrier: '', tracking: '', shipBy: plus(3) }
+    : { ...orders.find(o => o.id === openId) };
+  const o = { ...base, title, buyer: v('f-buyer').trim(), qty, price, port, channel: v('f-channel'), payment: v('f-pay'), status: v('f-status'), notes: v('f-notes').trim() };
+  stampSteps(o, now); persist(o); toast('Enregistré ✓'); open(o.id); renderList();
+}
+function stampSteps(o, now){
+  if (!o.paidAt && ['paye','verse'].includes(o.payment)) o.paidAt = now;
+  if (!o.shippedAt && o.channel !== 'main' && ['expediee','terminee'].includes(o.status)) o.shippedAt = now;
+  if (!o.doneAt && o.status === 'terminee') o.doneAt = now;
+}
+function act(name, val){
+  const o0 = orders.find(o => o.id === openId);
+  const change = (patch, msg) => { const o = { ...o0, ...patch }; stampSteps(o, new Date().toISOString()); persist(o); shipMode = false; armed = null; if (msg !== undefined) msgKey = msg; renderPanel(); renderList(); };
+  if (name !== 'cancel' && name !== 'delete') armed = null;
+  switch (name) {
+    case 'close': return close();
+    case 'save': return saveForm();
+    case 'pay': return change({ status: 'preparer', payment: o0.channel === 'lbc' ? 'paye' : 'verse', shipBy: o0.shipBy || plus(3) }, 'merci');
+    case 'ready': return change({ status: 'prete' });
+    case 'ship': shipMode = true; return renderPanel();
+    case 'carrier': { const n = $('#ship-n')?.value; persist({ ...o0, carrier: val, tracking: n ?? o0.tracking }); return renderPanel(); }
+    case 'shipok': return change({ status: 'expediee', tracking: ($('#ship-n')?.value || '').trim(), payment: o0.payment === 'attente' ? 'paye' : o0.payment }, 'expedie');
+    case 'handover': return change({ status: 'terminee', payment: 'verse' });
+    case 'received': return change({ status: 'terminee', payment: 'verse' }, 'reception');
+    case 'resolve': return change({ status: 'terminee' });
+    case 'litige': return change({ status: 'litige' });
+    case 'check': { const c = o0.checklist || []; return change({ checklist: c.includes(val) ? c.filter(k => k !== val) : [...c, val] }); }
+    case 'due': return change({ shipBy: val === '' ? null : plus(+val) });
+    case 'msg': msgKey = msgKey === val ? null : val; return renderPanel();
+    case 'copymsg': return copyText($('#m-body').value);
+    case 'copy': return copyText(val);
+    case 'cancel': if (armed !== 'cancel') { armed = 'cancel'; return renderPanel(); } return change({ status: 'annulee', payment: o0.payment === 'attente' ? 'attente' : 'rembourse' });
+    case 'delete': if (armed !== 'delete') { armed = 'delete'; return renderPanel(); } destroy(openId); toast('Commande supprimée'); return close();
+  }
+}
+
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-f]'); if (f) { filter = f.dataset.f; return renderList(); }
+  const r = e.target.closest('[data-open]'); if (r) return open(r.dataset.open);
+  const a = e.target.closest('[data-act]'); if (a) return act(a.dataset.act, a.dataset.v);
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'trk') { const o = orders.find(x => x.id === openId); if (o) { persist({ ...o, tracking: e.target.value.trim() }); renderPanel(); toast('Numéro enregistré ✓'); } }
+});
+$('#q').addEventListener('input', e => { q = e.target.value; renderList(); });
+$('#add').addEventListener('click', () => open('new'));
+$('#veil').addEventListener('click', close);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && openId) close(); });
+orders = loadLocal(); renderList(); connect();
+}
+</script>
+</body>
+</html>
