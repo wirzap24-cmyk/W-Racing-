@@ -1,0 +1,67 @@
+{
+  "expo": {
+    "name": "WR Racing Manager",
+    "slug": "wr-racing-lbc-manager",
+    "scheme": "wrracing",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0A0A0B",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0A0A0B"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "fr.wrracing.manager",
+      "infoPlist": {
+        "NSCameraUsageDescription": "WR Racing Manager utilise l'appareil photo pour photographier vos pièces.",
+        "NSPhotoLibraryUsageDescription": "WR Racing Manager accède à vos photos pour illustrer vos annonces.",
+        "NSPhotoLibraryAddUsageDescription": "WR Racing Manager enregistre les photos de l'annonce dans votre galerie pour les ajouter sur Leboncoin.",
+        "NSFaceIDUsageDescription": "Face ID protège l'accès aux données clients de WR Racing.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "fr.wrracing.manager",
+      "adaptiveIcon": {
+        "backgroundColor": "#0A0A0B",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "allowBackup": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-sqlite", { "useSQLCipher": true }],
+      "expo-secure-store",
+      "expo-sharing",
+      "expo-local-authentication",
+      "expo-notifications",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "WR Racing Manager accède à vos photos pour illustrer vos annonces.",
+          "cameraPermission": "WR Racing Manager utilise l'appareil photo pour photographier vos pièces."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "savePhotosPermission": "WR Racing Manager enregistre les photos de l'annonce dans votre galerie pour les ajouter sur Leboncoin.",
+          "isAccessMediaLocationEnabled": false
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
