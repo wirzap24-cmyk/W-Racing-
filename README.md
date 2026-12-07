@@ -46,7 +46,9 @@ npm run dev                   # http://localhost:8787
 npm test                      # tests (authentification, validation, limites)
 ```
 
-Production : `docker build -t wr-racing-ai server/` puis déployer derrière HTTPS (Render, Fly.io, Railway, VPS…) avec les variables `ANTHROPIC_API_KEY` et `APP_TOKEN`. Le modèle utilisé par défaut est Claude Opus 5.5 (`AI_MODEL` pour changer), avec repli automatique côté serveur si une requête est refusée.
+**Mise en ligne la plus simple : Render** (fichier `render.yaml` fourni, aucune commande à taper) → guide pas à pas : [`docs/SERVEUR_IA.md`](docs/SERVEUR_IA.md).
+
+Autre option : `docker build -t wr-racing-ai server/` puis déployer derrière HTTPS (Render, Fly.io, Railway, VPS…) avec les variables `ANTHROPIC_API_KEY` et `APP_TOKEN`. Le modèle utilisé par défaut est Claude Opus 5.5 (`AI_MODEL` pour changer), avec repli automatique côté serveur si une requête est refusée.
 
 ### 2. Application mobile
 
@@ -69,5 +71,5 @@ Le logo affiché est provisoire. Pour mettre le logo officiel : remplacer `mobil
 ## Vérifications effectuées
 
 - `mobile` : `npx tsc --noEmit` sans erreur ; bundle iOS (`expo export`) généré ; parcours testé dans un navigateur (création d'une pièce → annonce depuis le catalogue → modèle appliqué → aperçu → brouillon → déclaration de publication → conversation liée → classement → tableau de bord à jour).
-- `server` : `tsc` sans erreur ; 5 tests passent (jeton obligatoire, requêtes invalides refusées sans appel IA, taille limite, routes inconnues).
+- `server` : `tsc` sans erreur ; 6 tests passent (jeton obligatoire, requêtes invalides refusées sans appel IA, taille limite, routes inconnues).
 - Non testé ici : appels IA réels (aucune clé API dans l'environnement de développement), build natif sur iPhone/Android (photos, Face ID, galerie, notifications, chiffrement SQLCipher).

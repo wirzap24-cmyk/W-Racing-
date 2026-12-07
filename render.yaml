@@ -1,0 +1,20 @@
+# Déploiement du serveur IA WR Racing sur Render (https://render.com) via « Blueprint ».
+services:
+  - type: web
+    name: wr-racing-ia
+    runtime: node
+    rootDir: server
+    plan: starter            # « free » possible, mais le serveur s'endort après 15 min sans utilisation
+    region: frankfurt
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ANTHROPIC_API_KEY
+        sync: false          # à coller lors de la création (clé Anthropic)
+      - key: APP_TOKEN
+        generateValue: true  # jeton généré automatiquement par Render, à recopier dans l'app
+      - key: RATE_LIMIT_PER_MIN
+        value: "30"

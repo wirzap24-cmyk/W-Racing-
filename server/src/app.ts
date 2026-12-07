@@ -16,6 +16,9 @@ export function createApp(appToken: string) {
   const app = new Hono();
   app.use('*', secureHeaders());
 
+  // Point de contrôle public pour l'hébergeur (ne révèle rien et n'appelle pas l'IA).
+  app.get('/health', (c) => c.json({ ok: true }));
+
   // Limitation simple du débit (par adresse IP) pour éviter les abus et maîtriser les coûts.
   const hits = new Map<string, { n: number; reset: number }>();
   const LIMIT = Number(process.env.RATE_LIMIT_PER_MIN || 30);

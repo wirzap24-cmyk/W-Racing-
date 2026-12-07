@@ -36,3 +36,7 @@ test('rejette une requête trop volumineuse', async () => {
 test('route inconnue', async () => {
   assert.equal((await app.request('/v1/nope', { headers: auth })).status, 404);
 });
+
+test('health public pour l’hébergeur', async () => {
+  assert.equal((await app.request('/health')).status, 200);
+});
