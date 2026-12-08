@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Élan",
+    "slug": "elan-habitudes",
+    "scheme": "elan",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F6F4EF",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F6F4EF"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "fr.elan.habitudes",
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+    },
+    "android": {
+      "package": "fr.elan.habitudes",
+      "adaptiveIcon": {
+        "backgroundColor": "#1F7A5C",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": { "favicon": "./assets/favicon.png" },
+    "plugins": ["expo-router", "expo-sqlite", "expo-sharing", "expo-notifications"],
+    "experiments": { "typedRoutes": false }
+  }
+}

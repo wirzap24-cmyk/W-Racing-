@@ -10,6 +10,7 @@ Application mobile privée (iPhone & Android) de WR Racing pour préparer les an
 mobile/   Application Expo (React Native, TypeScript, Expo Router)
 server/   Serveur IA privé (Node, Hono) qui détient la clé d'API Claude
 docs/     Étude d'intégration Leboncoin
+habitudes/ Élan : app de suivi d'habitudes (indépendante, voir habitudes/README.md)
 ```
 
 ## Fonctionnalités
