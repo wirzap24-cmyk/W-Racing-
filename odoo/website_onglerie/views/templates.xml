@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============ Bandeau de prise de RDV réutilisable ============ -->
+    <template id="cta_rdv" name="Onglerie : appel à réserver">
+        <section class="o_ong_cta py-5">
+            <div class="container text-center">
+                <h2 class="o_ong_title mb-3">Envie de jolies mains ?</h2>
+                <p class="lead mb-4">Réservez votre moment beauté en moins d'une minute.</p>
+                <a href="/reservation" class="btn btn-lg o_ong_btn">Prendre rendez-vous</a>
+            </div>
+        </section>
+    </template>
+
+    <!-- ============ Page d'accueil ============ -->
+    <template id="homepage" inherit_id="website.homepage" name="Onglerie : accueil">
+        <xpath expr="//div[@id='wrap']" position="replace">
+            <div id="wrap" class="o_ong">
+                <!-- Héros -->
+                <section class="o_ong_hero">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6 py-5">
+                                <span class="o_ong_kicker">Studio de manucure</span>
+                                <h1 class="o_ong_display">Des ongles sublimes,<br/>un moment rien qu'à vous.</h1>
+                                <p class="lead my-4">Semi-permanent, gel, nail art et soins des mains et des pieds,
+                                    réalisés avec douceur dans un cadre chaleureux et parfaitement hygiénique.</p>
+                                <a href="/reservation" class="btn btn-lg o_ong_btn me-2 mb-2">Prendre rendez-vous</a>
+                                <a href="/prestations" class="btn btn-lg o_ong_btn_outline mb-2">Voir les tarifs</a>
+                            </div>
+                            <div class="col-lg-6 d-none d-lg-block">
+                                <div class="o_ong_hand" aria-hidden="true">
+                                    <span class="o_nail n1"/><span class="o_nail n2"/><span class="o_nail n3"/>
+                                    <span class="o_nail n4"/><span class="o_nail n5"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Atouts -->
+                <section class="py-5">
+                    <div class="container">
+                        <div class="row g-4 text-center">
+                            <div class="col-md-3 col-6">
+                                <i class="fa fa-3x fa-heart o_ong_icon"/>
+                                <h5 class="mt-3">Fait avec passion</h5>
+                                <p class="text-muted small">Une prothésiste ongulaire diplômée, à votre écoute.</p>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <i class="fa fa-3x fa-shield o_ong_icon"/>
+                                <h5 class="mt-3">Hygiène irréprochable</h5>
+                                <p class="text-muted small">Instruments stérilisés et limes à usage unique.</p>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <i class="fa fa-3x fa-tint o_ong_icon"/>
+                                <h5 class="mt-3">+150 couleurs</h5>
+                                <p class="text-muted small">Des produits de qualité professionnelle, tendance chaque saison.</p>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <i class="fa fa-3x fa-calendar-check-o o_ong_icon"/>
+                                <h5 class="mt-3">Réservation en ligne</h5>
+                                <p class="text-muted small">Choisissez votre prestation et votre horaire 24h/24.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Prestations phares -->
+                <section class="py-5 o_ong_soft">
+                    <div class="container">
+                        <h2 class="o_ong_title text-center mb-5">Nos prestations phares</h2>
+                        <t t-set="phares" t-value="request.env['onglerie.prestation'].sudo().search([('populaire', '=', True)], limit=3)"/>
+                        <div class="row g-4">
+                            <div t-foreach="phares" t-as="p" class="col-md-4">
+                                <div class="o_ong_card h-100">
+                                    <i t-attf-class="fa fa-2x #{p.categorie_id.icone} o_ong_icon"/>
+                                    <h4 class="mt-3" t-out="p.name"/>
+                                    <p class="text-muted" t-out="p.description"/>
+                                    <div class="d-flex justify-content-between align-items-center mt-auto">
+                                        <span class="o_ong_price" t-out="p.prix_affiche()"/>
+                                        <a t-attf-href="/reservation?prestation=#{p.id}" class="btn btn-sm o_ong_btn">Réserver</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center mt-5">
+                            <a href="/prestations" class="btn o_ong_btn_outline">Toutes nos prestations</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Avis -->
+                <section class="py-5">
+                    <div class="container">
+                        <h2 class="o_ong_title text-center mb-5">Elles nous font confiance</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <blockquote class="o_ong_quote">
+                                    <div class="o_ong_stars">★★★★★</div>
+                                    « Mon semi-permanent a tenu trois semaines sans un éclat. Accueil adorable ! »
+                                    <footer>— Exemple d'avis cliente</footer>
+                                </blockquote>
+                            </div>
+                            <div class="col-md-4">
+                                <blockquote class="o_ong_quote">
+                                    <div class="o_ong_stars">★★★★★</div>
+                                    « Le nail art est d'une précision incroyable, exactement ce que je voulais. »
+                                    <footer>— Exemple d'avis cliente</footer>
+                                </blockquote>
+                            </div>
+                            <div class="col-md-4">
+                                <blockquote class="o_ong_quote">
+                                    <div class="o_ong_stars">★★★★★</div>
+                                    « Un vrai moment de détente, et des ongles parfaits. Je recommande ! »
+                                    <footer>— Exemple d'avis cliente</footer>
+                                </blockquote>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Infos pratiques -->
+                <section class="py-5 o_ong_soft">
+                    <div class="container">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <h3 class="o_ong_title">Horaires</h3>
+                                <table class="table o_ong_hours mb-0">
+                                    <tr><td>Lundi</td><td>Fermé</td></tr>
+                                    <tr><td>Mardi – Vendredi</td><td>9h00 – 19h00</td></tr>
+                                    <tr><td>Samedi</td><td>9h00 – 18h00</td></tr>
+                                    <tr><td>Dimanche</td><td>Fermé</td></tr>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <h3 class="o_ong_title">Nous trouver</h3>
+                                <p class="mb-2"><i class="fa fa-map-marker o_ong_icon me-2"/>
+                                    <span t-out="website.company_id.street or 'Adresse du salon'"/>,
+                                    <span t-out="website.company_id.zip or ''"/> <span t-out="website.company_id.city or 'Ville'"/></p>
+                                <p class="mb-2"><i class="fa fa-phone o_ong_icon me-2"/>
+                                    <span t-out="website.company_id.phone or '01 23 45 67 89'"/></p>
+                                <p class="mb-2"><i class="fa fa-envelope o_ong_icon me-2"/>
+                                    <span t-out="website.company_id.email or 'contact@exemple.fr'"/></p>
+                                <p class="mb-0"><i class="fa fa-instagram o_ong_icon me-2"/>Suivez nos créations sur Instagram</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <t t-call="website_onglerie.cta_rdv"/>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- ============ Prestations & tarifs ============ -->
+    <template id="page_prestations" name="Onglerie : prestations">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'prestations'"/>
+            <div id="wrap" class="o_ong">
+                <section class="o_ong_banner">
+                    <div class="container text-center">
+                        <h1 class="o_ong_display">Prestations &amp; tarifs</h1>
+                        <p class="lead mb-0">Des soins pensés pour sublimer vos mains et vos pieds.</p>
+                    </div>
+                </section>
+                <section class="py-5">
+                    <div class="container">
+                        <div class="row g-4">
+                            <div t-foreach="categories" t-as="cat" class="col-lg-6">
+                                <div class="o_ong_card h-100">
+                                    <h3 class="o_ong_title mb-4">
+                                        <i t-attf-class="fa #{cat.icone} o_ong_icon me-2"/><t t-out="cat.name"/>
+                                    </h3>
+                                    <div t-foreach="cat.prestation_ids" t-as="p" class="o_ong_line">
+                                        <div class="d-flex align-items-baseline">
+                                            <strong t-out="p.name"/>
+                                            <span class="o_ong_dots"/>
+                                            <span class="o_ong_price" t-out="p.prix_affiche()"/>
+                                        </div>
+                                        <div class="d-flex justify-content-between small text-muted">
+                                            <span t-out="p.description"/>
+                                            <span class="text-nowrap ms-3">
+                                                <i class="fa fa-clock-o"/> <t t-out="p.duree"/> min ·
+                                                <a t-attf-href="/reservation?prestation=#{p.id}">Réserver</a>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-center text-muted small mt-4">Tarifs TTC. Pensez à prévenir 24h à l'avance en cas d'empêchement.</p>
+                    </div>
+                </section>
+                <t t-call="website_onglerie.cta_rdv"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- ============ Galerie ============ -->
+    <template id="page_galerie" name="Onglerie : galerie">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'galerie'"/>
+            <div id="wrap" class="o_ong">
+                <section class="o_ong_banner">
+                    <div class="container text-center">
+                        <h1 class="o_ong_display">Galerie</h1>
+                        <p class="lead mb-0">Un aperçu de nos styles. Remplacez ces visuels par vos photos via le bouton « Modifier » du site.</p>
+                    </div>
+                </section>
+                <section class="py-5">
+                    <div class="container">
+                        <div class="row g-4">
+                            <t t-foreach="[
+                                ('g1', 'Nude élégant', 'Semi-permanent'),
+                                ('g2', 'Rouge passion', 'Semi-permanent'),
+                                ('g3', 'French revisitée', 'Gel'),
+                                ('g4', 'Chrome aurore', 'Nail art'),
+                                ('g5', 'Baby boomer', 'Gel'),
+                                ('g6', 'Pastel printemps', 'Nail art'),
+                                ('g7', 'Noir paillettes', 'Nail art'),
+                                ('g8', 'Lilas glacé', 'Semi-permanent'),
+                            ]" t-as="g">
+                                <div class="col-6 col-md-4 col-lg-3">
+                                    <figure t-attf-class="o_ong_tile #{g[0]}">
+                                        <div class="o_ong_tile_nails" aria-hidden="true">
+                                            <span/><span/><span/><span/>
+                                        </div>
+                                        <figcaption>
+                                            <strong t-out="g[1]"/><br/>
+                                            <small t-out="g[2]"/>
+                                        </figcaption>
+                                    </figure>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+                <t t-call="website_onglerie.cta_rdv"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- ============ Réservation ============ -->
+    <template id="page_reservation" name="Onglerie : réservation">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'reservation'"/>
+            <div id="wrap" class="o_ong">
+                <section class="o_ong_banner">
+                    <div class="container text-center">
+                        <h1 class="o_ong_display">Prendre rendez-vous</h1>
+                        <p class="lead mb-0">Envoyez votre demande, nous vous confirmons le créneau par téléphone ou SMS.</p>
+                    </div>
+                </section>
+                <section class="py-5">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div t-if="erreur" class="alert alert-danger" t-out="erreur"/>
+                                <form action="/reservation/envoyer" method="post" class="o_ong_card">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label" for="ong_nom">Nom et prénom *</label>
+                                            <input id="ong_nom" type="text" name="nom" class="form-control" required="required"
+                                                   t-att-value="valeurs.get('nom')"/>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label" for="ong_tel">Téléphone *</label>
+                                            <input id="ong_tel" type="tel" name="telephone" class="form-control" required="required"
+                                                   t-att-value="valeurs.get('telephone')"/>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label" for="ong_email">E-mail</label>
+                                            <input id="ong_email" type="email" name="email" class="form-control"
+                                                   t-att-value="valeurs.get('email')"/>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label" for="ong_presta">Prestation</label>
+                                            <select id="ong_presta" name="prestation_id" class="form-select">
+                                                <option value="">— Je ne sais pas encore —</option>
+                                                <t t-foreach="prestations" t-as="p">
+                                                    <option t-att-value="p.id"
+                                                            t-att-selected="'selected' if p.id == prestation_choisie or str(p.id) == valeurs.get('prestation_id') else None">
+                                                        <t t-out="p.categorie_id.name"/> · <t t-out="p.name"/> (<t t-out="p.prix_affiche()"/>)
+                                                    </option>
+                                                </t>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label" for="ong_date">Date souhaitée *</label>
+                                            <input id="ong_date" type="date" name="date_souhaitee" class="form-control" required="required"
+                                                   t-att-min="aujourdhui" t-att-value="valeurs.get('date_souhaitee')"/>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label" for="ong_heure">Heure souhaitée *</label>
+                                            <select id="ong_heure" name="creneau" class="form-select" required="required">
+                                                <option value="">Choisir…</option>
+                                                <t t-foreach="creneaux" t-as="c">
+                                                    <option t-att-value="c[0]" t-out="c[1]"
+                                                            t-att-selected="'selected' if c[0] == valeurs.get('creneau') else None"/>
+                                                </t>
+                                            </select>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label" for="ong_msg">Message (inspiration, allergie, longueur souhaitée…)</label>
+                                            <textarea id="ong_msg" name="message" rows="4" class="form-control"
+                                                      t-out="valeurs.get('message') or ''"/>
+                                        </div>
+                                        <div class="col-12 text-center pt-2">
+                                            <button type="submit" class="btn btn-lg o_ong_btn">Envoyer ma demande</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="page_reservation_merci" name="Onglerie : merci">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_ong">
+                <section class="py-5 my-5">
+                    <div class="container text-center">
+                        <i class="fa fa-4x fa-check-circle o_ong_icon"/>
+                        <h1 class="o_ong_display mt-4">Merci <t t-out="rdv.nom"/> !</h1>
+                        <p class="lead">Votre demande pour le
+                            <strong t-out="rdv.date_souhaitee.strftime('%d/%m/%Y')"/> à
+                            <strong t-out="dict(rdv._fields['creneau'].selection)[rdv.creneau]"/> a bien été envoyée.</p>
+                        <p>Nous vous recontactons très vite pour la confirmer.</p>
+                        <a href="/" class="btn o_ong_btn_outline mt-3">Retour à l'accueil</a>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>

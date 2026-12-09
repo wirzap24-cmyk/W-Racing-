@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_onglerie_prestation_public,prestation public,model_onglerie_prestation,base.group_public,1,0,0,0
+access_onglerie_prestation_portal,prestation portal,model_onglerie_prestation,base.group_portal,1,0,0,0
+access_onglerie_prestation_user,prestation user,model_onglerie_prestation,base.group_user,1,1,1,1
+access_onglerie_categorie_public,categorie public,model_onglerie_categorie,base.group_public,1,0,0,0
+access_onglerie_categorie_portal,categorie portal,model_onglerie_categorie,base.group_portal,1,0,0,0
+access_onglerie_categorie_user,categorie user,model_onglerie_categorie,base.group_user,1,1,1,1
+access_onglerie_rendezvous_user,rendez-vous user,model_onglerie_rendezvous,base.group_user,1,1,1,1

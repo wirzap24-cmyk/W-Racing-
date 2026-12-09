@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Catégories -->
+    <record id="cat_mains" model="onglerie.categorie">
+        <field name="name">Beauté des mains</field>
+        <field name="sequence">1</field>
+        <field name="icone">fa-hand-paper-o</field>
+    </record>
+    <record id="cat_semi" model="onglerie.categorie">
+        <field name="name">Vernis semi-permanent</field>
+        <field name="sequence">2</field>
+        <field name="icone">fa-tint</field>
+    </record>
+    <record id="cat_gel" model="onglerie.categorie">
+        <field name="name">Pose gel &amp; capsules</field>
+        <field name="sequence">3</field>
+        <field name="icone">fa-diamond</field>
+    </record>
+    <record id="cat_nailart" model="onglerie.categorie">
+        <field name="name">Nail art</field>
+        <field name="sequence">4</field>
+        <field name="icone">fa-paint-brush</field>
+    </record>
+    <record id="cat_pieds" model="onglerie.categorie">
+        <field name="name">Beauté des pieds</field>
+        <field name="sequence">5</field>
+        <field name="icone">fa-leaf</field>
+    </record>
+
+    <!-- Prestations (prix d'exemple, modifiables dans Onglerie > Prestations) -->
+    <record id="p_manucure_express" model="onglerie.prestation">
+        <field name="categorie_id" ref="cat_mains"/>
+        <field name="name">Manucure express</field>
+        <field name="description">Limage, soin des cuticules et vernis classique.</field>
+        <field name="prix">20</field><field name="duree">30</field><field name="sequence">1</field>
+    </record>
+    <record id="p_manucure_complete" model="onglerie.prestation">
+        <field name="categorie_id" ref="cat_mains"/>
+        <field name="name">Manucure complète</field>
+        <field name="description">Bain, gommage, massage hydratant des mains et pose de vernis.</field>
+        <field name="prix">35</field><field name="duree">50</field><field name="sequence">2</field>
+    </record>
+    <record id="p_semi_mains" model="onglerie.prestation">
+        <field name="categorie_id" ref="cat_semi"/>
+        <field name="name">Semi-permanent mains</field>
+        <field name="description">Tenue jusqu'à 3 semaines, brillance intacte. Plus de 150 teintes.</field>
+        <field name="prix">30</field><field name="duree">45</field><field name="sequence">1</field>
+        <field name="populaire" eval="True"/>
+    </record>
+    <record id="p_semi_french" model="onglerie.prestation">
+        <field name="categorie_id" ref="cat_semi"/>
+        <field name="name">Semi-permanent French</field>
+        <field name="description">La French manucure intemporelle, version longue tenue.</field>
+        <field name="prix">35</field><field name="duree">55</field><field name="sequence">2</field>
+    </record>
+    <record id="p_depose" model="onglerie.prestation">
+        <field name="categorie_id" ref="cat_semi"/>
+        <field name="name">Dépose semi-permanent</field>
+        <field name="description">Dépose douce qui respecte l'ongle naturel.</field>
+        <field name="prix">10</field><field name="duree">20</field><field name="sequence">3</field>
+    </record>
+    <record id="p_gel_pose" model="onglerie.prestation">
+        <field name="categorie_id" ref="cat_gel"/>
+        <field name="name">Pose complète gel</field>
+        <field name="description">Extension au chablon ou capsules, forme et longueur sur mesure.</field>
+        <field name="prix">50</field><field name="a_partir_de" eval="True"/><field name="duree">90</field><field name="sequence">1</field>
+        <field name="populaire" eval="True"/>
+    </record>
+    <record id="p_gel_remplissage" model="onglerie.prestation">
+        <field name="categorie_id" ref="cat_gel"/>
+        <field name="name">Remplissage gel</field>
+        <field name="description">Entretien de votre pose toutes les 3 à 4 semaines.</field>
+        <field name="prix">40</field><field name="duree">75</field><field name="sequence">2</field>
+    </record>
+    <record id="p_gainage" model="onglerie.prestation">
+        <field name="categorie_id" ref="cat_gel"/>
+        <field name="name">Gainage sur ongles naturels</field>
+        <field name="description">Renforce les ongles fragiles sans rallongement.</field>
+        <field name="prix">38</field><field name="duree">60</field><field name="sequence">3</field>
+    </record>
+    <record id="p_nailart_ongle" model="onglerie.prestation">
+        <field name="categorie_id" ref="cat_nailart"/>
+        <field name="name">Décor par ongle</field>
+        <field name="description">Strass, paillettes, chrome, dessins à main levée…</field>
+        <field name="prix">2</field><field name="a_partir_de" eval="True"/><field name="duree">5</field><field name="sequence">1</field>
+    </record>
+    <record id="p_nailart_complet" model="onglerie.prestation">
+        <field name="categorie_id" ref="cat_nailart"/>
+        <field name="name">Nail art complet</field>
+        <field name="description">Un design unique sur les 10 ongles, créé avec vous.</field>
+        <field name="prix">15</field><field name="a_partir_de" eval="True"/><field name="duree">30</field><field name="sequence">2</field>
+        <field name="populaire" eval="True"/>
+    </record>
+    <record id="p_beaute_pieds" model="onglerie.prestation">
+        <field name="categorie_id" ref="cat_pieds"/>
+        <field name="name">Beauté des pieds + vernis</field>
+        <field name="description">Bain relaxant, soin des cuticules, gommage et vernis.</field>
+        <field name="prix">40</field><field name="duree">60</field><field name="sequence">1</field>
+    </record>
+    <record id="p_semi_pieds" model="onglerie.prestation">
+        <field name="categorie_id" ref="cat_pieds"/>
+        <field name="name">Semi-permanent pieds</field>
+        <field name="description">Des orteils impeccables tout l'été.</field>
+        <field name="prix">30</field><field name="duree">45</field><field name="sequence">2</field>
+    </record>
+</odoo>
