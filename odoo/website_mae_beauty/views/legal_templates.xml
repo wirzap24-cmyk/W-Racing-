@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Modèles de pages légales. Ils se remplissent avec MAÉ BEAUTY > Configuration > Informations légales.
+        Ces textes sont une base de travail : faites-les relire par un professionnel du droit avant l'ouverture.
+    -->
+    <template id="page_legale_layout" name="MAÉ : gabarit page légale">
+        <t t-call="website.layout">
+            <div id="wrap" class="mae mae_legal">
+                <section class="mae_page_banner">
+                    <div class="container text-center">
+                        <h1 class="mae_display" t-out="titre_page"/>
+                    </div>
+                </section>
+                <section class="mae_section">
+                    <div class="container mae_legal_body">
+                        <t t-out="0"/>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="bloc_identite" name="MAÉ : identité du vendeur">
+        <p>
+            <strong t-out="societe.mae_champ('mae_raison_sociale', 'raison sociale')"/>
+            (nom commercial : <t t-out="societe.name"/>),
+            <t t-out="societe.mae_champ('mae_forme_juridique', 'forme juridique')"/>
+            au capital de <t t-out="societe.mae_champ('mae_capital', 'capital social')"/>,<br/>
+            siège : <t t-out="societe.mae_adresse()"/>,<br/>
+            SIRET : <t t-out="societe.mae_champ('company_registry', 'SIRET')"/> ·
+            <t t-out="societe.mae_champ('mae_rcs', 'RCS / RNE')"/> ·
+            TVA intracommunautaire : <t t-out="societe.mae_champ('vat', 'n° TVA ou mention « TVA non applicable, art. 293 B du CGI »')"/><br/>
+            Téléphone : <t t-out="societe.mae_champ('phone', 'téléphone')"/> ·
+            E-mail : <t t-out="societe.mae_champ('email', 'e-mail')"/>
+        </p>
+    </template>
+
+    <!-- ================= Mentions légales ================= -->
+    <template id="page_mentions_legales" name="MAÉ : mentions légales">
+        <t t-call="website_mae_beauty.page_legale_layout">
+            <h2>Éditeur du site</h2>
+            <t t-call="website_mae_beauty.bloc_identite"/>
+            <p>Directeur·rice de la publication : <t t-out="societe.mae_champ('mae_directeur_publication', 'nom')"/></p>
+
+            <h2>Hébergement</h2>
+            <p t-if="societe.mae_hebergeur" style="white-space: pre-line" t-out="societe.mae_hebergeur"/>
+            <p t-else=""><span class="mae_todo">[à compléter : nom, adresse et téléphone de l'hébergeur]</span></p>
+
+            <h2>Propriété intellectuelle</h2>
+            <p>La marque MAÉ BEAUTY, le logo, les textes, photographies et éléments graphiques de ce site sont protégés.
+                Toute reproduction ou utilisation sans autorisation écrite préalable est interdite.</p>
+
+            <h2>Données personnelles et cookies</h2>
+            <p>Voir notre <a href="/confidentialite">politique de confidentialité</a> et notre
+                <a href="/cookies">page de gestion des cookies</a>.</p>
+
+            <h2>Contact</h2>
+            <p>Pour toute question : <a href="/contactus">formulaire de contact</a>.</p>
+        </t>
+    </template>
+
+    <!-- ================= CGV ================= -->
+    <template id="page_cgv" name="MAÉ : CGV">
+        <t t-call="website_mae_beauty.page_legale_layout">
+            <p class="mae_note">Version en vigueur au : <span class="mae_todo">[à compléter : date]</span></p>
+
+            <h2>1. Objet</h2>
+            <p>Les présentes conditions générales de vente (CGV) régissent les ventes de produits conclues sur le site
+                MAÉ BEAUTY entre le vendeur ci-dessous et toute personne effectuant un achat (« la cliente » ou « le client »).
+                Toute commande implique l'acceptation des présentes CGV, accessibles à tout moment sur le site.</p>
+
+            <h2>2. Vendeur</h2>
+            <t t-call="website_mae_beauty.bloc_identite"/>
+
+            <h2>3. Produits</h2>
+            <p>Les caractéristiques essentielles des produits (composition, contenance, couleur, précautions d'emploi)
+                sont présentées sur chaque fiche produit. Les teintes peuvent varier légèrement selon l'écran utilisé.
+                Les produits sont proposés dans la limite des stocks disponibles ; la disponibilité est indiquée sur la fiche produit.</p>
+
+            <h2>4. Prix</h2>
+            <p>Les prix sont indiqués en euros toutes taxes comprises (TTC), hors frais de livraison. Les frais de livraison
+                sont indiqués avant la validation de la commande. Le vendeur peut modifier ses prix à tout moment ;
+                le prix applicable est celui affiché au moment de la validation de la commande.</p>
+
+            <h2>5. Commande</h2>
+            <p>La cliente sélectionne ses produits, vérifie son panier, renseigne ses coordonnées et son adresse de livraison,
+                choisit un mode de livraison, accepte les présentes CGV puis procède au paiement. La commande est ferme
+                après confirmation du paiement ; un récapitulatif est envoyé par e-mail. Il est possible de commander sans
+                créer de compte. Le vendeur se réserve le droit d'annuler toute commande en cas de litige de paiement antérieur.</p>
+
+            <h2>6. Paiement</h2>
+            <p>Le paiement s'effectue en ligne par carte bancaire via un prestataire de paiement sécurisé (Stripe).
+                Les données bancaires sont saisies et traitées directement par ce prestataire : elles ne sont ni transmises
+                au vendeur ni conservées sur le site.</p>
+
+            <h2>7. Livraison</h2>
+            <p>Les produits sont livrés à l'adresse indiquée lors de la commande, dans les zones desservies. Les modes,
+                tarifs et délais indicatifs sont détaillés sur la page <a href="/livraison-retours">Livraison &amp; retours</a>.
+                Sauf accord contraire, la livraison intervient au plus tard 30 jours après la conclusion du contrat
+                (article L216-1 du Code de la consommation). Un numéro de suivi est communiqué lorsque le mode de
+                livraison le permet. En cas de colis endommagé, la cliente est invitée à émettre des réserves auprès du
+                transporteur et à contacter le service client.</p>
+
+            <h2>8. Droit de rétractation</h2>
+            <p>La cliente consommatrice dispose d'un délai de 14 jours à compter de la réception des produits pour exercer
+                son droit de rétractation, sans avoir à se justifier (articles L221-18 et suivants du Code de la consommation).
+                Les modalités, les exceptions et le formulaire type figurent sur la page
+                <a href="/retractation">Droit de rétractation</a>.</p>
+            <p><strong>Exception importante :</strong> conformément à l'article L221-28 du Code de la consommation, le droit de
+                rétractation ne peut être exercé pour les biens descellés après la livraison et qui ne peuvent être renvoyés
+                pour des raisons d'hygiène ou de protection de la santé (par exemple : vernis, gels ou press-on nails
+                ouverts ou essayés).</p>
+
+            <h2>9. Garanties légales</h2>
+            <p>Les produits bénéficient de la garantie légale de conformité (articles L217-3 et suivants du Code de la
+                consommation), d'une durée de deux ans à compter de la délivrance du bien, et de la garantie des vices cachés
+                (articles 1641 et suivants du Code civil). Pour la mettre en œuvre, contactez le service client.</p>
+
+            <h2>10. Service client</h2>
+            <p>Pour toute question ou réclamation : <t t-out="societe.mae_champ('email', 'e-mail')"/> ou via le
+                <a href="/contactus">formulaire de contact</a>.</p>
+
+            <h2>11. Médiation</h2>
+            <p>En cas de litige non résolu avec le service client, la cliente peut recourir gratuitement au médiateur de la
+                consommation suivant (article L612-1 du Code de la consommation) :</p>
+            <p t-if="societe.mae_mediateur" style="white-space: pre-line" t-out="societe.mae_mediateur"/>
+            <p t-else=""><span class="mae_todo">[à compléter : nom, site web et adresse du médiateur]</span></p>
+
+            <h2>12. Données personnelles</h2>
+            <p>Voir la <a href="/confidentialite">politique de confidentialité</a>.</p>
+
+            <h2>13. Droit applicable</h2>
+            <p>Les présentes CGV sont soumises au droit français. En cas de litige, et à défaut de résolution amiable,
+                les tribunaux compétents sont ceux désignés par les règles de droit commun.</p>
+        </t>
+    </template>
+
+    <!-- ================= Confidentialité ================= -->
+    <template id="page_confidentialite" name="MAÉ : confidentialité">
+        <t t-call="website_mae_beauty.page_legale_layout">
+            <h2>Responsable du traitement</h2>
+            <t t-call="website_mae_beauty.bloc_identite"/>
+            <p>Contact pour vos données : <t t-out="societe.mae_champ('mae_contact_rgpd', 'e-mail de contact RGPD')"/></p>
+
+            <h2>Données collectées et finalités</h2>
+            <div class="table-responsive">
+                <table class="table mae_table">
+                    <thead><tr><th>Finalité</th><th>Données</th><th>Base légale</th><th>Durée de conservation</th></tr></thead>
+                    <tbody>
+                        <tr><td>Gestion des commandes, livraison, service client</td><td>Identité, coordonnées, adresses, commandes</td>
+                            <td>Exécution du contrat</td><td>Durée de la relation commerciale, puis 3 ans</td></tr>
+                        <tr><td>Compte client</td><td>Identifiants, informations du profil</td>
+                            <td>Exécution du contrat</td><td>Jusqu'à la suppression du compte ou 3 ans d'inactivité</td></tr>
+                        <tr><td>Comptabilité et factures</td><td>Données de facturation</td>
+                            <td>Obligation légale</td><td>10 ans</td></tr>
+                        <tr><td>Newsletter</td><td>Adresse e-mail</td>
+                            <td>Consentement</td><td>Jusqu'à la désinscription, ou 3 ans sans interaction</td></tr>
+                        <tr><td>Rappel de panier non finalisé</td><td>E-mail, contenu du panier</td>
+                            <td>Intérêt légitime (vous pouvez vous y opposer)</td><td>Durée du panier</td></tr>
+                        <tr><td>Avis clients</td><td>Prénom, note, commentaire</td>
+                            <td>Consentement (dépôt volontaire)</td><td>Durée de publication du produit</td></tr>
+                        <tr><td>Sécurité et prévention de la fraude</td><td>Données techniques de connexion</td>
+                            <td>Intérêt légitime</td><td>12 mois</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Destinataires</h2>
+            <p>Vos données sont destinées au vendeur et, pour ce qui est strictement nécessaire, à ses prestataires :
+                prestataire de paiement (Stripe), transporteurs, hébergeur du site et outil d'envoi d'e-mails. Les données
+                bancaires sont traitées exclusivement par le prestataire de paiement. Lorsque des données sont transférées hors
+                de l'Union européenne, ces transferts sont encadrés par des garanties appropriées (clauses contractuelles types
+                de la Commission européenne ou décision d'adéquation).</p>
+
+            <h2>Vos droits</h2>
+            <p>Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité,
+                ainsi que du droit de définir des directives sur le sort de vos données après votre décès. Vous pouvez retirer
+                votre consentement à tout moment (lien de désinscription présent dans chaque newsletter).
+                Pour exercer vos droits : <t t-out="societe.mae_champ('mae_contact_rgpd', 'e-mail de contact RGPD')"/>.
+                Vous pouvez également introduire une réclamation auprès de la CNIL (www.cnil.fr).</p>
+        </t>
+    </template>
+
+    <!-- ================= Cookies ================= -->
+    <template id="page_cookies" name="MAÉ : cookies">
+        <t t-call="website_mae_beauty.page_legale_layout">
+            <p>Un cookie est un petit fichier déposé sur votre appareil lors de la visite d'un site. Lors de votre première
+                visite, un bandeau vous permet d'accepter ou de refuser les cookies non essentiels. Vous pouvez modifier
+                votre choix à tout moment en supprimant les cookies de ce site dans votre navigateur.</p>
+            <h2>Cookies utilisés</h2>
+            <div class="table-responsive">
+                <table class="table mae_table">
+                    <thead><tr><th>Nom</th><th>Rôle</th><th>Type</th><th>Durée</th></tr></thead>
+                    <tbody>
+                        <tr><td>session_id</td><td>Maintien de la session et du panier, connexion au compte</td><td>Essentiel</td><td>7 jours</td></tr>
+                        <tr><td>frontend_lang</td><td>Mémorise la langue du site</td><td>Essentiel</td><td>Session</td></tr>
+                        <tr><td>website_cookies_bar</td><td>Mémorise votre choix concernant les cookies</td><td>Essentiel</td><td>Variable</td></tr>
+                        <tr><td>Cookies du prestataire de paiement (Stripe)</td><td>Sécurité du paiement et prévention de la fraude</td><td>Essentiel</td><td>Variable</td></tr>
+                        <tr><td>Outils de mesure d'audience (uniquement s'ils sont activés)</td><td>Statistiques de fréquentation</td><td>Optionnel, avec votre accord</td><td>Selon l'outil</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="mae_note">Si vous ajoutez un outil de mesure d'audience ou un pixel publicitaire, complétez ce tableau
+                en conséquence. <span class="mae_todo">[à vérifier avant mise en ligne]</span></p>
+        </t>
+    </template>
+
+    <!-- ================= Rétractation ================= -->
+    <template id="page_retractation" name="MAÉ : rétractation">
+        <t t-call="website_mae_beauty.page_legale_layout">
+            <h2>Délai</h2>
+            <p>Vous disposez de 14 jours à compter de la réception de votre commande pour vous rétracter, sans avoir à
+                justifier de motif. Si ce délai expire un samedi, un dimanche ou un jour férié, il est prolongé jusqu'au
+                premier jour ouvrable suivant.</p>
+
+            <h2>Comment faire ?</h2>
+            <p>Informez-nous de votre décision par une déclaration dénuée d'ambiguïté, par e-mail à
+                <t t-out="societe.mae_champ('email', 'e-mail')"/>, via le <a href="/contactus">formulaire de contact</a>, ou en
+                utilisant le formulaire type ci-dessous. Renvoyez ensuite les produits, sans retard excessif et au plus tard
+                14 jours après nous avoir informés de votre décision, à l'adresse suivante :</p>
+            <p t-if="societe.mae_adresse_retours" style="white-space: pre-line" t-out="societe.mae_adresse_retours"/>
+            <p t-else=""><span class="mae_todo">[à compléter : adresse de retour]</span></p>
+            <p>Les frais directs de renvoi sont à votre charge, sauf indication contraire de notre part.</p>
+
+            <h2>Remboursement</h2>
+            <p>Nous vous remboursons la totalité des sommes versées, y compris les frais de livraison initiaux (sur la base du
+                mode de livraison standard le moins coûteux), au plus tard 14 jours après avoir été informés de votre décision.
+                Le remboursement peut être différé jusqu'à réception des produits ou jusqu'à ce que vous ayez fourni une preuve
+                de leur expédition. Il est effectué avec le même moyen de paiement que celui utilisé pour la commande.</p>
+
+            <h2>Exceptions</h2>
+            <p>Le droit de rétractation ne s'applique pas aux biens descellés après la livraison qui ne peuvent être renvoyés
+                pour des raisons d'hygiène ou de protection de la santé (article L221-28 du Code de la consommation), ni aux
+                biens confectionnés selon vos spécifications ou nettement personnalisés.</p>
+
+            <h2>Formulaire type de rétractation</h2>
+            <div class="mae_formulaire">
+                <p>(Veuillez compléter et renvoyer le présent formulaire uniquement si vous souhaitez vous rétracter du contrat.)</p>
+                <p>À l'attention de <t t-out="societe.mae_champ('mae_raison_sociale', 'raison sociale')"/>,
+                    <t t-out="societe.mae_adresse()"/>, <t t-out="societe.mae_champ('email', 'e-mail')"/> :</p>
+                <p>Je/Nous (*) vous notifie/notifions (*) par la présente ma/notre (*) rétractation du contrat portant sur la
+                    vente du bien (*)/pour la prestation de services (*) ci-dessous :</p>
+                <p>Commandé le (*)/reçu le (*) :<br/>
+                    Nom du (des) consommateur(s) :<br/>
+                    Adresse du (des) consommateur(s) :<br/>
+                    Signature du (des) consommateur(s) (uniquement en cas de notification du présent formulaire sur papier) :<br/>
+                    Date :</p>
+                <p class="small">(*) Rayez la mention inutile.</p>
+            </div>
+        </t>
+    </template>
+
+    <!-- ================= Livraison & retours (alimentée par les modes de livraison configurés) ================= -->
+    <template id="page_livraison" name="MAÉ : livraison et retours">
+        <t t-call="website_mae_beauty.page_legale_layout">
+            <t t-set="modes" t-value="website.mae_modes_livraison()"/>
+            <h2>Modes de livraison</h2>
+            <div t-if="modes" class="table-responsive">
+                <table class="table mae_table">
+                    <thead><tr><th>Mode</th><th>Tarif</th><th>Délai indicatif</th><th>Zones desservies</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="modes" t-as="m">
+                            <td><strong t-out="m.name"/></td>
+                            <td>
+                                <t t-if="m.delivery_type == 'fixed' and not m.fixed_price">Gratuit</t>
+                                <t t-elif="m.delivery_type == 'fixed'"><span t-out="m.fixed_price" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/></t>
+                                <t t-else="">Calculé selon votre panier</t>
+                                <div t-if="m.free_over and m.amount" class="small text-muted">
+                                    Offert dès <span t-out="m.amount" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                                </div>
+                            </td>
+                            <td t-out="m.mae_delai or '—'"/>
+                            <td>
+                                <t t-if="m.country_ids" t-out="', '.join(m.country_ids.mapped('name'))"/>
+                                <t t-else="">Toutes zones</t>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p t-else="">Les modes de livraison sont en cours de configuration.</p>
+            <p>Les délais sont indicatifs et courent à partir de l'expédition. Dès l'expédition de votre colis, vous pouvez
+                suivre votre commande depuis <a href="/my/orders">votre espace client</a> ou le lien reçu par e-mail.</p>
+
+            <h2>Retours</h2>
+            <p>Vous pouvez retourner un produit non descellé dans les conditions décrites sur la page
+                <a href="/retractation">Droit de rétractation</a>. Pour un produit défectueux ou non conforme, contactez-nous :
+                il est couvert par les garanties légales (voir les <a href="/cgv">CGV</a>).</p>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Réglages du site : modifiables ensuite dans Site web > Configuration > Paramètres -->
+        <record id="website.default_website" model="website">
+            <field name="name">MAÉ BEAUTY</field>
+            <field name="logo" type="base64" file="website_mae_beauty/static/src/img/logo_mae_beauty.png"/>
+            <field name="favicon" type="base64" file="website_mae_beauty/static/src/img/favicon.png"/>
+            <field name="cookies_bar" eval="True"/>
+            <field name="account_on_checkout">optional</field>
+            <field name="auth_signup_uninvited">b2c</field>
+            <field name="send_abandoned_cart_email" eval="True"/>
+            <field name="cart_abandoned_delay">4.0</field>
+        </record>
+
+        <record id="config_seuil_stock" model="ir.config_parameter">
+            <field name="key">website_mae_beauty.seuil_stock_defaut</field>
+            <field name="value">5</field>
+        </record>
+
+        <!-- Liste de diffusion de la newsletter -->
+        <record id="liste_newsletter" model="mailing.list">
+            <field name="name">Newsletter MAÉ BEAUTY</field>
+            <field name="is_public" eval="True"/>
+        </record>
+
+        <!-- Menus du site -->
+        <record id="menu_nouveautes" model="website.menu">
+            <field name="name">Nouveautés</field>
+            <field name="url">/shop?order=create_date+desc</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence">25</field>
+        </record>
+        <record id="menu_meilleures_ventes" model="website.menu">
+            <field name="name">Meilleures ventes</field>
+            <field name="url">/shop?order=mae_popularite+desc</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence">26</field>
+        </record>
+
+        <!-- Les liens standard d'Odoo pointent vers nos pages légales -->
+        <record id="rewrite_terms" model="website.rewrite">
+            <field name="name">CGV</field>
+            <field name="url_from">/terms</field>
+            <field name="url_to">/cgv</field>
+            <field name="redirect_type">301</field>
+        </record>
+        <record id="rewrite_cookies" model="website.rewrite">
+            <field name="name">Politique cookies</field>
+            <field name="url_from">/cookie-policy</field>
+            <field name="url_to">/cookies</field>
+            <field name="redirect_type">301</field>
+        </record>
+    </data>
+
+    <!-- Options de la boutique -->
+    <record id="website_sale.product_comment" model="ir.ui.view">
+        <field name="active" eval="True"/>  <!-- avis clients sur les fiches produits -->
+    </record>
+    <record id="website_sale.accept_terms_and_conditions" model="ir.ui.view">
+        <field name="active" eval="True"/>  <!-- acceptation des CGV avant paiement -->
+    </record>
+    <record id="website.header_text_element" model="ir.ui.view">
+        <field name="active" eval="False"/> <!-- numéro de téléphone fictif d'Odoo dans l'en-tête -->
+    </record>
+    <record id="website_sale.product_custom_text" model="ir.ui.view">
+        <field name="active" eval="False"/> <!-- texte standard Odoo (garanties inventées) remplacé par le nôtre -->
+    </record>
+</odoo>

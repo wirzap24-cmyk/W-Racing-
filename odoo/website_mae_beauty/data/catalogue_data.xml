@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Catégories de la boutique (modifiables dans MAÉ BEAUTY > Catalogue > Catégories) -->
+    <record id="categ_gels" model="product.public.category">
+        <field name="name">Gels UV &amp; LED</field><field name="sequence">1</field>
+    </record>
+    <record id="categ_semi" model="product.public.category">
+        <field name="name">Vernis semi-permanents</field><field name="sequence">2</field>
+    </record>
+    <record id="categ_capsules" model="product.public.category">
+        <field name="name">Capsules &amp; faux ongles</field><field name="sequence">3</field>
+    </record>
+    <record id="categ_presson" model="product.public.category">
+        <field name="name">Press-on nails</field><field name="sequence">4</field>
+    </record>
+    <record id="categ_nailart" model="product.public.category">
+        <field name="name">Poudres &amp; nail art</field><field name="sequence">5</field>
+    </record>
+    <record id="categ_pinceaux" model="product.public.category">
+        <field name="name">Pinceaux &amp; accessoires</field><field name="sequence">6</field>
+    </record>
+    <record id="categ_materiel" model="product.public.category">
+        <field name="name">Matériel professionnel</field><field name="sequence">7</field>
+    </record>
+    <record id="categ_kits" model="product.public.category">
+        <field name="name">Kits pour débutantes</field><field name="sequence">8</field>
+    </record>
+
+    <!-- Attributs de variantes (les valeurs sont ajoutées produit par produit) -->
+    <record id="attr_couleur" model="product.attribute">
+        <field name="name">Couleur</field>
+        <field name="display_type">color</field>
+        <field name="create_variant">always</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="attr_contenance" model="product.attribute">
+        <field name="name">Contenance</field>
+        <field name="display_type">pills</field>
+        <field name="create_variant">always</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="attr_taille" model="product.attribute">
+        <field name="name">Taille</field>
+        <field name="display_type">pills</field>
+        <field name="create_variant">always</field>
+        <field name="sequence">3</field>
+    </record>
+</odoo>

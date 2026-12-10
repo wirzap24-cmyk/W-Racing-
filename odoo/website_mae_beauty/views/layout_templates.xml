@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ================= Carte produit réutilisable ================= -->
+    <!-- Paramètres : produit (product.template), prix (dict de _get_sales_prices) -->
+    <template id="carte_produit" name="MAÉ : carte produit">
+        <t t-set="p_prix" t-value="prix.get(produit.id, {})"/>
+        <t t-set="epuise" t-value="produit._is_sold_out() and not produit.allow_out_of_stock_order"/>
+        <t t-set="image2" t-value="produit.product_template_image_ids[:1]"/>
+        <article class="mae_card">
+            <a t-att-href="produit.website_url" class="mae_card_media" t-att-aria-label="produit.name">
+                <img t-attf-src="/web/image/product.template/#{produit.id}/image_512" t-att-alt="produit.name"
+                     loading="lazy" class="mae_card_img"/>
+                <img t-if="image2" t-attf-src="/web/image/product.image/#{image2.id}/image_512"
+                     t-att-alt="produit.name" loading="lazy" class="mae_card_img mae_card_img_alt"/>
+                <span t-if="epuise" class="mae_badge mae_badge_muted">Épuisé</span>
+                <span t-elif="p_prix.get('base_price')" class="mae_badge">
+                    -<t t-out="int(round(100 - 100 * p_prix['price_reduce'] / p_prix['base_price']))"/>%
+                </span>
+                <span t-elif="produit.website_ribbon_id" class="mae_badge" t-out="produit.website_ribbon_id.name"/>
+            </a>
+            <div class="mae_card_body">
+                <a t-att-href="produit.website_url" class="mae_card_title" t-out="produit.name"/>
+                <div class="mae_card_price">
+                    <span t-out="p_prix.get('price_reduce', produit.list_price)"
+                          t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                    <del t-if="p_prix.get('base_price')" class="mae_price_old" t-out="p_prix['base_price']"
+                         t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                </div>
+            </div>
+        </article>
+    </template>
+
+    <!-- Rangée de produits avec titre (homepage, fiche produit) -->
+    <template id="rangee_produits" name="MAÉ : rangée de produits">
+        <t t-set="prix" t-value="produits._get_sales_prices(website)"/>
+        <section t-att-id="section_id" t-attf-class="mae_section #{section_class or ''}">
+            <div class="container">
+                <div class="mae_section_head">
+                    <div>
+                        <span t-if="surtitre" class="mae_kicker" t-out="surtitre"/>
+                        <h2 class="mae_h2" t-out="titre"/>
+                    </div>
+                    <a t-if="lien" t-att-href="lien" class="mae_link">Tout voir <i class="fa fa-long-arrow-right ms-1"/></a>
+                </div>
+                <div class="mae_products">
+                    <t t-foreach="produits" t-as="produit">
+                        <t t-call="website_mae_beauty.carte_produit"/>
+                    </t>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- ================= En-tête : favicon et métadonnées ================= -->
+    <template id="layout_head" inherit_id="website.layout" name="MAÉ : head">
+        <xpath expr="//head" position="inside">
+            <meta name="theme-color" content="#FFFDFC"/>
+        </xpath>
+    </template>
+
+    <!-- ================= Pied de page ================= -->
+    <template id="footer_mae" inherit_id="website.layout" name="MAÉ : pied de page" priority="60">
+        <xpath expr="//footer" position="attributes">
+            <attribute name="t-cache"/>
+        </xpath>
+        <xpath expr="//div[@id='footer']" position="replace">
+            <div id="footer" class="mae_footer" t-if="not no_footer">
+                <t t-set="societe" t-value="website.company_id.sudo()"/>
+                <div class="container">
+                    <div class="row g-4 g-lg-5">
+                        <div class="col-lg-4">
+                            <img src="/website_mae_beauty/static/src/img/logo_mae_beauty.png" alt="MAÉ BEAUTY"
+                                 class="mae_footer_logo" loading="lazy" width="150" height="125"/>
+                            <p class="mt-3 mb-4">La beauté jusque dans les moindres détails.</p>
+                            <div class="mae_social">
+                                <a t-if="website.social_instagram" t-att-href="website.social_instagram" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa fa-instagram"/></a>
+                                <a t-if="website.social_tiktok" t-att-href="website.social_tiktok" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa fa-music"/></a>
+                                <a t-if="website.social_facebook" t-att-href="website.social_facebook" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa fa-facebook"/></a>
+                                <a t-if="website.social_youtube" t-att-href="website.social_youtube" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa fa-youtube-play"/></a>
+                            </div>
+                        </div>
+                        <div class="col-6 col-lg-2">
+                            <h3 class="mae_footer_title">Boutique</h3>
+                            <ul class="list-unstyled">
+                                <li><a href="/shop">Tous les produits</a></li>
+                                <li><a href="/shop?order=create_date+desc">Nouveautés</a></li>
+                                <li><a href="/shop?order=mae_popularite+desc">Meilleures ventes</a></li>
+                                <li t-foreach="website.mae_categories()[:4]" t-as="cat">
+                                    <a t-attf-href="/shop/category/#{slug(cat)}" t-out="cat.name"/>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-6 col-lg-2">
+                            <h3 class="mae_footer_title">Aide</h3>
+                            <ul class="list-unstyled">
+                                <li><a href="/my/home">Mon compte</a></li>
+                                <li><a href="/my/orders">Suivre ma commande</a></li>
+                                <li><a href="/livraison-retours">Livraison &amp; retours</a></li>
+                                <li><a href="/retractation">Droit de rétractation</a></li>
+                                <li><a href="/contactus">Nous contacter</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-4">
+                            <h3 class="mae_footer_title">Newsletter</h3>
+                            <p class="small">Nouveautés, conseils et offres réservées aux abonnées.</p>
+                            <t t-call="website_mae_beauty.formulaire_newsletter"/>
+                            <ul class="list-unstyled small mt-4 mb-0 mae_footer_contact">
+                                <li t-if="societe.email"><i class="fa fa-envelope-o me-2"/><a t-attf-href="mailto:#{societe.email}" t-out="societe.email"/></li>
+                                <li t-if="societe.phone"><i class="fa fa-phone me-2"/><a t-attf-href="tel:#{societe.phone}" t-out="societe.phone"/></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <nav class="mae_footer_legal" aria-label="Informations légales">
+                        <a href="/mentions-legales">Mentions légales</a>
+                        <a href="/cgv">CGV</a>
+                        <a href="/confidentialite">Confidentialité</a>
+                        <a href="/cookies">Cookies</a>
+                        <a href="/livraison-retours">Livraison &amp; retours</a>
+                    </nav>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//span[hasclass('o_footer_copyright_name')]" position="replace">
+            <span class="o_footer_copyright_name me-2">© <t t-out="datetime.date.today().year"/> MAÉ BEAUTY · Tous droits réservés</span>
+        </xpath>
+    </template>
+
+    <!-- Formulaire newsletter (pied de page et accueil) -->
+    <template id="formulaire_newsletter" name="MAÉ : formulaire newsletter">
+        <form action="/newsletter/inscription" method="post" class="mae_newsletter">
+            <input type="hidden" name="retour" t-att-value="request.httprequest.path"/>
+            <!-- Champ piège anti-robots, invisible pour les humains -->
+            <input type="text" name="site_web" class="mae_hp" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+            <div class="mae_newsletter_field">
+                <label class="visually-hidden" t-attf-for="nl_email_#{nl_id or 'f'}">Votre e-mail</label>
+                <input t-attf-id="nl_email_#{nl_id or 'f'}" type="email" name="email" required="required"
+                       placeholder="Votre adresse e-mail" autocomplete="email"/>
+                <button type="submit">S'inscrire</button>
+            </div>
+            <div class="form-check mt-2">
+                <input class="form-check-input" type="checkbox" name="consentement" required="required"
+                       t-attf-id="nl_ok_#{nl_id or 'f'}"/>
+                <label class="form-check-label small" t-attf-for="nl_ok_#{nl_id or 'f'}">
+                    J'accepte de recevoir la newsletter. Désinscription possible à tout moment
+                    (<a href="/confidentialite">confidentialité</a>).
+                </label>
+            </div>
+            <div t-if="request.params.get('newsletter') == 'ok'" class="mae_newsletter_msg">Merci, votre inscription est confirmée.</div>
+            <div t-if="request.params.get('newsletter') == 'erreur'" class="mae_newsletter_msg mae_newsletter_msg_err">Adresse e-mail invalide.</div>
+        </form>
+    </template>
+</odoo>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===== Fiche produit : informations fiables à la place du texte générique d'Odoo ===== -->
+    <template id="product_infos_mae" inherit_id="website_sale.product" name="MAÉ : infos fiche produit" priority="21">
+        <xpath expr="//div[@id='o_product_terms_and_share']" position="inside">
+            <ul class="mae_product_infos list-unstyled mb-0">
+                <t t-set="seuil_offert" t-value="website.mae_livraison_offerte()"/>
+                <li t-if="seuil_offert"><i class="fa fa-truck"/>Livraison offerte dès
+                    <span t-out="seuil_offert" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/></li>
+                <li><i class="fa fa-lock"/>Paiement sécurisé</li>
+                <li><i class="fa fa-undo"/><a href="/livraison-retours">Livraison &amp; retours</a> · <a href="/cgv">CGV</a></li>
+            </ul>
+        </xpath>
+    </template>
+
+    <!-- ===== Fiche produit : produits similaires (si aucun produit alternatif n'est défini) ===== -->
+    <template id="product_similaires_mae" inherit_id="website_sale.product" name="MAÉ : produits similaires" priority="22">
+        <xpath expr="//div[@id='product_full_description']" position="after">
+            <t t-if="not product.alternative_product_ids and product.public_categ_ids">
+                <t t-set="produits" t-value="request.env['product.template'].search(
+                    website.sale_product_domain() + [('id', '!=', product.id), ('public_categ_ids', 'in', product.public_categ_ids.ids)],
+                    order='mae_popularite desc, website_sequence, id desc', limit=4)"/>
+                <t t-if="produits" t-call="website_mae_beauty.rangee_produits">
+                    <t t-set="section_class" t-value="'mae_similaires'"/>
+                    <t t-set="surtitre" t-value="'Dans le même univers'"/>
+                    <t t-set="titre" t-value="'Vous aimerez aussi'"/>
+                </t>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- ===== Panier : progression vers la livraison offerte ===== -->
+    <template id="cart_livraison_offerte" inherit_id="website_sale.cart" name="MAÉ : livraison offerte">
+        <xpath expr="//t[@t-call='website_sale.cart_lines']" position="before">
+            <t t-set="seuil_offert" t-value="website.mae_livraison_offerte()"/>
+            <t t-if="seuil_offert and website_sale_order and website_sale_order.order_line">
+                <t t-set="deja" t-value="website_sale_order._compute_amount_total_without_delivery()"/>
+                <div class="mae_free_ship" t-if="deja &lt; seuil_offert">
+                    Plus que <strong t-out="seuil_offert - deja" t-options="{'widget': 'monetary', 'display_currency': website_sale_order.currency_id}"/>
+                    pour profiter de la livraison offerte.
+                    <div class="mae_free_ship_bar"><span t-attf-style="width: #{int(min(100, 100 * deja / seuil_offert))}%"/></div>
+                </div>
+                <div class="mae_free_ship mae_free_ship_ok" t-else="">
+                    <i class="fa fa-check me-1"/>Votre commande bénéficie de la livraison offerte.
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- ===== Choix de la livraison : délai indicatif ===== -->
+    <template id="delivery_method_delai" inherit_id="website_sale.delivery_method" name="MAÉ : délai de livraison">
+        <xpath expr="//label[hasclass('o_delivery_carrier_label')]" position="after">
+            <small t-if="dm.mae_delai" class="mae_delai text-muted" t-out="dm.mae_delai"/>
+        </xpath>
+    </template>
+</odoo>

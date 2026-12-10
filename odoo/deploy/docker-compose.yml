@@ -1,0 +1,40 @@
+# MAÉ BEAUTY — hébergement sur un serveur (VPS) avec Docker
+# Démarrage : docker compose up -d   (voir odoo/README-MAE-BEAUTY.md)
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?à définir dans .env}
+      POSTGRES_DB: postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  odoo:
+    image: odoo:18.0
+    restart: unless-stopped
+    depends_on: [db]
+    env_file: .env
+    entrypoint: ["/bin/bash", "/mnt/deploy/start.sh"]
+    volumes:
+      - odoo-data:/var/lib/odoo                       # photos, pièces jointes (filestore)
+      - ../website_mae_beauty:/mnt/extra-addons/website_mae_beauty:ro
+      - ./start.sh:/mnt/deploy/start.sh:ro
+    expose: ["8069", "8072"]
+
+  caddy:                                              # HTTPS automatique (Let's Encrypt)
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [odoo]
+    ports: ["80:80", "443:443"]
+    environment:
+      MAE_DOMAINE: ${MAE_DOMAINE:?à définir dans .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+
+volumes:
+  db-data:
+  odoo-data:
+  caddy-data:

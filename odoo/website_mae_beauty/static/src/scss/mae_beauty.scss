@@ -1,0 +1,385 @@
+// =====================================================================
+//  MAÉ BEAUTY — identité visuelle
+// =====================================================================
+$mae-rose: #E8C8CC;      // rose poudré
+$mae-nude: #F5EDE5;      // nude beige
+$mae-ivoire: #FFFDFC;    // blanc ivoire
+$mae-or: #C5A16D;        // champagne doré (décor)
+$mae-or-texte: #8A6A3C;  // doré foncé pour les petits textes (contraste suffisant)
+$mae-brun: #59464A;      // brun rosé
+$mae-serif: "Cormorant Garamond", "Times New Roman", serif;
+$mae-sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+$mae-ease: cubic-bezier(.22, .61, .36, 1);
+
+// ---------- Base ----------
+body, #wrapwrap {
+    font-family: $mae-sans;
+    color: $mae-brun;
+    background-color: $mae-ivoire;
+}
+#wrapwrap {
+    --bs-body-color: #{$mae-brun};
+    --bs-link-color-rgb: 89, 70, 74;
+    --bs-link-hover-color-rgb: 138, 106, 60;
+    h1, h2, h3, h4, .h1, .h2, .h3, .h4, .display-1, .display-2, .display-3, .display-4 {
+        font-family: $mae-serif;
+        font-weight: 500;
+        color: $mae-brun;
+        letter-spacing: .01em;
+    }
+    h5, h6, .h5, .h6 { font-family: $mae-sans; color: $mae-brun; }
+    ::selection { background: $mae-rose; }
+}
+
+// Boutons
+#wrapwrap, .modal {
+    .btn-primary {
+        --bs-btn-color: #{$mae-ivoire};
+        --bs-btn-bg: #{$mae-brun};
+        --bs-btn-border-color: #{$mae-brun};
+        --bs-btn-hover-color: #fff;
+        --bs-btn-hover-bg: #{darken($mae-brun, 7%)};
+        --bs-btn-hover-border-color: #{darken($mae-brun, 7%)};
+        --bs-btn-active-color: #fff;
+        --bs-btn-active-bg: #{darken($mae-brun, 10%)};
+        --bs-btn-active-border-color: #{darken($mae-brun, 10%)};
+        --bs-btn-disabled-bg: #{lighten($mae-brun, 25%)};
+        --bs-btn-disabled-border-color: #{lighten($mae-brun, 25%)};
+        --bs-btn-focus-shadow-rgb: 197, 161, 109;
+        // les combinaisons de couleurs d'Odoo (o_cc) fixent la couleur directement
+        background-color: $mae-brun !important;
+        border-color: $mae-brun !important;
+        color: $mae-ivoire !important;
+        &:hover, &:focus-visible, &:active { background-color: darken($mae-brun, 8%) !important; border-color: darken($mae-brun, 8%) !important; }
+        &:disabled, &.disabled { background-color: lighten($mae-brun, 25%) !important; border-color: lighten($mae-brun, 25%) !important; }
+    }
+    .btn-secondary, .btn-light, .btn-outline-primary {
+        --bs-btn-color: #{$mae-brun};
+        --bs-btn-bg: transparent;
+        --bs-btn-border-color: #{rgba($mae-brun, .35)};
+        --bs-btn-hover-color: #{$mae-brun};
+        --bs-btn-hover-bg: #{$mae-nude};
+        --bs-btn-hover-border-color: #{$mae-brun};
+        --bs-btn-active-bg: #{$mae-nude};
+        --bs-btn-active-color: #{$mae-brun};
+        background-color: transparent !important;
+        border-color: rgba($mae-brun, .35) !important;
+        color: $mae-brun !important;
+        &:hover, &:focus-visible, &:active { background-color: $mae-nude !important; border-color: $mae-brun !important; }
+    }
+    .btn {
+        border-radius: 999px;
+        letter-spacing: .06em;
+        transition: background-color .3s $mae-ease, color .3s $mae-ease, border-color .3s $mae-ease, transform .3s $mae-ease;
+    }
+    .btn-lg { padding: .85rem 2.2rem; font-size: 1rem; }
+    .form-control, .form-select { border-radius: .6rem; border-color: rgba($mae-brun, .2); }
+    .form-control:focus, .form-select:focus { border-color: $mae-or; box-shadow: 0 0 0 .2rem rgba($mae-or, .2); }
+    .form-check-input:checked { background-color: $mae-brun; border-color: $mae-brun; }
+    .badge.text-bg-primary, .bg-primary { background-color: $mae-brun !important; }
+    .text-primary { color: $mae-brun !important; }
+}
+
+// ---------- En-tête ----------
+header#top {
+    // Fond opaque : pas de backdrop-filter, qui piégerait le menu mobile (offcanvas) et élargirait la page
+    background-color: $mae-ivoire;
+    border-bottom: 1px solid rgba($mae-or, .25);
+    .navbar { background: transparent !important; }
+    .navbar-brand.logo img, .navbar-brand img {
+        height: 78px !important;
+        max-height: none;
+        width: auto;
+        transition: height .3s $mae-ease;
+    }
+    .nav-link {
+        color: $mae-brun !important;
+        font-size: .82rem;
+        text-transform: uppercase;
+        letter-spacing: .14em;
+        position: relative;
+        &::after {
+            content: ""; position: absolute; left: 50%; right: 50%; bottom: .2rem; height: 1px;
+            background: $mae-or; transition: left .3s $mae-ease, right .3s $mae-ease;
+        }
+        &:hover::after, &.active::after { left: .6rem; right: .6rem; }
+    }
+    .o_wsale_my_cart, .o_wsale_my_cart .fa, .navbar-toggler, .o_navlink_background, .btn.rounded-circle { color: $mae-brun !important; }
+    .navbar-toggler-icon { filter: sepia(.4) saturate(.6); }
+    .o_wsale_my_cart .badge, .my_cart_quantity { background-color: $mae-or !important; color: #fff !important; }
+    .btn-primary { font-size: .8rem; text-transform: uppercase; }
+}
+@include media-breakpoint-down(lg) {
+    header#top .navbar-brand.logo img, header#top .navbar-brand img { height: 56px !important; }
+    // grandes zones tactiles dans le menu mobile
+    .offcanvas .nav-link, .o_header_mobile .nav-link { padding-top: .85rem; padding-bottom: .85rem; font-size: .95rem; }
+}
+
+// ---------- Éléments génériques MAÉ ----------
+.mae_kicker {
+    display: inline-block;
+    font-family: $mae-sans;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .28em;
+    color: $mae-or-texte;
+    margin-bottom: .75rem;
+}
+.mae_display {
+    font-size: clamp(2.3rem, 5vw, 4.1rem);
+    line-height: 1.05;
+}
+.mae_h2 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); margin-bottom: 0; }
+.mae_lead { font-size: 1.12rem; line-height: 1.7; max-width: 34rem; margin: 1.5rem 0 2rem; }
+.mae_link {
+    color: $mae-brun; text-decoration: none; text-transform: uppercase; font-size: .78rem; letter-spacing: .18em;
+    border-bottom: 1px solid $mae-or; padding-bottom: .2rem; transition: color .3s;
+    &:hover { color: $mae-or-texte; }
+}
+.mae_section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+.mae_section_soft { background: $mae-nude; }
+.mae_section_head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem;
+    margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+.mae_todo { background: #fff3cd; color: #6b5310; padding: 0 .35em; border-radius: .25rem; font-size: .92em; }
+.mae_hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+
+// ---------- Bannière ----------
+.mae_hero {
+    min-height: unquote("min(88vh, 820px)");
+    display: flex; align-items: center;
+    background-size: cover; background-position: center;
+    padding: 4rem 0;
+    position: relative;
+    overflow: hidden;
+}
+.mae_hero_logo {
+    width: unquote("min(440px, 90%)"); height: auto;
+    filter: drop-shadow(0 30px 60px rgba($mae-brun, .12));
+    animation: mae-float 7s ease-in-out infinite;
+}
+@keyframes mae-float { 50% { transform: translateY(-10px); } }
+@include media-breakpoint-down(lg) {
+    .mae_hero { min-height: 78vh; text-align: center; }
+    .mae_hero .mae_lead { margin-left: auto; margin-right: auto; }
+}
+
+// ---------- Catégories ----------
+.mae_categories {
+    display: grid; gap: 1rem;
+    grid-template-columns: repeat(4, 1fr);
+    @include media-breakpoint-down(lg) { grid-template-columns: repeat(2, 1fr); }
+}
+.mae_cat {
+    position: relative; aspect-ratio: 4 / 5; border-radius: 1.25rem; overflow: hidden;
+    display: flex; align-items: flex-end; padding: 1.25rem; text-decoration: none;
+    background: linear-gradient(160deg, $mae-nude, $mae-rose);
+    transition: transform .5s $mae-ease, box-shadow .5s $mae-ease;
+    img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s $mae-ease; }
+    &::before {  // fin liseré doré
+        content: ""; position: absolute; inset: .6rem; border: 1px solid rgba($mae-or, .55); border-radius: .9rem;
+        z-index: 1; pointer-events: none;
+    }
+    &::after {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(180deg, transparent 45%, rgba($mae-brun, .45));
+        opacity: 0; transition: opacity .5s;
+    }
+    &:has(img)::after { opacity: 1; }
+    &.mae_cat_1 { background: linear-gradient(160deg, $mae-ivoire, $mae-nude); }
+    &.mae_cat_2 { background: linear-gradient(200deg, $mae-rose, $mae-nude); }
+    &.mae_cat_3 { background: linear-gradient(160deg, lighten($mae-or, 28%), $mae-nude); }
+    .mae_cat_name {
+        position: relative; z-index: 2; font-family: $mae-serif; font-size: clamp(1.15rem, 2vw, 1.5rem);
+        color: $mae-brun; line-height: 1.15;
+    }
+    &:has(img) .mae_cat_name { color: #fff; }
+    &:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -24px rgba($mae-brun, .45); img { transform: scale(1.06); } }
+}
+
+// ---------- Cartes produits ----------
+.mae_products {
+    display: grid; gap: clamp(1rem, 2vw, 1.75rem);
+    grid-template-columns: repeat(4, 1fr);
+    @include media-breakpoint-down(lg) { grid-template-columns: repeat(2, 1fr); }
+}
+.mae_card { display: flex; flex-direction: column; }
+.mae_card_media {
+    position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 1.1rem; overflow: hidden;
+    background: $mae-nude;
+}
+.mae_card_img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    transition: transform .9s $mae-ease, opacity .6s $mae-ease;
+}
+.mae_card_img_alt { opacity: 0; }
+.mae_card:hover {
+    .mae_card_img { transform: scale(1.05); }
+    .mae_card_img_alt { opacity: 1; }
+}
+.mae_badge {
+    position: absolute; top: .8rem; left: .8rem; z-index: 2;
+    background: $mae-brun; color: $mae-ivoire; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
+    padding: .35rem .7rem; border-radius: 999px;
+}
+.mae_badge_muted { background: rgba($mae-ivoire, .92); color: $mae-brun; }
+.mae_card_body { padding: 1rem .25rem 0; }
+.mae_card_title {
+    display: block; color: $mae-brun; text-decoration: none; font-size: 1rem; line-height: 1.35; margin-bottom: .35rem;
+    &:hover { color: $mae-or-texte; }
+}
+.mae_card_price { font-weight: 500; }
+.mae_price_old { color: rgba($mae-brun, .55); font-weight: 400; margin-left: .5rem; font-size: .9em; }
+
+// ---------- Univers ----------
+.mae_univers_visual {
+    background: radial-gradient(circle at 50% 45%, $mae-ivoire 0 38%, $mae-nude 39% 100%);
+    border-radius: 50%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: 12%;
+    box-shadow: inset 0 0 0 1px rgba($mae-or, .45), 0 0 0 14px $mae-ivoire, 0 0 0 15px rgba($mae-or, .35);
+}
+.mae_univers p { line-height: 1.85; max-width: 38rem; }
+.mae_univers .mae_h2 { margin-bottom: 1.5rem; }
+
+// ---------- Avantages ----------
+.mae_avantages {
+    border-top: 1px solid rgba($mae-or, .25); border-bottom: 1px solid rgba($mae-or, .25);
+    padding: 3.5rem 0;
+    .fa { font-size: 1.6rem; color: $mae-or; margin-bottom: 1rem; }
+    h3 { font-size: 1.3rem; margin-bottom: .4rem; }
+    p { font-size: .9rem; margin: 0; color: rgba($mae-brun, .85); }
+}
+
+// ---------- Avis ----------
+.mae_reviews {
+    display: grid; gap: 1.5rem; grid-template-columns: repeat(3, 1fr);
+    @include media-breakpoint-down(lg) { grid-template-columns: 1fr; }
+}
+.mae_review {
+    background: $mae-ivoire; border-radius: 1.25rem; padding: 2rem; margin: 0;
+    box-shadow: 0 20px 40px -30px rgba($mae-brun, .35);
+    blockquote { font-family: $mae-serif; font-size: 1.3rem; line-height: 1.45; margin: 1rem 0; }
+    figcaption { font-size: .85rem; color: rgba($mae-brun, .8); }
+}
+.mae_stars { color: $mae-or; letter-spacing: .15em; }
+
+// ---------- Newsletter ----------
+.mae_newsletter_section { background: linear-gradient(180deg, $mae-ivoire, $mae-nude); }
+.mae_newsletter_field {
+    display: flex; background: #fff; border: 1px solid rgba($mae-brun, .2); border-radius: 999px; padding: .3rem;
+    input { flex: 1; min-width: 0; border: 0; background: transparent; padding: .6rem 1rem; color: $mae-brun; outline: none; font-size: 1rem; }
+    button {
+        border: 0; border-radius: 999px; background: $mae-brun; color: $mae-ivoire; padding: .6rem 1.4rem;
+        letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; transition: background .3s;
+        &:hover { background: darken($mae-brun, 8%); }
+    }
+    &:focus-within { border-color: $mae-or; }
+}
+.mae_newsletter_msg { margin-top: .75rem; font-size: .9rem; color: #2f6b3c; }
+.mae_newsletter_msg_err { color: #a12a2a; }
+.mae_newsletter_section .form-check { display: inline-block; text-align: left; }
+
+// ---------- Pied de page ----------
+footer#bottom, footer.o_footer { background: $mae-brun !important; color: rgba($mae-ivoire, .85); }
+#wrapwrap .mae_footer a:not(.btn) { color: rgba($mae-ivoire, .85); &:hover { color: $mae-or; } }
+.mae_footer {
+    padding: 4.5rem 0 1.5rem;
+    color: rgba($mae-ivoire, .85);
+    a { color: rgba($mae-ivoire, .85); text-decoration: none; transition: color .3s; &:hover { color: $mae-or; } }
+    li { margin-bottom: .55rem; }
+    .mae_footer_logo { width: 150px; height: auto; background: $mae-ivoire; border-radius: 50%; padding: 12px; }
+    .mae_footer_title {
+        font-family: $mae-sans !important; font-size: .78rem !important; text-transform: uppercase; letter-spacing: .22em;
+        color: $mae-or !important; margin-bottom: 1.25rem;
+    }
+    .mae_newsletter_field { background: rgba($mae-ivoire, .08); border-color: rgba($mae-ivoire, .25);
+        input { color: $mae-ivoire; &::placeholder { color: rgba($mae-ivoire, .6); } }
+        button { background: $mae-or; color: $mae-brun; &:hover { background: lighten($mae-or, 8%); } }
+    }
+    .form-check-input { background-color: transparent; border-color: rgba($mae-ivoire, .5); }
+    .mae_newsletter_msg { color: $mae-rose; }
+}
+.mae_social a {
+    display: inline-flex; width: 44px; height: 44px; border-radius: 50%; align-items: center; justify-content: center;
+    border: 1px solid rgba($mae-ivoire, .3); margin-right: .4rem;
+    &:hover { border-color: $mae-or; }
+}
+.mae_footer_legal {
+    display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; justify-content: center;
+    border-top: 1px solid rgba($mae-ivoire, .15); margin-top: 3rem; padding-top: 1.5rem; font-size: .82rem;
+}
+.o_footer_copyright { background: darken($mae-brun, 6%) !important; color: rgba($mae-ivoire, .7) !important;
+    a { color: rgba($mae-ivoire, .8) !important; } .text-muted { color: rgba($mae-ivoire, .6) !important; } }
+
+// ---------- Pages légales ----------
+.mae_page_banner { padding: clamp(3rem, 7vw, 5rem) 0; background: linear-gradient(135deg, $mae-ivoire, $mae-nude); }
+.mae_legal_body {
+    max-width: 52rem; line-height: 1.8;
+    h2 { font-size: 1.75rem; margin: 2.5rem 0 1rem; }
+}
+.mae_table { font-size: .92rem; th { font-weight: 500; background: $mae-nude; } }
+.mae_note { font-size: .9rem; color: rgba($mae-brun, .8); }
+.mae_formulaire { border: 1px dashed rgba($mae-brun, .35); border-radius: 1rem; padding: 1.5rem 2rem; background: #fff; }
+
+// ---------- Boutique (pages Odoo) ----------
+#wrapwrap .oe_website_sale, #wrapwrap #products_grid {
+    .oe_product_cart {
+        border: 0 !important; background: transparent; box-shadow: none;
+        .oe_product_image { border-radius: 1.1rem; overflow: hidden; background: $mae-nude; }
+        .oe_product_image img { transition: transform .9s $mae-ease; }
+        &:hover .oe_product_image img { transform: scale(1.05); }
+        .o_wsale_products_item_title a { color: $mae-brun; font-weight: 400; }
+        .product_price { color: $mae-brun; }
+    }
+    .o_ribbon, .o_wsale_ribbon { background-color: $mae-brun; color: $mae-ivoire; }
+    .oe_price { color: $mae-brun; }
+    .oe_default_price, del { color: rgba($mae-brun, .55); }
+}
+#wrapwrap #product_detail {
+    h1 { font-size: clamp(2rem, 3.5vw, 2.8rem); }
+    .product_price .oe_price { font-size: 1.6rem; font-weight: 500; }
+    #add_to_cart, .o_we_buy_now { padding: .9rem 2rem; text-transform: uppercase; font-size: .85rem; }
+    .o_carousel_product_outer, .carousel-item img { border-radius: 1.1rem; }
+}
+.mae_product_infos {
+    font-size: .88rem; border-top: 1px solid rgba($mae-or, .3); padding-top: 1rem; width: 100%;
+    li { margin-bottom: .45rem; }
+    .fa { color: $mae-or; width: 1.4rem; }
+}
+.mae_similaires { padding-top: 2rem; }
+.mae_free_ship {
+    background: $mae-nude; border-radius: .9rem; padding: .9rem 1.2rem; margin-bottom: 1.25rem; font-size: .92rem;
+}
+.mae_free_ship_bar { height: 4px; background: rgba($mae-brun, .12); border-radius: 4px; margin-top: .6rem; overflow: hidden;
+    span { display: block; height: 100%; background: $mae-or; border-radius: 4px; transition: width .6s $mae-ease; } }
+.mae_free_ship_ok { background: rgba($mae-rose, .45); }
+.mae_delai { display: block; margin-left: 1.9rem; }
+
+// Bandeau cookies
+#website_cookies_bar .modal-content, .o_cookies_discrete .modal-content { border-radius: 1rem; }
+
+// ---------- Animations d'apparition (désactivées si l'utilisateur réduit les animations) ----------
+html.mae_js {
+    .mae_reveal, .mae_section_head, .mae_card, .mae_cat, .mae_review {
+        opacity: 0; transform: translateY(18px);
+        transition: opacity .9s $mae-ease, transform .9s $mae-ease;
+        &.mae_in { opacity: 1; transform: none; }
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html.mae_js .mae_reveal, html.mae_js .mae_section_head, html.mae_js .mae_card, html.mae_js .mae_cat, html.mae_js .mae_review {
+        opacity: 1 !important; transform: none !important; transition: none !important;
+    }
+    .mae_hero_logo { animation: none; }
+}
+// En mode édition du site, tout reste visible
+body.editor_enable html.mae_js *, .o_editable .mae_reveal { opacity: 1 !important; transform: none !important; }
+
+// Étoiles des avis aux couleurs de la marque
+#wrapwrap .o_website_rating_static, #wrapwrap .o_rating_star_card, #wrapwrap .o_portal_chatter .fa-star,
+#wrapwrap .o_portal_chatter .fa-star-o, #wrapwrap .o_portal_chatter .fa-star-half-o, #wrapwrap .o_website_rating_static .fa {
+    color: $mae-or !important;
+}
+
+// Garde-fou mobile : aucune section ne doit élargir la page horizontalement
+.mae, .mae_footer { overflow-x: clip; }

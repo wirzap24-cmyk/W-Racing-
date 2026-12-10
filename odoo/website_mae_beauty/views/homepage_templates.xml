@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="homepage" inherit_id="website.homepage" name="MAÉ : accueil">
+        <xpath expr="//div[@id='wrap']" position="replace">
+            <t t-set="additional_title" t-value="'Produits d\'onglerie haut de gamme'"/>
+            <div id="wrap" class="mae">
+                <!-- ===== Bannière (zone modifiable dans l'éditeur du site : image, textes, bouton) ===== -->
+                <div class="oe_structure oe_structure_solo" id="mae_hero_zone">
+                    <section class="mae_hero oe_img_bg o_bg_img_center"
+                             style="background-image: url('/website_mae_beauty/static/src/img/hero.jpg');">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-lg-6 mae_hero_text">
+                                    <span class="mae_kicker mae_reveal">Onglerie &amp; beauté des ongles</span>
+                                    <h1 class="mae_display mae_reveal">La beauté jusque dans les moindres détails.</h1>
+                                    <p class="mae_lead mae_reveal">Gels, vernis semi-permanents, press-on nails et accessoires :
+                                        une sélection pensée pour des ongles impeccables, en salon comme à la maison.</p>
+                                    <div class="mae_reveal">
+                                        <a href="/shop" class="btn btn-primary btn-lg mae_btn">Découvrir la boutique</a>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 d-none d-lg-flex justify-content-center">
+                                    <img src="/website_mae_beauty/static/src/img/logo_mae_beauty.png" alt="MAÉ BEAUTY"
+                                         class="mae_hero_logo mae_reveal" width="440" height="367"/>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- ===== Catégories ===== -->
+                <t t-set="categories" t-value="website.mae_categories()"/>
+                <section t-if="categories" class="mae_section" id="categories">
+                    <div class="container">
+                        <div class="mae_section_head justify-content-center text-center">
+                            <div>
+                                <span class="mae_kicker">Explorer</span>
+                                <h2 class="mae_h2">Nos univers</h2>
+                            </div>
+                        </div>
+                        <div class="mae_categories">
+                            <a t-foreach="categories" t-as="cat" t-attf-href="/shop/category/#{slug(cat)}"
+                               t-attf-class="mae_cat mae_cat_#{cat_index % 4}">
+                                <img t-if="cat.image_128" t-attf-src="/web/image/product.public.category/#{cat.id}/image_512"
+                                     t-att-alt="cat.name" loading="lazy"/>
+                                <span class="mae_cat_name" t-out="cat.name"/>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== Nouveautés ===== -->
+                <t t-set="produits" t-value="website.mae_nouveautes()"/>
+                <t t-if="produits" t-call="website_mae_beauty.rangee_produits">
+                    <t t-set="section_id" t-value="'nouveautes'"/>
+                    <t t-set="surtitre" t-value="'Fraîchement arrivés'"/>
+                    <t t-set="titre" t-value="'Nouveautés'"/>
+                    <t t-set="lien" t-value="'/shop?order=create_date+desc'"/>
+                </t>
+                <section t-if="not produits" class="mae_section text-center">
+                    <div class="container">
+                        <span class="mae_kicker">Bientôt</span>
+                        <h2 class="mae_h2">Notre collection arrive très vite</h2>
+                        <p class="text-muted">Inscrivez-vous à la newsletter pour être prévenue de l'ouverture.</p>
+                    </div>
+                </section>
+
+                <!-- ===== Univers MAÉ BEAUTY (zone modifiable) ===== -->
+                <div class="oe_structure oe_structure_solo" id="mae_univers_zone">
+                    <section class="mae_section mae_univers" id="univers">
+                        <div class="container">
+                            <div class="row align-items-center g-4 g-lg-5">
+                                <div class="col-lg-5">
+                                    <div class="mae_univers_visual">
+                                        <img src="/website_mae_beauty/static/src/img/logo_mae_beauty.png" alt="Univers MAÉ BEAUTY"
+                                             loading="lazy" class="img-fluid"/>
+                                    </div>
+                                </div>
+                                <div class="col-lg-7">
+                                    <span class="mae_kicker">L'univers MAÉ BEAUTY</span>
+                                    <h2 class="mae_h2">L'élégance au bout des doigts</h2>
+                                    <p>MAÉ BEAUTY réunit des produits d'onglerie choisis pour leur qualité, leur tenue et leur
+                                        élégance. Notre ambition : rendre accessible une manucure soignée et raffinée, que vous
+                                        soyez prothésiste ongulaire ou passionnée qui débute à la maison.</p>
+                                    <p>Des teintes intemporelles aux tendances du moment, chaque produit est présenté avec
+                                        clarté pour vous aider à choisir en toute confiance.</p>
+                                    <a href="/shop" class="mae_link">Découvrir la sélection <i class="fa fa-long-arrow-right ms-1"/></a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- ===== Meilleures ventes (calculées sur les ventes réelles) ===== -->
+                <t t-set="produits" t-value="website.mae_meilleures_ventes()"/>
+                <t t-if="produits" t-call="website_mae_beauty.rangee_produits">
+                    <t t-set="section_id" t-value="'meilleures-ventes'"/>
+                    <t t-set="section_class" t-value="'mae_section_soft'"/>
+                    <t t-set="surtitre" t-value="'Les préférés'"/>
+                    <t t-set="titre" t-value="'Meilleures ventes'"/>
+                    <t t-set="lien" t-value="'/shop?order=mae_popularite+desc'"/>
+                </t>
+
+                <!-- ===== Coups de cœur (produits « mis en avant ») ===== -->
+                <t t-set="produits" t-value="website.mae_coups_de_coeur()"/>
+                <t t-if="produits" t-call="website_mae_beauty.rangee_produits">
+                    <t t-set="section_id" t-value="'coups-de-coeur'"/>
+                    <t t-set="surtitre" t-value="'Sélection'"/>
+                    <t t-set="titre" t-value="'Nos coups de cœur'"/>
+                </t>
+
+                <!-- ===== Avantages (uniquement des engagements vérifiables) ===== -->
+                <t t-set="seuil_offert" t-value="website.mae_livraison_offerte()"/>
+                <section class="mae_section mae_avantages">
+                    <div class="container">
+                        <div class="row g-4 text-center">
+                            <div class="col-6 col-lg-3">
+                                <i class="fa fa-lock"/>
+                                <h3>Paiement sécurisé</h3>
+                                <p>Transactions chiffrées, aucune donnée bancaire conservée sur le site.</p>
+                            </div>
+                            <div class="col-6 col-lg-3">
+                                <i class="fa fa-truck"/>
+                                <t t-if="seuil_offert">
+                                    <h3>Livraison offerte</h3>
+                                    <p>Dès <span t-out="seuil_offert" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/> d'achat.</p>
+                                </t>
+                                <t t-else="">
+                                    <h3>Commande suivie</h3>
+                                    <p>Suivez chaque étape depuis votre espace client.</p>
+                                </t>
+                            </div>
+                            <div class="col-6 col-lg-3">
+                                <i class="fa fa-undo"/>
+                                <h3>14 jours pour changer d'avis</h3>
+                                <p><a href="/retractation">Droit de rétractation</a> selon nos conditions.</p>
+                            </div>
+                            <div class="col-6 col-lg-3">
+                                <i class="fa fa-comments-o"/>
+                                <h3>À votre écoute</h3>
+                                <p>Une question ? <a href="/contactus">Écrivez-nous</a>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== Avis clients (avis réels laissés sur les fiches produits) ===== -->
+                <t t-set="avis" t-value="website.mae_avis()"/>
+                <section t-if="avis" class="mae_section mae_section_soft" id="avis">
+                    <div class="container">
+                        <div class="mae_section_head justify-content-center text-center">
+                            <div>
+                                <span class="mae_kicker">Avis vérifiés</span>
+                                <h2 class="mae_h2">Elles en parlent</h2>
+                            </div>
+                        </div>
+                        <div class="mae_reviews">
+                            <figure t-foreach="avis" t-as="a" class="mae_review">
+                                <div class="mae_stars" t-att-aria-label="'%s sur 5' % int(a.rating)">
+                                    <t t-foreach="range(5)" t-as="i"><i t-attf-class="fa #{'fa-star' if i &lt; int(a.rating) else 'fa-star-o'}"/></t>
+                                </div>
+                                <blockquote t-out="a.feedback"/>
+                                <figcaption>
+                                    <strong t-out="website.mae_prenom(a.partner_id.name)"/>
+                                    <span> · <t t-out="a.res_name"/></span>
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== Newsletter ===== -->
+                <section class="mae_section mae_newsletter_section" id="newsletter">
+                    <div class="container">
+                        <div class="row justify-content-center text-center">
+                            <div class="col-lg-7">
+                                <span class="mae_kicker">Restons en contact</span>
+                                <h2 class="mae_h2">Rejoignez le cercle MAÉ BEAUTY</h2>
+                                <p class="mb-4">Recevez en avant-première nos nouveautés, nos conseils et nos offres.</p>
+                                <t t-call="website_mae_beauty.formulaire_newsletter">
+                                    <t t-set="nl_id" t-value="'home'"/>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </xpath>
+    </template>
+</odoo>

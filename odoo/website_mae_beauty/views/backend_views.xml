@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ================= Produits ================= -->
+    <record id="product_template_form_mae" model="ir.ui.view">
+        <field name="name">product.template.form.mae</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="MAÉ BEAUTY" name="mae_beauty">
+                    <group>
+                        <group string="Boutique">
+                            <field name="mae_statut" widget="badge"
+                                   decoration-success="mae_statut == 'disponible'"
+                                   decoration-danger="mae_statut == 'epuise'"
+                                   decoration-muted="mae_statut == 'masque'"/>
+                            <field name="mae_coup_de_coeur" widget="boolean_toggle"/>
+                            <field name="mae_popularite"/>
+                        </group>
+                        <group string="Stock">
+                            <field name="mae_seuil_stock"/>
+                            <field name="mae_stock_faible"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        Astuce : pour masquer un produit, désactivez « Publié » ; pour afficher un prix promotionnel,
+                        renseignez le « prix barré » (Prix de comparaison) dans l'onglet Ventes.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_list_mae" model="ir.ui.view">
+        <field name="name">product.template.list.mae</field>
+        <field name="model">product.template</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="mae_stock_faible and is_published" decoration-muted="not is_published">
+                <field name="website_sequence" widget="handle"/>
+                <field name="image_128" widget="image" options="{'size': [40, 40]}" string=""/>
+                <field name="default_code" string="Réf."/>
+                <field name="name"/>
+                <field name="public_categ_ids" widget="many2many_tags" string="Catégories"/>
+                <field name="product_variant_count" string="Variantes" optional="show"/>
+                <field name="list_price" string="Prix"/>
+                <field name="compare_list_price" string="Prix barré" optional="show"/>
+                <field name="qty_available" string="Stock"/>
+                <field name="mae_seuil_stock" string="Seuil" optional="hide"/>
+                <field name="mae_popularite" string="Vendus (12 mois)" optional="show"/>
+                <field name="mae_stock_faible" column_invisible="True"/>
+                <field name="mae_statut" widget="badge"
+                       decoration-success="mae_statut == 'disponible'"
+                       decoration-danger="mae_statut == 'epuise'"/>
+                <field name="mae_coup_de_coeur" widget="boolean_toggle" string="Mis en avant"/>
+                <field name="is_published" widget="boolean_toggle" string="Publié"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="product_template_search_mae" model="ir.ui.view">
+        <field name="name">product.template.search.mae</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='filter_to_sell']" position="before">
+                <filter name="mae_stock_faible" string="Stock faible" domain="[('mae_stock_faible', '=', True)]"/>
+                <filter name="mae_epuise" string="Épuisés" domain="[('is_storable', '=', True), ('qty_available', '&lt;=', 0)]"/>
+                <filter name="mae_masques" string="Masqués" domain="[('is_published', '=', False)]"/>
+                <filter name="mae_en_avant" string="Mis en avant" domain="[('mae_coup_de_coeur', '=', True)]"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_produits" model="ir.actions.act_window">
+        <field name="name">Produits</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="view_id" ref="product_template_list_mae"/>
+        <field name="domain">[('sale_ok', '=', True), ('type', '=', 'consu')]</field>
+        <field name="context">{'default_sale_ok': True, 'default_is_published': False, 'default_type': 'consu', 'default_is_storable': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Ajoutez votre premier produit</p>
+            <p>Nom, photos, prix, prix barré, stock, référence, variantes (couleur, contenance, taille) et catégories :
+               tout se règle depuis la fiche produit. Un produit n'apparaît sur le site qu'une fois « Publié ».</p>
+        </field>
+    </record>
+
+    <record id="action_alertes_stock" model="ir.actions.act_window">
+        <field name="name">Alertes de stock</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="product_template_list_mae"/>
+        <field name="domain">[('sale_ok', '=', True), ('type', '=', 'consu'), ('mae_stock_faible', '=', True)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Aucun produit en stock faible</p>
+            <p>Les produits dont le stock passe sous leur seuil d'alerte apparaissent ici.</p>
+        </field>
+    </record>
+
+    <!-- ================= Livraison ================= -->
+    <record id="delivery_carrier_form_mae" model="ir.ui.view">
+        <field name="name">delivery.carrier.form.mae</field>
+        <field name="model">delivery.carrier</field>
+        <field name="inherit_id" ref="delivery.view_delivery_carrier_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='free_over_amount']" position="after">
+                <field name="mae_delai" placeholder="ex. 2 à 4 jours ouvrés"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ================= Informations légales ================= -->
+    <record id="company_legal_form" model="ir.ui.view">
+        <field name="name">res.company.mae.legal</field>
+        <field name="model">res.company</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="Informations légales">
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        Ces informations alimentent automatiquement les mentions légales, les CGV, la politique de
+                        confidentialité et le pied de page du site. Tant qu'un champ est vide, le site affiche
+                        « [à compléter] ».
+                    </div>
+                    <group>
+                        <group string="Entreprise">
+                            <field name="name" string="Nom commercial"/>
+                            <field name="mae_raison_sociale"/>
+                            <field name="mae_forme_juridique"/>
+                            <field name="mae_capital"/>
+                            <field name="company_registry" string="SIRET"/>
+                            <field name="mae_rcs"/>
+                            <field name="vat" string="N° TVA intracommunautaire"/>
+                        </group>
+                        <group string="Coordonnées">
+                            <field name="street"/>
+                            <field name="street2"/>
+                            <field name="zip"/>
+                            <field name="city"/>
+                            <field name="country_id"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Site web">
+                            <field name="mae_directeur_publication"/>
+                            <field name="mae_hebergeur"/>
+                        </group>
+                        <group string="Clientes">
+                            <field name="mae_mediateur"/>
+                            <field name="mae_contact_rgpd"/>
+                            <field name="mae_adresse_retours"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_infos_legales" model="ir.actions.act_window">
+        <field name="name">Informations légales</field>
+        <field name="res_model">res.company</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="company_legal_form"/>
+        <field name="res_id" ref="base.main_company"/>
+        <field name="target">current</field>
+    </record>
+
+    <!-- ================= Menu MAÉ BEAUTY ================= -->
+    <menuitem id="menu_root" name="MAÉ BEAUTY" sequence="1"
+              web_icon="website_mae_beauty,static/description/icon.png"
+              groups="sales_team.group_sale_salesman"/>
+
+    <menuitem id="menu_dashboard" name="Tableau de bord" parent="menu_root" sequence="1"
+              action="website_sale.sale_report_action_dashboard"/>
+
+    <menuitem id="menu_ventes" name="Commandes" parent="menu_root" sequence="10"/>
+    <menuitem id="menu_commandes" name="Commandes" parent="menu_ventes" sequence="1"
+              action="website_sale.action_orders_ecommerce"/>
+    <menuitem id="menu_paniers" name="Paniers abandonnés" parent="menu_ventes" sequence="2"
+              action="website_sale.action_view_abandoned_tree"/>
+    <menuitem id="menu_clients" name="Clientes" parent="menu_ventes" sequence="3"
+              action="account.res_partner_action_customer"/>
+
+    <menuitem id="menu_catalogue" name="Catalogue" parent="menu_root" sequence="20"/>
+    <menuitem id="menu_produits" name="Produits" parent="menu_catalogue" sequence="1" action="action_produits"/>
+    <menuitem id="menu_alertes" name="Alertes de stock" parent="menu_catalogue" sequence="2" action="action_alertes_stock"/>
+    <menuitem id="menu_categories" name="Catégories" parent="menu_catalogue" sequence="3"
+              action="website_sale.product_public_category_action"/>
+    <menuitem id="menu_attributs" name="Variantes (couleurs, tailles…)" parent="menu_catalogue" sequence="4"
+              action="product.attribute_action"/>
+    <menuitem id="menu_avis" name="Avis clients" parent="menu_catalogue" sequence="5"
+              action="rating.rating_rating_action"/>
+
+    <menuitem id="menu_marketing" name="Marketing" parent="menu_root" sequence="30"/>
+    <menuitem id="menu_promos" name="Promotions, codes &amp; fidélité" parent="menu_marketing" sequence="1"
+              action="loyalty.loyalty_program_discount_loyalty_action"/>
+    <menuitem id="menu_newsletter" name="Abonnées newsletter" parent="menu_marketing" sequence="2"
+              action="mass_mailing.action_view_mass_mailing_contacts"/>
+
+    <menuitem id="menu_config" name="Configuration" parent="menu_root" sequence="90"
+              groups="sales_team.group_sale_manager"/>
+    <menuitem id="menu_livraison" name="Modes de livraison" parent="menu_config" sequence="1"
+              action="delivery.action_delivery_carrier_form"/>
+    <menuitem id="menu_paiement" name="Paiement (Stripe)" parent="menu_config" sequence="2"
+              action="payment.action_payment_provider"/>
+    <menuitem id="menu_legal" name="Informations légales" parent="menu_config" sequence="3"
+              action="action_infos_legales"/>
+    <menuitem id="menu_parametres" name="Paramètres de la boutique" parent="menu_config" sequence="4"
+              action="website.action_website_configuration"/>
+</odoo>
