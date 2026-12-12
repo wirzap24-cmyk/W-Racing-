@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAÉ BEAUTY — Présentation de la boutique</title>
+<style>
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Jost";src:url(fonts/jost-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Jost";src:url(fonts/jost-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{
+  --rose:#E8C8CC; --beige:#F5EDE5; --blanc:#FFFDFC; --or:#C5A16D; --brun:#59464A;
+  --brun-doux:#7a6569; --ligne:#e9dcd4; --ok:#5f7d62; --attention:#a9773a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blanc);color:var(--brun);font:400 17px/1.65 "Jost",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Cormorant",Georgia,serif;font-weight:500;line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6vw,4rem)}
+h2{font-size:clamp(2rem,4.2vw,2.9rem)}
+h3{font-size:1.6rem}
+p{margin:0 0 1em;max-width:68ch;text-wrap:pretty}
+a{color:var(--brun)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.surtitre{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--or);margin:0 0 .9em}
+.muted{color:var(--brun-doux)}
+.small{font-size:.9rem}
+
+/* Navigation */
+nav.sommaire{position:sticky;top:0;z-index:10;background:rgba(255,253,252,.97);border-bottom:1px solid var(--ligne)}
+nav.sommaire .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.sommaire a{flex:none;text-decoration:none;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:999px;color:var(--brun-doux)}
+nav.sommaire a:hover{background:var(--beige);color:var(--brun)}
+nav.sommaire .marque{font-family:"Cormorant",serif;font-size:1.25rem;letter-spacing:.1em;text-transform:none;color:var(--brun);margin-right:8px}
+
+/* Hero */
+header.hero{background:linear-gradient(135deg,var(--beige),var(--blanc) 60%);border-bottom:1px solid var(--ligne)}
+header.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:72px}
+header.hero img.logo{width:min(300px,70%);margin:0 auto}
+.etapes{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.etapes li{display:flex;gap:14px;align-items:flex-start}
+.etapes .num{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--or);color:var(--or);display:grid;place-items:center;font-family:"Cormorant",serif;font-size:1.2rem}
+.badge-test{display:inline-block;font-size:.8rem;background:var(--brun);color:var(--blanc);padding:4px 12px;border-radius:999px;letter-spacing:.06em;margin-bottom:18px}
+
+section{padding:80px 0;border-bottom:1px solid var(--ligne)}
+section.teinte{background:var(--beige)}
+.intro{margin-bottom:36px}
+
+/* Galerie */
+.bloc{margin:0 0 72px}
+.bloc:last-child{margin-bottom:0}
+.bloc-grille{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:start}
+.capture{border-radius:10px;overflow:hidden;border:1px solid var(--ligne);background:#fff;box-shadow:0 18px 40px -28px rgba(89,70,74,.45)}
+.capture img{width:100%;height:auto;cursor:zoom-in}
+.mobiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mobiles .capture{border-radius:18px}
+.legende{font-size:.85rem;color:var(--brun-doux);margin:8px 2px 0}
+ul.points{padding-left:1.1em;margin:0 0 1.2em}
+ul.points li{margin-bottom:.35em}
+
+/* Avis par section */
+.avis{border-top:1px solid var(--ligne);padding-top:18px;margin-top:8px}
+.avis .question{font-weight:500;margin-bottom:10px}
+.choix{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.choix label{position:relative}
+.choix input{position:absolute;opacity:0;pointer-events:none}
+.choix span{display:inline-block;padding:8px 16px;border:1px solid var(--ligne);border-radius:999px;font-size:.9rem;cursor:pointer;background:#fff;transition:background .15s,border-color .15s}
+.choix label:hover span{border-color:var(--or)}
+.choix input:checked + span{background:var(--brun);border-color:var(--brun);color:var(--blanc)}
+.choix input:focus-visible + span{outline:2px solid var(--or);outline-offset:2px}
+textarea,input[type=text],input[type=url]{width:100%;font:inherit;font-size:.95rem;color:var(--brun);background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--or);outline-offset:1px;border-color:var(--or)}
+
+/* Test */
+.demo{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:24px 28px;margin-bottom:40px}
+.btn{display:inline-block;font:500 .95rem "Jost",sans-serif;letter-spacing:.05em;text-decoration:none;border:none;cursor:pointer;padding:14px 28px;border-radius:999px;background:var(--brun);color:var(--blanc)}
+.btn:hover{background:#45363a}
+.btn.secondaire{background:transparent;color:var(--brun);border:1px solid var(--brun)}
+.btn.secondaire:hover{background:var(--beige)}
+.btn[disabled]{opacity:.5;cursor:default}
+.parcours{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
+.parcours li{border-bottom:1px solid var(--ligne);padding:16px 0}
+.parcours label{display:flex;gap:14px;cursor:pointer}
+.parcours input{flex:none;width:20px;height:20px;margin-top:4px;accent-color:var(--brun)}
+.parcours strong{display:block;font-weight:500}
+.parcours .detail{font-size:.9rem;color:var(--brun-doux)}
+.parcours textarea{margin-top:10px;min-height:56px;display:none}
+.parcours li.fait textarea{display:block}
+
+/* À fournir */
+.fournir{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+.fournir div{border-top:1px solid var(--or);padding:18px 0 24px}
+.fournir h3{font-size:1.3rem;margin-bottom:.3em}
+.fournir p{font-size:.95rem;color:var(--brun-doux);margin:0}
+
+/* Options */
+.filtres{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.option{border-top:1px solid var(--ligne);padding:22px 0 26px}
+.option h3{font-size:1.45rem;margin-bottom:.2em}
+.option .pourquoi{font-size:.95rem;margin-bottom:.6em}
+.option .note{font-size:.85rem;color:var(--brun-doux);margin-bottom:12px}
+.option .choix span{font-size:.85rem;padding:6px 14px}
+.option.choisie-oui{border-top-color:var(--or)}
+.compteur{font-size:.9rem;color:var(--brun-doux)}
+
+/* Envoi */
+.envoi{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.champ{margin-bottom:18px}
+.champ label{display:block;font-weight:500;margin-bottom:6px}
+.recap{background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:22px 24px;font-size:.92rem;max-height:520px;overflow:auto}
+.recap h4{font-family:"Cormorant",serif;font-weight:500;font-size:1.2rem;margin:14px 0 4px}
+.recap h4:first-child{margin-top:0}
+.recap ul{margin:0;padding-left:1.1em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.statut{margin-top:16px;font-size:.95rem;min-height:1.5em}
+.statut.ok{color:var(--ok)}
+.statut.erreur{color:#9b3d3d}
+
+footer{padding:40px 0 60px;text-align:center;font-size:.85rem;color:var(--brun-doux)}
+
+/* Zoom */
+dialog.zoom{border:none;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog.zoom::backdrop{background:rgba(40,30,32,.82)}
+dialog.zoom img{max-width:96vw;max-height:94vh;object-fit:contain;border-radius:8px;cursor:zoom-out}
+
+@media (max-width:860px){
+  header.hero .wrap,.bloc-grille,.envoi{grid-template-columns:1fr;gap:28px}
+  header.hero .wrap{padding-top:44px;padding-bottom:44px}
+  header.hero .visuel{order:-1}
+  header.hero img.logo{width:180px}
+  .parcours,.options{grid-template-columns:1fr}
+  .fournir{grid-template-columns:1fr}
+  section{padding:56px 0}
+  .mobiles{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="sommaire" aria-label="Sommaire">
+  <div class="wrap">
+    <span class="marque">MAÉ BEAUTY</span>
+    <a href="#decouvrir">Découvrir</a>
+    <a href="#tester">Tester</a>
+    <a href="#fournir">À fournir</a>
+    <a href="#options">Après le lancement</a>
+    <a href="#envoyer">Envoyer mon avis</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge-test">Version de test — pas encore en ligne</span>
+      <p class="surtitre">Présentation de votre boutique</p>
+      <h1>Votre boutique en ligne, prête à être relue.</h1>
+      <p>Cette page vous montre la boutique MAÉ BEAUTY telle qu'elle est aujourd'hui. Prenez le temps de la parcourir : vos remarques nous permettront de l'ajuster avant l'ouverture, et de choisir ensemble ce que l'on ajoutera ensuite.</p>
+      <ol class="etapes">
+        <li><span class="num">1</span><span><strong>Découvrez</strong> chaque partie du site et dites ce qui vous plaît ou non.</span></li>
+        <li><span class="num">2</span><span><strong>Testez</strong> vous-même une commande sur la version de démonstration.</span></li>
+        <li><span class="num">3</span><span><strong>Choisissez</strong> les options à prévoir après le lancement, puis envoyez votre avis en bas de page.</span></li>
+      </ol>
+      <p class="small muted" style="margin-top:22px">Vos réponses sont gardées sur cet appareil pendant que vous remplissez la page : vous pouvez la fermer et revenir plus tard.</p>
+    </div>
+    <div class="visuel"><img class="logo" src="img/logo.png" alt="Logo MAÉ BEAUTY" width="360" height="300"></div>
+  </div>
+</header>
+
+<!-- ================= DÉCOUVRIR ================= -->
+<section id="decouvrir">
+  <div class="wrap">
+    <div class="intro">
+      <p class="surtitre">Étape 1</p>
+      <h2>Découvrir la boutique</h2>
+      <p>Les images ci-dessous sont des captures de la boutique en fonctionnement. Les articles marqués <strong>[TEST]</strong> sont des exemples qui servent uniquement aux essais : ils seront remplacés par vos vrais produits, avec vos photos et vos prix. Cliquez sur une image pour l'agrandir.</p>
+    </div>
+
+    <div class="bloc" data-section="accueil">
+      <div class="bloc-grille">
+        <div>
+          <div class="capture"><img src="img/accueil.jpg" alt="Page d'accueil sur ordinateur" loading="lazy" width="1440" height="900"></div>
+          <p class="legende">Page d'accueil sur ordinateur</p>
+        </div>
+        <div>
+          <h3>La page d'accueil</h3>
+          <ul class="points">
+            <li>Votre phrase « La beauté jusque dans les moindres détails. » et le bouton « Découvrir la boutique ».</li>
+            <li>Plus bas : les catégories, les nouveautés, les meilleures ventes et vos coups de cœur.</li>
+            <li>Les avis affichés sont uniquement ceux laissés par de vraies clientes : la rubrique reste masquée tant qu'il n'y en a pas.</li>
+            <li>Une inscription à la newsletter, avec case de consentement.</li>
+          </ul>
+          <div class="avis" data-avis="accueil"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloc" data-section="boutique">
+      <div class="bloc-grille">
+        <div>
+          <div class="capture"><img src="img/boutique.jpg" alt="Liste des produits avec filtres" loading="lazy" width="1366" height="1100"></div>
+          <p class="legende">La boutique : catégories, filtres par couleur et par prix, tri</p>
+        </div>
+        <div>
+          <h3>La boutique et les catégories</h3>
+          <ul class="points">
+            <li>8 catégories : gels UV &amp; LED, vernis semi-permanents, capsules &amp; faux ongles, press-on nails, poudres &amp; nail art, pinceaux &amp; accessoires, matériel professionnel, kits pour débutantes.</li>
+            <li>Filtres par couleur et fourchette de prix, recherche, et tri (prix, nouveautés, popularité).</li>
+            <li>Prix barré automatique quand un produit est en promotion.</li>
+          </ul>
+          <div class="avis" data-avis="boutique"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloc" data-section="fiche">
+      <div class="bloc-grille">
+        <div>
+          <div class="capture"><img src="img/fiche.jpg" alt="Fiche produit sur ordinateur" loading="lazy" width="1366" height="1000"></div>
+          <p class="legende">Une fiche produit</p>
+        </div>
+        <div>
+          <h3>La fiche produit</h3>
+          <ul class="points">
+            <li>Plusieurs photos, choix de la teinte, de la contenance ou de la taille.</li>
+            <li>Stock affiché : quand un produit est épuisé, il n'est plus possible de le commander.</li>
+            <li>Description, conseils d'utilisation, composition, précautions.</li>
+            <li>Produits similaires en bas de page, et avis des clientes.</li>
+          </ul>
+          <div class="avis" data-avis="fiche"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloc" data-section="commande">
+      <div class="bloc-grille">
+        <div class="mobiles">
+          <div><div class="capture"><img src="img/mobile-panier.jpg" alt="Panier sur téléphone" loading="lazy" width="585" height="996"></div><p class="legende">Panier</p></div>
+          <div><div class="capture"><img src="img/mobile-livraison.jpg" alt="Choix de livraison sur téléphone" loading="lazy" width="585" height="996"></div><p class="legende">Livraison</p></div>
+          <div><div class="capture"><img src="img/mobile-paiement.jpg" alt="Paiement sur téléphone" loading="lazy" width="585" height="996"></div><p class="legende">Paiement</p></div>
+        </div>
+        <div>
+          <h3>Panier, livraison et paiement</h3>
+          <ul class="points">
+            <li>Commande possible sans créer de compte.</li>
+            <li>Code promo, barre « plus que X € pour la livraison offerte ».</li>
+            <li>Paiement par carte via Stripe : aucune donnée bancaire n'est stockée sur votre site.</li>
+            <li>Confirmation par e-mail et suivi dans l'espace client.</li>
+          </ul>
+          <p class="small muted">Les modes et tarifs de livraison visibles ici sont des exemples de test : ils seront remplacés par les vôtres.</p>
+          <div class="avis" data-avis="commande"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloc" data-section="mobile">
+      <div class="bloc-grille">
+        <div class="mobiles">
+          <div><div class="capture"><img src="img/mobile-accueil.jpg" alt="Accueil sur téléphone" loading="lazy" width="585" height="996"></div><p class="legende">Accueil</p></div>
+          <div><div class="capture"><img src="img/mobile-fiche.jpg" alt="Fiche produit sur téléphone" loading="lazy" width="585" height="996"></div><p class="legende">Fiche produit</p></div>
+        </div>
+        <div>
+          <h3>Sur téléphone</h3>
+          <p>La majorité des achats se font sur téléphone : tout le site a été pensé d'abord pour un petit écran, avec de grands boutons et un menu simple.</p>
+          <div class="avis" data-avis="mobile"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloc" data-section="gestion">
+      <div class="bloc-grille">
+        <div>
+          <div class="capture"><img src="img/admin-alertes.jpg" alt="Espace de gestion, alertes de stock" loading="lazy" width="1366" height="900"></div>
+          <p class="legende">Votre espace de gestion (ici : les alertes de stock faible)</p>
+        </div>
+        <div>
+          <h3>Votre espace de gestion</h3>
+          <ul class="points">
+            <li>Un menu « MAÉ BEAUTY » qui regroupe tout : commandes, produits, stock, clientes, codes promo, newsletter.</li>
+            <li>Alerte automatique quand un produit passe sous le seuil de stock que vous choisissez.</li>
+            <li>Statistiques de ventes, et une page pour remplir vos informations légales (SIRET, adresse, médiateur…).</li>
+            <li>L'interface de gestion garde l'apparence standard d'Odoo : seule votre boutique est à vos couleurs.</li>
+          </ul>
+          <div class="avis" data-avis="gestion"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTER ================= -->
+<section id="tester" class="teinte">
+  <div class="wrap">
+    <div class="intro">
+      <p class="surtitre">Étape 2</p>
+      <h2>Tester vous-même</h2>
+      <p>Sur la version de démonstration, vous pouvez tout essayer sans risque : le paiement est simulé, aucune carte n'est débitée et rien n'est expédié.</p>
+    </div>
+    <div class="demo">
+      <div>
+        <h3 style="margin-bottom:.2em">Version de démonstration</h3>
+        <p class="muted small" id="demo-texte" style="margin:0"></p>
+      </div>
+      <a class="btn" id="demo-lien" href="#" target="_blank" rel="noopener" hidden>Ouvrir la boutique de test</a>
+    </div>
+    <p>Cochez chaque parcours une fois essayé ; une case de remarque s'ouvre alors.</p>
+    <ul class="parcours" id="parcours"></ul>
+  </div>
+</section>
+
+<!-- ================= À FOURNIR ================= -->
+<section id="fournir">
+  <div class="wrap">
+    <div class="intro">
+      <p class="surtitre">Avant l'ouverture</p>
+      <h2>Ce dont nous aurons besoin de votre part</h2>
+      <p>Certaines informations ne peuvent venir que de vous. Rien n'a été inventé à votre place : sur le site, ces emplacements affichent pour l'instant « à compléter ».</p>
+    </div>
+    <div class="fournir">
+      <div><h3>Vos produits</h3><p>Noms, photos, prix, teintes, contenances, descriptions, composition et stock de départ.</p></div>
+      <div><h3>Vos informations légales</h3><p>Raison sociale, forme juridique, SIRET / RCS, adresse, médiateur de la consommation, contact pour les données personnelles.</p></div>
+      <div><h3>La livraison</h3><p>Les transporteurs que vous choisissez, leurs tarifs, les délais, et le montant à partir duquel la livraison est offerte.</p></div>
+      <div><h3>Le paiement</h3><p>Un compte Stripe à votre nom ; les clés seront installées de façon sécurisée, sans jamais passer par un e-mail.</p></div>
+      <div><h3>Le nom de domaine</h3><p>L'adresse du site (par exemple maebeauty.fr) et un e-mail d'envoi pour les confirmations de commande.</p></div>
+      <div><h3>Vos textes</h3><p>Présentation de la marque, conditions de retour, réseaux sociaux à afficher.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OPTIONS ================= -->
+<section id="options" class="teinte">
+  <div class="wrap">
+    <div class="intro">
+      <p class="surtitre">Étape 3</p>
+      <h2>Ce que l'on pourra ajouter après le lancement</h2>
+      <p>Ces options ne sont pas encore installées. Indiquez pour chacune si elle vous intéresse : nous vous ferons ensuite une proposition détaillée, avec délai et prix, pour celles que vous retenez.</p>
+      <p class="compteur" id="compteur"></p>
+    </div>
+    <div class="options" id="options-liste"></div>
+  </div>
+</section>
+
+<!-- ================= ENVOYER ================= -->
+<section id="envoyer">
+  <div class="wrap">
+    <div class="intro">
+      <p class="surtitre">Pour finir</p>
+      <h2>Envoyer mon avis</h2>
+    </div>
+    <div class="envoi">
+      <div>
+        <div class="champ">
+          <label for="g-couleurs">Les couleurs et l'ambiance vous ressemblent-elles ?</label>
+          <textarea id="g-couleurs" data-general="couleurs" placeholder="Plus de rose, moins de doré, une autre police…"></textarea>
+        </div>
+        <div class="champ">
+          <label for="g-manque">Manque-t-il quelque chose d'indispensable pour l'ouverture ?</label>
+          <textarea id="g-manque" data-general="manque"></textarea>
+        </div>
+        <div class="champ">
+          <label for="g-date">Avez-vous une date d'ouverture en tête ?</label>
+          <input type="text" id="g-date" data-general="date" placeholder="Ex. : début mars">
+        </div>
+        <div class="champ">
+          <label for="g-autre">Autre chose à nous dire ?</label>
+          <textarea id="g-autre" data-general="autre"></textarea>
+        </div>
+        <div class="champ">
+          <label for="g-nom">Votre prénom</label>
+          <input type="text" id="g-nom" data-general="prenom" autocomplete="given-name">
+        </div>
+        <div class="actions">
+          <button class="btn" id="btn-envoyer" type="button">Envoyer mon avis</button>
+          <button class="btn secondaire" id="btn-copier" type="button">Copier mes réponses</button>
+        </div>
+        <p class="statut" id="statut" role="status" aria-live="polite"></p>
+        <p class="small muted">Vos réponses sont transmises à la personne qui a préparé cette page. Vous pouvez renvoyer votre avis autant de fois que vous voulez : la dernière version remplace la précédente. Si l'envoi ne fonctionne pas, « Copier mes réponses » vous permet de les coller dans un message.</p>
+      </div>
+      <div>
+        <p class="surtitre" style="margin-bottom:10px">Récapitulatif</p>
+        <div class="recap" id="recap"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>MAÉ BEAUTY — présentation de la version de test</footer>
+
+<dialog class="zoom" id="zoom"><img alt=""></dialog>
+
+<script>
+(function(){
+"use strict";
+
+/* Lien de la version de démonstration : à renseigner une fois la démo en ligne */
+var DEMO_URL = "";
+
+var SECTIONS = {
+  accueil:"Page d'accueil", boutique:"Boutique et catégories", fiche:"Fiche produit",
+  commande:"Panier, livraison et paiement", mobile:"Sur téléphone", gestion:"Espace de gestion"
+};
+var NOTES = [["aime","J'aime"],["ajuster","À ajuster"],["changer","À revoir"]];
+
+var PARCOURS = [
+  ["achat","Passer une commande sans compte","Ajouter un produit, aller au panier, remplir l'adresse et payer avec le paiement de test."],
+  ["promo","Utiliser un code promo","Le code de test vous sera communiqué avec le lien."],
+  ["teinte","Choisir une teinte ou une contenance","Sur une fiche produit qui propose plusieurs variantes."],
+  ["rupture","Voir un produit épuisé","Le bouton d'achat disparaît et la mention « rupture de stock » s'affiche."],
+  ["compte","Créer un compte cliente","Puis retrouver sa commande dans l'espace « Mon compte »."],
+  ["newsletter","S'inscrire à la newsletter","En bas de la page d'accueil."],
+  ["recherche","Rechercher et filtrer","Par mot, par couleur, par prix ; trier par popularité."],
+  ["legal","Lire les pages légales","CGV, mentions légales, livraison et retours, confidentialité."]
+];
+
+var OPTIONS = [
+  ["favoris","Liste de favoris","Vos clientes mettent de côté les produits qu'elles aiment et les retrouvent plus tard.","Fonction proposée par Odoo, à activer et mettre en forme."],
+  ["fidelite","Programme de fidélité à points","Des points à chaque achat, échangeables contre une réduction.","Odoo le permet ; les règles (points, paliers) sont à définir avec vous."],
+  ["cartes","Cartes cadeaux","Un cadeau facile pour les fêtes et les anniversaires.","Odoo le permet ; montants et durée de validité à définir avec vous."],
+  ["rdv","Réservation de prestations en ligne","Si vous proposez des poses en salon : prise de rendez-vous directement sur le site.","Une première version de cette fonction a déjà été préparée séparément."],
+  ["retrait","Retrait sur place","La cliente commande en ligne et vient chercher sa commande.","Nécessite une adresse de retrait et des horaires."],
+  ["relais","Livraison en point relais avec suivi","Choix du point relais sur une carte et numéro de suivi automatique.","Dépend du transporteur choisi et d'un contrat avec lui."],
+  ["chat","Discussion en direct","Une petite fenêtre pour répondre aux questions pendant la visite.","Demande d'être disponible pour répondre, ou d'afficher des horaires."],
+  ["instagram","Vos publications Instagram sur le site","Une galerie de vos dernières réalisations.","Nécessite l'accès à votre compte Instagram professionnel."],
+  ["relances","E-mails automatiques","Anniversaire, « ça fait longtemps », conseils après achat. La relance de panier abandonné est déjà incluse.","Textes et fréquence à définir avec vous."],
+  ["comparateur","Comparer des produits","Afficher deux ou trois produits côte à côte.","Utile surtout si vous avez beaucoup de références proches."],
+  ["langues","Site en plusieurs langues","Par exemple une version anglaise.","Les traductions de vos textes et fiches produits sont à prévoir."],
+  ["sms","Notifications par SMS","Confirmation et expédition de commande par SMS.","Nécessite un service d'envoi de SMS, avec un coût par message."],
+  ["blog","Conseils et tutoriels","Un espace pour publier des conseils de pose et d'entretien, bon pour le référencement.","Demande d'écrire des articles régulièrement."],
+  ["pro","Espace professionnel","Tarifs dédiés pour les prothésistes ongulaires et les instituts, sur validation de compte.","Grilles de prix à définir avec vous."]
+];
+var CHOIX_OPTION = [["oui","Oui, en priorité"],["plustard","Plus tard"],["non","Non merci"]];
+
+/* ---------- état ---------- */
+var CLE = "mae-presentation-v1";
+var etat = { sections:{}, parcours:{}, options:{}, general:{} };
+try { var s = localStorage.getItem(CLE); if (s) { var o = JSON.parse(s); if (o && typeof o === "object") etat = Object.assign(etat, o); } } catch(e) {}
+function sauver(){ try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch(e) {} recap(); }
+
+function el(tag, attrs, texte){
+  var n = document.createElement(tag);
+  if (attrs) for (var k in attrs) n.setAttribute(k, attrs[k]);
+  if (texte != null) n.textContent = texte;
+  return n;
+}
+function pastilles(nom, liste, valeur, surChange){
+  var box = el("div", {"class":"choix", role:"radiogroup"});
+  liste.forEach(function(c){
+    var lab = el("label");
+    var inp = el("input", {type:"radio", name:nom, value:c[0]});
+    if (valeur === c[0]) inp.checked = true;
+    inp.addEventListener("change", function(){ surChange(c[0]); });
+    lab.appendChild(inp); lab.appendChild(el("span", null, c[1]));
+    box.appendChild(lab);
+  });
+  return box;
+}
+
+/* ---------- avis par section ---------- */
+document.querySelectorAll("[data-avis]").forEach(function(zone){
+  var id = zone.getAttribute("data-avis");
+  var v = etat.sections[id] || (etat.sections[id] = {note:"", commentaire:""});
+  zone.appendChild(el("p", {"class":"question"}, "Votre avis sur cette partie"));
+  zone.appendChild(pastilles("note-"+id, NOTES, v.note, function(n){ v.note = n; sauver(); }));
+  var t = el("textarea", {"aria-label":"Remarque : "+SECTIONS[id], placeholder:"Ce que vous voudriez changer, ajouter ou retirer…"});
+  t.value = v.commentaire || "";
+  t.addEventListener("input", function(){ v.commentaire = t.value; sauver(); });
+  zone.appendChild(t);
+});
+
+/* ---------- démo ---------- */
+var dt = document.getElementById("demo-texte"), dl = document.getElementById("demo-lien");
+if (/^https:\/\//.test(DEMO_URL)) { dl.href = DEMO_URL; dl.hidden = false; dt.textContent = "Paiement simulé : utilisez les informations de test qui vous ont été communiquées."; }
+else { dt.textContent = "Le lien vers la boutique de test vous sera envoyé séparément. En attendant, vous pouvez déjà donner votre avis à partir des captures ci-dessus."; }
+
+/* ---------- parcours ---------- */
+var ul = document.getElementById("parcours");
+PARCOURS.forEach(function(p){
+  var v = etat.parcours[p[0]] || (etat.parcours[p[0]] = {fait:false, remarque:""});
+  var li = el("li"); if (v.fait) li.classList.add("fait");
+  var lab = el("label");
+  var cb = el("input", {type:"checkbox"}); cb.checked = !!v.fait;
+  var txt = el("span"); txt.appendChild(el("strong", null, p[1])); txt.appendChild(el("span", {"class":"detail"}, p[2]));
+  lab.appendChild(cb); lab.appendChild(txt); li.appendChild(lab);
+  var ta = el("textarea", {"aria-label":"Remarque : "+p[1], placeholder:"Tout s'est bien passé ? Quelque chose vous a gênée ?"});
+  ta.value = v.remarque || "";
+  ta.addEventListener("input", function(){ v.remarque = ta.value; sauver(); });
+  li.appendChild(ta);
+  cb.addEventListener("change", function(){ v.fait = cb.checked; li.classList.toggle("fait", cb.checked); sauver(); });
+  ul.appendChild(li);
+});
+
+/* ---------- options ---------- */
+var ol = document.getElementById("options-liste");
+function compteur(){
+  var n = OPTIONS.filter(function(o){ return (etat.options[o[0]]||{}).choix === "oui"; }).length;
+  var m = OPTIONS.filter(function(o){ return (etat.options[o[0]]||{}).choix === "plustard"; }).length;
+  document.getElementById("compteur").textContent = n || m ? (n + " en priorité, " + m + " pour plus tard.") : "";
+}
+OPTIONS.forEach(function(o){
+  var v = etat.options[o[0]] || (etat.options[o[0]] = {choix:"", remarque:""});
+  var d = el("div", {"class":"option"}); if (v.choix === "oui") d.classList.add("choisie-oui");
+  d.appendChild(el("h3", null, o[1]));
+  d.appendChild(el("p", {"class":"pourquoi"}, o[2]));
+  d.appendChild(el("p", {"class":"note"}, o[3]));
+  d.appendChild(pastilles("opt-"+o[0], CHOIX_OPTION, v.choix, function(c){ v.choix = c; d.classList.toggle("choisie-oui", c === "oui"); compteur(); sauver(); }));
+  ol.appendChild(d);
+});
+var autre = el("div", {"class":"option"});
+autre.appendChild(el("h3", null, "Une autre idée ?"));
+autre.appendChild(el("p", {"class":"pourquoi"}, "Une fonction vue sur un autre site, un besoin particulier…"));
+var ta2 = el("textarea", {"aria-label":"Autre idée d'option"}); ta2.value = etat.general.idee || "";
+ta2.addEventListener("input", function(){ etat.general.idee = ta2.value; sauver(); });
+autre.appendChild(ta2); ol.appendChild(autre);
+compteur();
+
+/* ---------- questions générales ---------- */
+document.querySelectorAll("[data-general]").forEach(function(c){
+  var k = c.getAttribute("data-general");
+  c.value = etat.general[k] || "";
+  c.addEventListener("input", function(){ etat.general[k] = c.value; sauver(); });
+});
+
+/* ---------- récapitulatif ---------- */
+function libelle(liste, v){ for (var i=0;i<liste.length;i++) if (liste[i][0]===v) return liste[i][1]; return ""; }
+function lignes(){
+  var out = [];
+  var sec = [];
+  Object.keys(SECTIONS).forEach(function(id){
+    var v = etat.sections[id] || {};
+    if (v.note || (v.commentaire||"").trim()) sec.push(SECTIONS[id] + " : " + (libelle(NOTES, v.note) || "—") + ((v.commentaire||"").trim() ? " — " + v.commentaire.trim() : ""));
+  });
+  out.push(["Avis sur le site", sec]);
+  var par = [];
+  PARCOURS.forEach(function(p){
+    var v = etat.parcours[p[0]] || {};
+    if (v.fait || (v.remarque||"").trim()) par.push(p[1] + (v.fait ? " (testé)" : "") + ((v.remarque||"").trim() ? " — " + v.remarque.trim() : ""));
+  });
+  out.push(["Tests", par]);
+  var groupes = {oui:[], plustard:[], non:[]};
+  OPTIONS.forEach(function(o){ var c = (etat.options[o[0]]||{}).choix; if (groupes[c]) groupes[c].push(o[1]); });
+  var opt = [];
+  if (groupes.oui.length) opt.push("En priorité : " + groupes.oui.join(", "));
+  if (groupes.plustard.length) opt.push("Plus tard : " + groupes.plustard.join(", "));
+  if (groupes.non.length) opt.push("Non : " + groupes.non.join(", "));
+  if ((etat.general.idee||"").trim()) opt.push("Autre idée : " + etat.general.idee.trim());
+  out.push(["Options après le lancement", opt]);
+  var g = [], G = etat.general;
+  if ((G.couleurs||"").trim()) g.push("Couleurs et ambiance : " + G.couleurs.trim());
+  if ((G.manque||"").trim()) g.push("Indispensable pour l'ouverture : " + G.manque.trim());
+  if ((G.date||"").trim()) g.push("Date d'ouverture souhaitée : " + G.date.trim());
+  if ((G.autre||"").trim()) g.push("Autre : " + G.autre.trim());
+  out.push(["Général", g]);
+  return out;
+}
+function recap(){
+  var r = document.getElementById("recap"); r.textContent = "";
+  var vide = true;
+  lignes().forEach(function(b){
+    if (!b[1].length) return; vide = false;
+    r.appendChild(el("h4", null, b[0]));
+    var u = el("ul"); b[1].forEach(function(t){ u.appendChild(el("li", null, t)); }); r.appendChild(u);
+  });
+  if (vide) r.appendChild(el("p", {"class":"muted", style:"margin:0"}, "Vos réponses apparaîtront ici au fur et à mesure."));
+}
+recap();
+function texte(){
+  var t = "Avis MAÉ BEAUTY" + ((etat.general.prenom||"").trim() ? " — " + etat.general.prenom.trim() : "") + "\n";
+  lignes().forEach(function(b){ if (b[1].length) { t += "\n" + b[0].toUpperCase() + "\n"; b[1].forEach(function(l){ t += "• " + l + "\n"; }); } });
+  return t;
+}
+
+/* ---------- envoi ---------- */
+var statut = document.getElementById("statut");
+function dire(msg, cls){ statut.textContent = msg; statut.className = "statut" + (cls ? " " + cls : ""); }
+document.getElementById("btn-copier").addEventListener("click", function(){
+  var t = texte();
+  function repli(){
+    var a = el("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select();
+    try { document.execCommand("copy"); dire("Réponses copiées : collez-les dans un message.", "ok"); } catch(e) { dire("La copie n'a pas fonctionné sur cet appareil.", "erreur"); }
+    a.remove();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ dire("Réponses copiées : collez-les dans un message.", "ok"); }, repli);
+  else repli();
+});
+
+var dbPromesse = (window.claude && window.claude.use) ? window.claude.use("db").catch(function(){ return null; }) : Promise.resolve(null);
+var btn = document.getElementById("btn-envoyer");
+var envoiEnCours = false;
+btn.addEventListener("click", function(){
+  if (envoiEnCours) return;
+  envoiEnCours = true; btn.disabled = true; dire("Envoi en cours…");
+  var fini = false;
+  var minuterie = setTimeout(function(){ if (!fini) { fini = true; envoiEnCours = false; btn.disabled = false; dire("L'envoi ne répond pas. Réessayez, ou utilisez « Copier mes réponses ».", "erreur"); } }, 15000);
+  dbPromesse.then(function(db){
+    if (!db) throw new Error("indisponible");
+    if (!etat.idEnvoi) { etat.idEnvoi = "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); sauver(); }
+    return db.doc("avis/" + etat.idEnvoi).set({
+      prenom: (etat.general.prenom || "").trim(),
+      envoyeLe: new Date().toISOString(),
+      sections: etat.sections, parcours: etat.parcours, options: etat.options, general: etat.general,
+      resume: texte()
+    });
+  }).then(function(){
+    if (fini) return; fini = true; clearTimeout(minuterie);
+    envoiEnCours = false; btn.disabled = false;
+    dire("Merci ! Votre avis a bien été envoyé.", "ok");
+  }).catch(function(){
+    if (fini) return; fini = true; clearTimeout(minuterie);
+    envoiEnCours = false; btn.disabled = false;
+    dire("L'envoi n'est pas possible depuis cet accès. Utilisez « Copier mes réponses » et collez-les dans un message.", "erreur");
+  });
+});
+
+/* ---------- zoom ---------- */
+var zoom = document.getElementById("zoom"), zimg = zoom.querySelector("img");
+document.querySelectorAll(".capture img").forEach(function(i){
+  i.addEventListener("click", function(){ zimg.src = i.src; zimg.alt = i.alt; zoom.showModal(); });
+});
+zoom.addEventListener("click", function(){ zoom.close(); });
+})();
+</script>
+</body>
+</html>
