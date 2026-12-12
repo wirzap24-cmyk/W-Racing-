@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mae_style_user,mae.style.ongles lecture,model_mae_style_ongles,base.group_user,1,0,0,0
+access_mae_style_manager,mae.style.ongles gestion,model_mae_style_ongles,sales_team.group_sale_manager,1,1,1,1
+access_mae_style_designer,mae.style.ongles site,model_mae_style_ongles,website.group_website_designer,1,1,1,1

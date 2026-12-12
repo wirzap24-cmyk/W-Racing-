@@ -383,3 +383,86 @@ body.editor_enable html.mae_js *, .o_editable .mae_reveal { opacity: 1 !importan
 
 // Garde-fou mobile : aucune section ne doit élargir la page horizontalement
 .mae, .mae_footer { overflow-x: clip; }
+
+// =====================================================================
+//  Configurateur d'ongles (/configurateur)
+// =====================================================================
+#wrapwrap .mae_cfg_page {
+    .mae_cfg_intro { padding-bottom: 1.5rem; }
+    .mae_cfg_chapo { max-width: 46rem; font-size: 1.05rem; }
+    .mae_cfg_titre {
+        font-family: $mae-sans; font-size: .8rem; font-weight: 500;
+        letter-spacing: .2em; text-transform: uppercase; color: $mae-or-texte; margin: 0 0 1rem;
+    }
+
+    // Styles d'inspiration : défilement horizontal sur mobile, grille sur ordinateur
+    .mae_cfg_styles {
+        display: grid; grid-auto-flow: column; grid-auto-columns: minmax(9.5rem, 1fr);
+        gap: .75rem; overflow-x: auto; padding: .25rem .25rem 1rem; scroll-snap-type: x mandatory;
+        @media (min-width: 992px) { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); overflow: visible; }
+    }
+    .mae_cfg_style {
+        scroll-snap-align: start; text-align: left; background: #fff; color: $mae-brun;
+        border: 1px solid rgba($mae-brun, .14); border-radius: 14px; padding: .5rem .5rem .75rem;
+        display: flex; flex-direction: column; gap: .2rem; cursor: pointer;
+        transition: border-color .2s $mae-ease, box-shadow .2s $mae-ease, transform .2s $mae-ease;
+        &:hover { border-color: $mae-or; transform: translateY(-2px); }
+        &:focus-visible { outline: 2px solid $mae-or; outline-offset: 2px; }
+        &[aria-pressed="true"] { border-color: $mae-brun; box-shadow: 0 0 0 1px $mae-brun; }
+    }
+    .mae_cfg_style_svg { display: block; background: $mae-nude; border-radius: 10px; overflow: hidden; aspect-ratio: 500 / 320; }
+    .mae_cfg_style_svg svg { width: 100%; height: 100%; display: block; }
+    .mae_cfg_style_nom { font-family: $mae-serif; font-size: 1.15rem; line-height: 1.2; margin-top: .35rem; }
+    .mae_cfg_style_desc { font-size: .78rem; color: rgba($mae-brun, .75); line-height: 1.35; }
+
+    // Aperçu
+    .mae_cfg_apercu {
+        position: sticky; top: 6rem; background: linear-gradient(160deg, $mae-nude, $mae-ivoire);
+        border: 1px solid rgba($mae-brun, .1); border-radius: 20px; padding: 1.25rem;
+    }
+    .mae_cfg_apercu_svg svg { width: 100%; height: auto; display: block; }
+    .mae_cfg_resume { text-align: center; font-size: .9rem; margin: .75rem 0 0; min-height: 1.4em; }
+    .mae_cfg_mention { font-size: .8rem; color: rgba($mae-brun, .72); margin: .35rem 0 0; }
+    @media (max-width: 991px) {
+        .mae_cfg_apercu { position: static; padding: .75rem; }
+    }
+
+    // Options
+    .mae_cfg_groupe { border: 0; border-top: 1px solid rgba($mae-brun, .12); padding: 1.1rem 0 1.2rem; margin: 0; }
+    .mae_cfg_groupe legend { float: none; width: auto; padding: 0; font-size: 1rem; line-height: 1.3; font-weight: 500; font-family: $mae-sans; margin: 0 0 .6rem; color: $mae-brun; }
+    .mae_cfg_choix { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .mae_cfg_option { position: relative; margin: 0; cursor: pointer; }
+    .mae_cfg_option input { position: absolute; opacity: 0; pointer-events: none; }
+    .mae_cfg_texte {
+        display: inline-flex; gap: .35rem; padding: .55rem 1rem; min-height: 44px; align-items: center;
+        border: 1px solid rgba($mae-brun, .22); border-radius: 999px; background: #fff; font-size: .92rem;
+        transition: background-color .15s, border-color .15s, color .15s;
+    }
+    .mae_cfg_option:hover .mae_cfg_texte { border-color: $mae-or; }
+    .mae_cfg_option input:checked + .mae_cfg_texte { background: $mae-brun; border-color: $mae-brun; color: $mae-ivoire; }
+    .mae_cfg_option input:focus-visible + .mae_cfg_texte,
+    .mae_cfg_option input:focus-visible + .mae_cfg_rond { outline: 2px solid $mae-or; outline-offset: 2px; }
+    .mae_cfg_extra { font-size: .78rem; opacity: .8; }
+    .mae_cfg_rond {
+        display: block; width: 40px; height: 40px; border-radius: 50%;
+        border: 1px solid rgba($mae-brun, .2); box-shadow: inset 0 -4px 8px rgba(0, 0, 0, .08);
+        transition: transform .15s;
+    }
+    .mae_cfg_option:hover .mae_cfg_rond { transform: scale(1.06); }
+    .mae_cfg_option input:checked + .mae_cfg_rond { box-shadow: 0 0 0 3px $mae-ivoire, 0 0 0 4px $mae-brun; }
+    .mae_cfg_teinte_nom { font-size: .85rem; margin: .6rem 0 0; color: rgba($mae-brun, .8); }
+    .mae_cfg_libre { margin-top: .9rem; }
+    .mae_cfg_libre label { font-size: .88rem; }
+
+    .mae_cfg_total {
+        display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem;
+        border-top: 1px solid rgba($mae-brun, .12); padding: 1.1rem 0 1rem;
+    }
+    .mae_cfg_quantite label { display: block; font-size: .85rem; margin-bottom: .3rem; }
+    .mae_cfg_quantite .form-select { width: 6rem; }
+    .mae_cfg_prix_bloc { text-align: right; }
+    .mae_cfg_prix_label { display: block; font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; color: $mae-or-texte; }
+    .mae_cfg_prix { font-family: $mae-serif; font-size: 2rem; line-height: 1.1; }
+    .mae_cfg_alerte { border-radius: 12px; }
+}
+#wrapwrap .mae_cfg_teaser_img { border-radius: 20px; display: block; margin: 0 auto; max-width: min(100%, 26rem); }

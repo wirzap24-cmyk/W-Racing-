@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Codes de rendu sur les attributs et leurs valeurs -->
+    <record id="product_attribute_form_mae_cfg" model="ir.ui.view">
+        <field name="name">product.attribute.form.mae.configurateur</field>
+        <field name="model">product.attribute</field>
+        <field name="inherit_id" ref="product.product_attribute_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='display_type']" position="after">
+                <field name="mae_code"/>
+            </xpath>
+            <xpath expr="//field[@name='value_ids']/list/field[@name='name']" position="after">
+                <field name="mae_code" column_invisible="not parent.mae_code or parent.mae_code == 'teinte'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Styles d'inspiration -->
+    <record id="mae_style_ongles_list" model="ir.ui.view">
+        <field name="name">mae.style.ongles.list</field>
+        <field name="model">mae.style.ongles</field>
+        <field name="arch" type="xml">
+            <list string="Styles du configurateur">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="description" optional="show"/>
+                <field name="forme_id"/>
+                <field name="longueur_id"/>
+                <field name="teinte_id"/>
+                <field name="finition_id"/>
+                <field name="decor_id"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="mae_style_ongles_form" model="ir.ui.view">
+        <field name="name">mae.style.ongles.form</field>
+        <field name="model">mae.style.ongles</field>
+        <field name="arch" type="xml">
+            <form string="Style">
+                <sheet>
+                    <widget name="web_ribbon" title="Archivé" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="ex. French moderne"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="description"/>
+                            <field name="forme_id" options="{'no_create': True}"/>
+                            <field name="longueur_id" options="{'no_create': True}"/>
+                            <field name="teinte_id" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="finition_id" options="{'no_create': True}"/>
+                            <field name="decor_id" options="{'no_create': True}"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <p class="text-muted">Le style apparaît en vignette sur la page « Créer mes ongles » ; la cliente peut ensuite tout modifier.
+                        Pour ajouter une teinte, une forme ou un décor, complétez l'attribut correspondant (Catalogue › Variantes).</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_styles_ongles" model="ir.actions.act_window">
+        <field name="name">Styles du configurateur</field>
+        <field name="res_model">mae.style.ongles</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Ajoutez un style d'inspiration</p>
+            <p>Chaque style combine une forme, une longueur, une teinte, une finition et un décor.</p>
+        </field>
+    </record>
+
+    <record id="action_produit_sur_mesure" model="ir.actions.act_window">
+        <field name="name">Produit sur mesure</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="produit_sur_mesure"/>
+    </record>
+
+    <record id="action_options_configurateur" model="ir.actions.act_window">
+        <field name="name">Options (formes, teintes, décors…)</field>
+        <field name="res_model">product.attribute</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('mae_code', '!=', False)]</field>
+    </record>
+
+    <record id="action_voir_configurateur" model="ir.actions.act_url">
+        <field name="name">Voir le configurateur</field>
+        <field name="url">/configurateur</field>
+        <field name="target">self</field>
+    </record>
+    <menuitem id="menu_back_configurateur" name="Configurateur" parent="menu_root" sequence="25"/>
+    <menuitem id="menu_cfg_produit" name="Produit sur mesure (prix, publication)" parent="menu_back_configurateur" sequence="1"
+              action="action_produit_sur_mesure"/>
+    <menuitem id="menu_cfg_styles" name="Styles d'inspiration" parent="menu_back_configurateur" sequence="2"
+              action="action_styles_ongles"/>
+    <menuitem id="menu_cfg_options" name="Options (formes, teintes, décors…)" parent="menu_back_configurateur" sequence="3"
+              action="action_options_configurateur"/>
+    <menuitem id="menu_cfg_page" name="Voir la page" parent="menu_back_configurateur" sequence="4"
+              action="action_voir_configurateur"/>
+</odoo>

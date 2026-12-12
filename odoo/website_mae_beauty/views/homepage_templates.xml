@@ -101,6 +101,24 @@
                     <t t-set="lien" t-value="'/shop?order=mae_popularite+desc'"/>
                 </t>
 
+                <!-- ===== Configurateur (affiché dès que le produit sur mesure est en vente) ===== -->
+                <section t-if="website.mae_produit_sur_mesure()" class="mae_section mae_section_soft mae_cfg_teaser" id="sur-mesure">
+                    <div class="container">
+                        <div class="row g-4 g-lg-5 align-items-center">
+                            <div class="col-lg-6 order-lg-2">
+                                <img src="/website_mae_beauty/static/src/img/ongles/chrome-dore.png" alt="Exemple de press-on nails ballerine effet chrome doré"
+                                     class="img-fluid mae_cfg_teaser_img" loading="lazy" width="800" height="800"/>
+                            </div>
+                            <div class="col-lg-6">
+                                <span class="mae_kicker">Sur mesure</span>
+                                <h2 class="mae_h2">Créez vos press-on nails</h2>
+                                <p>Forme, longueur, teinte, finition, décor : composez votre kit et voyez le résultat en direct avant de commander.</p>
+                                <a href="/configurateur" class="btn btn-primary">Créer mes ongles</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
                 <!-- ===== Coups de cœur (produits « mis en avant ») ===== -->
                 <t t-set="produits" t-value="website.mae_coups_de_coeur()"/>
                 <t t-if="produits" t-call="website_mae_beauty.rangee_produits">

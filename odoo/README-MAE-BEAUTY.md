@@ -170,3 +170,22 @@ odoo/
 
 Remarque : le dossier `website_onglerie` (site vitrine de salon avec prise de rendez-vous) remplace lui aussi la page
 d'accueil. N'installez pas les deux modules sur la même base.
+
+## Configurateur d'ongles (« Créer mes ongles », page `/configurateur`)
+
+La cliente choisit un style d'inspiration, puis ajuste la forme, la longueur, la teinte, la finition, le décor
+et la taille du kit. L'aperçu se dessine en direct (visuel indicatif, généré par le site : aucune photo externe).
+Le prix (prix de base + suppléments des options) est recalculé par le serveur, puis le kit est ajouté au panier
+avec toute sa configuration, visible ensuite dans la commande (ex. « Forme : Ballerine, Teinte : Bordeaux… »).
+
+**Avant d'ouvrir le configurateur au public** (MAÉ BEAUTY › Configurateur) :
+1. *Produit sur mesure* : renseigner le **prix**, les taxes, puis **publier** le produit. Tant que ce n'est pas
+   fait, les visiteuses voient « bientôt disponible » ; l'équipe du site voit un aperçu, sans ajout au panier.
+2. *Options* : ajouter, retirer ou renommer formes, teintes, finitions, décors ; un **supplément** par option
+   se règle sur la fiche produit (onglet Attributs et variantes › « Configurer »). Aucun supplément n'est prérempli.
+3. *Styles d'inspiration* : 10 styles fournis, modifiables ou archivables.
+4. Vérifier dans les CGV la mention sur les articles personnalisés (exclus du droit de rétractation,
+   art. L221-28 du Code de la consommation) et le délai de fabrication à annoncer.
+
+Les visuels de la fiche produit (`static/src/img/ongles/`) sont des illustrations générées ; remplacez-les par
+de vraies photos de vos réalisations dès que possible.

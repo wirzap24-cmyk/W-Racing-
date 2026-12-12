@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="page_configurateur" name="MAÉ : configurateur d'ongles">
+        <t t-call="website.layout">
+            <div id="wrap" class="mae mae_cfg_page">
+                <section class="mae_section mae_cfg_intro">
+                    <div class="container">
+                        <span class="mae_kicker">Sur mesure</span>
+                        <h1 class="mae_h2">Créez vos ongles</h1>
+                        <p class="mae_cfg_chapo">Choisissez un style pour commencer, puis ajustez la forme, la longueur, la teinte, la finition et le décor. Votre kit de press-on nails est réalisé à la commande.</p>
+                    </div>
+                </section>
+
+                <t t-if="not produit">
+                    <section class="mae_section pt-0">
+                        <div class="container text-center">
+                            <p class="lead">Le configurateur ouvre très bientôt.</p>
+                            <a href="/shop" class="btn btn-primary">Découvrir la boutique</a>
+                        </div>
+                    </section>
+                </t>
+                <t t-else="">
+                    <div t-if="apercu" class="container">
+                        <div class="alert alert-warning mae_cfg_alerte" role="status">
+                            <strong>Aperçu réservé à l'équipe du site.</strong>
+                            Le produit « <t t-out="produit.name"/> » n'est pas encore en vente : renseignez son prix
+                            et publiez-le (MAÉ BEAUTY › Configurateur › Produit sur mesure). D'ici là, les clientes
+                            voient « bientôt disponible » et l'ajout au panier est désactivé.
+                        </div>
+                    </div>
+                    <div t-if="erreur" class="container">
+                        <div class="alert alert-danger" role="alert">
+                            <t t-if="erreur == 'precision'">Merci de préciser votre demande dans le champ prévu (mesures ou nail art personnalisé).</t>
+                            <t t-else="">Votre sélection n'est plus valable : merci de la vérifier.</t>
+                        </div>
+                    </div>
+
+                    <section class="mae_section pt-0" id="mae_configurateur">
+                        <div class="container">
+                            <!-- Styles d'inspiration -->
+                            <div t-if="cartes" class="mae_cfg_styles_bloc">
+                                <h2 class="mae_cfg_titre">1. Choisissez un style</h2>
+                                <div class="mae_cfg_styles" role="list">
+                                    <button t-foreach="cartes" t-as="c" type="button" role="listitem" class="mae_cfg_style"
+                                            aria-pressed="false" t-att-data-rendu="c['rendu']" t-att-data-valeurs="c['valeurs']">
+                                        <span class="mae_cfg_style_svg"/>
+                                        <span class="mae_cfg_style_nom" t-out="c['style'].name"/>
+                                        <span t-if="c['style'].description" class="mae_cfg_style_desc" t-out="c['style'].description"/>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="row g-4 g-lg-5 mt-1">
+                                <!-- Aperçu -->
+                                <div class="col-lg-6">
+                                    <div class="mae_cfg_apercu">
+                                        <div class="mae_cfg_apercu_svg" aria-live="polite">
+                                            <img t-att-src="'/web/image/product.template/%s/image_1024' % produit.id" alt="" class="img-fluid"/>
+                                        </div>
+                                        <p class="mae_cfg_resume"/>
+                                        <p class="mae_cfg_mention">Visuel indicatif : la teinte réelle peut légèrement varier selon l'écran.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Options -->
+                                <div class="col-lg-6">
+                                    <h2 class="mae_cfg_titre">2. Personnalisez</h2>
+                                    <form class="mae_cfg_form" action="/configurateur/ajouter" method="post">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <fieldset t-foreach="lignes" t-as="l"
+                                                  t-attf-class="mae_cfg_groupe mae_cfg_#{l['code'] or 'autre'}">
+                                            <legend t-out="l['ligne'].attribute_id.name"/>
+                                            <div class="mae_cfg_choix">
+                                                <label t-foreach="l['valeurs']" t-as="v"
+                                                       t-attf-class="mae_cfg_option #{'mae_cfg_pastille' if l['code'] == 'teinte' else ''}"
+                                                       t-att-title="v.name">
+                                                    <input type="radio" t-attf-name="ligne_#{l['ligne'].id}" t-att-value="v.id"
+                                                           t-att-checked="v.id == l['selection'].id"
+                                                           t-att-data-code="l['code']" t-att-data-rendu="v.product_attribute_value_id.mae_code or ''"
+                                                           t-att-data-couleur="v.html_color or ''" t-att-data-nom="v.name"/>
+                                                    <t t-if="l['code'] == 'teinte'">
+                                                        <span class="mae_cfg_rond" t-attf-style="background-color: #{v.html_color or '#E3BFB3'}"/>
+                                                        <span class="visually-hidden" t-out="v.name"/>
+                                                    </t>
+                                                    <span t-else="" class="mae_cfg_texte">
+                                                        <t t-out="v.name"/>
+                                                        <small t-if="v.price_extra" class="mae_cfg_extra">
+                                                            + <t t-out="v.price_extra" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                                                        </small>
+                                                    </span>
+                                                </label>
+                                            </div>
+                                            <p t-if="l['code'] == 'teinte'" class="mae_cfg_teinte_nom">
+                                                Teinte : <span class="mae_cfg_teinte_val" t-out="l['selection'].name"/>
+                                            </p>
+                                            <t t-foreach="l['valeurs'].filtered('is_custom')" t-as="v">
+                                                <div class="mae_cfg_libre" t-att-data-ptav="v.id" t-att-hidden="v.id != l['selection'].id">
+                                                    <label t-attf-for="libre_#{v.id}" class="form-label">
+                                                        <t t-if="l['code'] == 'taille'">Vos mesures (largeur de chaque ongle en mm, du pouce à l'auriculaire)</t>
+                                                        <t t-else="">Décrivez le nail art souhaité</t>
+                                                    </label>
+                                                    <textarea class="form-control" rows="2" maxlength="300"
+                                                              t-attf-id="libre_#{v.id}" t-attf-name="libre_#{v.id}"/>
+                                                </div>
+                                            </t>
+                                        </fieldset>
+
+                                        <div class="mae_cfg_total">
+                                            <div class="mae_cfg_quantite">
+                                                <label for="mae_cfg_qte">Quantité</label>
+                                                <select id="mae_cfg_qte" name="quantite" class="form-select">
+                                                    <option t-foreach="range(1, 11)" t-as="q" t-att-value="q" t-out="q"/>
+                                                </select>
+                                            </div>
+                                            <div class="mae_cfg_prix_bloc">
+                                                <span class="mae_cfg_prix_label">Total</span>
+                                                <span class="mae_cfg_prix" t-out="prix"/>
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary btn-lg w-100" t-att-disabled="apercu or None">
+                                            <i class="fa fa-shopping-bag me-2"/>Ajouter au panier
+                                        </button>
+                                        <p class="mae_cfg_mention mt-3">Kit réalisé à la commande : le délai de fabrication s'ajoute au délai de livraison.
+                                            Un article réalisé selon vos choix n'ouvre pas droit à rétractation (article L221-28 du Code de la consommation) ; les défauts restent couverts (voir <a href="/cgv">nos conditions</a>).</p>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

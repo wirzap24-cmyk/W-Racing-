@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Configurateur d'ongles : options (sans variante de stock : chaque kit est fabriqué à la commande) -->
+    <record id="cfg_attr_forme" model="product.attribute">
+        <field name="name">Forme de l'ongle</field><field name="display_type">pills</field>
+        <field name="create_variant">no_variant</field><field name="mae_code">forme</field><field name="sequence">10</field>
+    </record>
+    <record id="cfg_forme_amande" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_forme"/><field name="name">Amande</field><field name="mae_code">amande</field><field name="sequence">1</field>
+    </record>
+    <record id="cfg_forme_carree" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_forme"/><field name="name">Carrée</field><field name="mae_code">carree</field><field name="sequence">2</field>
+    </record>
+    <record id="cfg_forme_squoval" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_forme"/><field name="name">Squoval</field><field name="mae_code">squoval</field><field name="sequence">3</field>
+    </record>
+    <record id="cfg_forme_ballerine" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_forme"/><field name="name">Ballerine</field><field name="mae_code">ballerine</field><field name="sequence">4</field>
+    </record>
+    <record id="cfg_forme_stiletto" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_forme"/><field name="name">Stiletto</field><field name="mae_code">stiletto</field><field name="sequence">5</field>
+    </record>
+    <record id="cfg_forme_ronde" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_forme"/><field name="name">Ronde</field><field name="mae_code">ronde</field><field name="sequence">6</field>
+    </record>
+    <record id="cfg_attr_longueur" model="product.attribute">
+        <field name="name">Longueur</field><field name="display_type">pills</field>
+        <field name="create_variant">no_variant</field><field name="mae_code">longueur</field><field name="sequence">11</field>
+    </record>
+    <record id="cfg_longueur_courte" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_longueur"/><field name="name">Courte</field><field name="mae_code">courte</field><field name="sequence">1</field>
+    </record>
+    <record id="cfg_longueur_moyenne" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_longueur"/><field name="name">Moyenne</field><field name="mae_code">moyenne</field><field name="sequence">2</field>
+    </record>
+    <record id="cfg_longueur_longue" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_longueur"/><field name="name">Longue</field><field name="mae_code">longue</field><field name="sequence">3</field>
+    </record>
+    <record id="cfg_attr_teinte" model="product.attribute">
+        <field name="name">Teinte</field><field name="display_type">color</field>
+        <field name="create_variant">no_variant</field><field name="mae_code">teinte</field><field name="sequence">12</field>
+    </record>
+    <record id="cfg_teinte_nude" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_teinte"/><field name="name">Nude rosé</field><field name="mae_code">nude</field><field name="sequence">1</field>
+        <field name="html_color">#E3BFB3</field>
+    </record>
+    <record id="cfg_teinte_sable" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_teinte"/><field name="name">Beige sable</field><field name="mae_code">sable</field><field name="sequence">2</field>
+        <field name="html_color">#D6B89C</field>
+    </record>
+    <record id="cfg_teinte_rose" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_teinte"/><field name="name">Rose poudré</field><field name="mae_code">rose</field><field name="sequence">3</field>
+        <field name="html_color">#E8C8CC</field>
+    </record>
+    <record id="cfg_teinte_vieuxrose" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_teinte"/><field name="name">Vieux rose</field><field name="mae_code">vieuxrose</field><field name="sequence">4</field>
+        <field name="html_color">#C08890</field>
+    </record>
+    <record id="cfg_teinte_corail" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_teinte"/><field name="name">Corail</field><field name="mae_code">corail</field><field name="sequence">5</field>
+        <field name="html_color">#E5765E</field>
+    </record>
+    <record id="cfg_teinte_cerise" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_teinte"/><field name="name">Rouge cerise</field><field name="mae_code">cerise</field><field name="sequence">6</field>
+        <field name="html_color">#A51E31</field>
+    </record>
+    <record id="cfg_teinte_bordeaux" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_teinte"/><field name="name">Bordeaux</field><field name="mae_code">bordeaux</field><field name="sequence">7</field>
+        <field name="html_color">#6A1D2E</field>
+    </record>
+    <record id="cfg_teinte_chocolat" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_teinte"/><field name="name">Chocolat</field><field name="mae_code">chocolat</field><field name="sequence">8</field>
+        <field name="html_color">#5B3A31</field>
+    </record>
+    <record id="cfg_teinte_lilas" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_teinte"/><field name="name">Lilas</field><field name="mae_code">lilas</field><field name="sequence">9</field>
+        <field name="html_color">#C7B4DD</field>
+    </record>
+    <record id="cfg_teinte_sauge" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_teinte"/><field name="name">Vert sauge</field><field name="mae_code">sauge</field><field name="sequence">10</field>
+        <field name="html_color">#9DAF93</field>
+    </record>
+    <record id="cfg_teinte_nuit" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_teinte"/><field name="name">Bleu nuit</field><field name="mae_code">nuit</field><field name="sequence">11</field>
+        <field name="html_color">#1F2A44</field>
+    </record>
+    <record id="cfg_teinte_noir" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_teinte"/><field name="name">Noir</field><field name="mae_code">noir</field><field name="sequence">12</field>
+        <field name="html_color">#1C1718</field>
+    </record>
+    <record id="cfg_teinte_blanc" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_teinte"/><field name="name">Blanc lait</field><field name="mae_code">blanc</field><field name="sequence">13</field>
+        <field name="html_color">#F6F1EA</field>
+    </record>
+    <record id="cfg_teinte_dore" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_teinte"/><field name="name">Doré</field><field name="mae_code">dore</field><field name="sequence">14</field>
+        <field name="html_color">#C5A16D</field>
+    </record>
+    <record id="cfg_attr_finition" model="product.attribute">
+        <field name="name">Finition</field><field name="display_type">pills</field>
+        <field name="create_variant">no_variant</field><field name="mae_code">finition</field><field name="sequence">13</field>
+    </record>
+    <record id="cfg_finition_brillante" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_finition"/><field name="name">Brillante</field><field name="mae_code">brillante</field><field name="sequence">1</field>
+    </record>
+    <record id="cfg_finition_mate" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_finition"/><field name="name">Mate</field><field name="mae_code">mate</field><field name="sequence">2</field>
+    </record>
+    <record id="cfg_finition_chrome" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_finition"/><field name="name">Effet chrome</field><field name="mae_code">chrome</field><field name="sequence">3</field>
+    </record>
+    <record id="cfg_finition_paillettes" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_finition"/><field name="name">Pailletée</field><field name="mae_code">paillettes</field><field name="sequence">4</field>
+    </record>
+    <record id="cfg_attr_decor" model="product.attribute">
+        <field name="name">Décor</field><field name="display_type">pills</field>
+        <field name="create_variant">no_variant</field><field name="mae_code">decor</field><field name="sequence">14</field>
+    </record>
+    <record id="cfg_decor_uni" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_decor"/><field name="name">Uni</field><field name="mae_code">uni</field><field name="sequence">1</field>
+    </record>
+    <record id="cfg_decor_french" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_decor"/><field name="name">French</field><field name="mae_code">french</field><field name="sequence">2</field>
+    </record>
+    <record id="cfg_decor_babyboomer" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_decor"/><field name="name">Babyboomer</field><field name="mae_code">babyboomer</field><field name="sequence">3</field>
+    </record>
+    <record id="cfg_decor_accent" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_decor"/><field name="name">Fleur sur l'annulaire</field><field name="mae_code">accent</field><field name="sequence">4</field>
+    </record>
+    <record id="cfg_decor_strass" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_decor"/><field name="name">Strass</field><field name="mae_code">strass</field><field name="sequence">5</field>
+    </record>
+    <record id="cfg_decor_marbre" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_decor"/><field name="name">Effet marbre</field><field name="mae_code">marbre</field><field name="sequence">6</field>
+    </record>
+    <record id="cfg_decor_perso" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_decor"/><field name="name">Nail art personnalisé</field><field name="mae_code">perso</field><field name="sequence">7</field>
+        <field name="is_custom" eval="True"/>
+    </record>
+    <record id="cfg_attr_taille" model="product.attribute">
+        <field name="name">Taille du kit</field><field name="display_type">pills</field>
+        <field name="create_variant">no_variant</field><field name="mae_code">taille</field><field name="sequence">15</field>
+    </record>
+    <record id="cfg_taille_xs" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_taille"/><field name="name">XS</field><field name="mae_code">xs</field><field name="sequence">1</field>
+    </record>
+    <record id="cfg_taille_s" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_taille"/><field name="name">S</field><field name="mae_code">s</field><field name="sequence">2</field>
+    </record>
+    <record id="cfg_taille_m" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_taille"/><field name="name">M</field><field name="mae_code">m</field><field name="sequence">3</field>
+    </record>
+    <record id="cfg_taille_l" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_taille"/><field name="name">L</field><field name="mae_code">l</field><field name="sequence">4</field>
+    </record>
+    <record id="cfg_taille_mesure" model="product.attribute.value">
+        <field name="attribute_id" ref="cfg_attr_taille"/><field name="name">Sur mesure</field><field name="mae_code">mesure</field><field name="sequence">5</field>
+        <field name="is_custom" eval="True"/>
+    </record>
+
+    <!-- Produit fabriqué à la commande. Non publié et sans prix : à compléter avant ouverture
+         (MAÉ BEAUTY > Configurateur > Produit sur mesure). -->
+    <record id="produit_sur_mesure" model="product.template">
+        <field name="name">Press-on nails sur mesure</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="False"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="list_price">0</field>
+        <field name="is_published" eval="False"/>
+        <field name="public_categ_ids" eval="[(4, ref('categ_presson'))]"/>
+        <field name="image_1920" type="base64" file="website_mae_beauty/static/src/img/ongles/nude-chic.png"/>
+        <field name="description_sale">Kit de press-on nails réalisé à la commande selon votre configuration.</field>
+        <field name="description_ecommerce"><![CDATA[<p>Composez votre kit dans le configurateur : forme, longueur, teinte, finition et décor. Chaque kit est réalisé à la commande.</p>]]></field>
+    </record>
+    <record id="cfg_ligne_forme" model="product.template.attribute.line">
+        <field name="product_tmpl_id" ref="produit_sur_mesure"/>
+        <field name="attribute_id" ref="cfg_attr_forme"/>
+        <field name="value_ids" eval="[(6, 0, [ref('cfg_forme_amande'),ref('cfg_forme_carree'),ref('cfg_forme_squoval'),ref('cfg_forme_ballerine'),ref('cfg_forme_stiletto'),ref('cfg_forme_ronde')])]"/>
+    </record>
+    <record id="cfg_ligne_longueur" model="product.template.attribute.line">
+        <field name="product_tmpl_id" ref="produit_sur_mesure"/>
+        <field name="attribute_id" ref="cfg_attr_longueur"/>
+        <field name="value_ids" eval="[(6, 0, [ref('cfg_longueur_courte'),ref('cfg_longueur_moyenne'),ref('cfg_longueur_longue')])]"/>
+    </record>
+    <record id="cfg_ligne_teinte" model="product.template.attribute.line">
+        <field name="product_tmpl_id" ref="produit_sur_mesure"/>
+        <field name="attribute_id" ref="cfg_attr_teinte"/>
+        <field name="value_ids" eval="[(6, 0, [ref('cfg_teinte_nude'),ref('cfg_teinte_sable'),ref('cfg_teinte_rose'),ref('cfg_teinte_vieuxrose'),ref('cfg_teinte_corail'),ref('cfg_teinte_cerise'),ref('cfg_teinte_bordeaux'),ref('cfg_teinte_chocolat'),ref('cfg_teinte_lilas'),ref('cfg_teinte_sauge'),ref('cfg_teinte_nuit'),ref('cfg_teinte_noir'),ref('cfg_teinte_blanc'),ref('cfg_teinte_dore')])]"/>
+    </record>
+    <record id="cfg_ligne_finition" model="product.template.attribute.line">
+        <field name="product_tmpl_id" ref="produit_sur_mesure"/>
+        <field name="attribute_id" ref="cfg_attr_finition"/>
+        <field name="value_ids" eval="[(6, 0, [ref('cfg_finition_brillante'),ref('cfg_finition_mate'),ref('cfg_finition_chrome'),ref('cfg_finition_paillettes')])]"/>
+    </record>
+    <record id="cfg_ligne_decor" model="product.template.attribute.line">
+        <field name="product_tmpl_id" ref="produit_sur_mesure"/>
+        <field name="attribute_id" ref="cfg_attr_decor"/>
+        <field name="value_ids" eval="[(6, 0, [ref('cfg_decor_uni'),ref('cfg_decor_french'),ref('cfg_decor_babyboomer'),ref('cfg_decor_accent'),ref('cfg_decor_strass'),ref('cfg_decor_marbre'),ref('cfg_decor_perso')])]"/>
+    </record>
+    <record id="cfg_ligne_taille" model="product.template.attribute.line">
+        <field name="product_tmpl_id" ref="produit_sur_mesure"/>
+        <field name="attribute_id" ref="cfg_attr_taille"/>
+        <field name="value_ids" eval="[(6, 0, [ref('cfg_taille_xs'),ref('cfg_taille_s'),ref('cfg_taille_m'),ref('cfg_taille_l'),ref('cfg_taille_mesure')])]"/>
+    </record>
+
+    <!-- Styles proposés en inspiration (modifiables dans MAÉ BEAUTY > Configurateur > Styles) -->
+    <record id="style_nude_chic" model="mae.style.ongles">
+        <field name="name">Nude chic</field><field name="description">Naturel et lumineux, pour tous les jours.</field><field name="sequence">10</field>
+        <field name="forme_id" ref="cfg_forme_amande"/><field name="longueur_id" ref="cfg_longueur_moyenne"/><field name="teinte_id" ref="cfg_teinte_nude"/>
+        <field name="finition_id" ref="cfg_finition_brillante"/><field name="decor_id" ref="cfg_decor_uni"/>
+    </record>
+    <record id="style_french_moderne" model="mae.style.ongles">
+        <field name="name">French moderne</field><field name="description">La french revisitée sur base rosée.</field><field name="sequence">20</field>
+        <field name="forme_id" ref="cfg_forme_squoval"/><field name="longueur_id" ref="cfg_longueur_courte"/><field name="teinte_id" ref="cfg_teinte_rose"/>
+        <field name="finition_id" ref="cfg_finition_brillante"/><field name="decor_id" ref="cfg_decor_french"/>
+    </record>
+    <record id="style_babyboomer" model="mae.style.ongles">
+        <field name="name">Babyboomer</field><field name="description">Dégradé tout en douceur, du rose au blanc.</field><field name="sequence">30</field>
+        <field name="forme_id" ref="cfg_forme_amande"/><field name="longueur_id" ref="cfg_longueur_longue"/><field name="teinte_id" ref="cfg_teinte_rose"/>
+        <field name="finition_id" ref="cfg_finition_brillante"/><field name="decor_id" ref="cfg_decor_babyboomer"/>
+    </record>
+    <record id="style_rouge_glamour" model="mae.style.ongles">
+        <field name="name">Rouge glamour</field><field name="description">Un rouge intense et des pointes affinées.</field><field name="sequence">40</field>
+        <field name="forme_id" ref="cfg_forme_stiletto"/><field name="longueur_id" ref="cfg_longueur_longue"/><field name="teinte_id" ref="cfg_teinte_cerise"/>
+        <field name="finition_id" ref="cfg_finition_brillante"/><field name="decor_id" ref="cfg_decor_uni"/>
+    </record>
+    <record id="style_chrome_dore" model="mae.style.ongles">
+        <field name="name">Chrome doré</field><field name="description">Reflets miroir pour les grandes occasions.</field><field name="sequence">50</field>
+        <field name="forme_id" ref="cfg_forme_ballerine"/><field name="longueur_id" ref="cfg_longueur_longue"/><field name="teinte_id" ref="cfg_teinte_dore"/>
+        <field name="finition_id" ref="cfg_finition_chrome"/><field name="decor_id" ref="cfg_decor_uni"/>
+    </record>
+    <record id="style_lilas_paillete" model="mae.style.ongles">
+        <field name="name">Lilas pailleté</field><field name="description">Courtes, pétillantes et faciles à porter.</field><field name="sequence">60</field>
+        <field name="forme_id" ref="cfg_forme_ronde"/><field name="longueur_id" ref="cfg_longueur_courte"/><field name="teinte_id" ref="cfg_teinte_lilas"/>
+        <field name="finition_id" ref="cfg_finition_paillettes"/><field name="decor_id" ref="cfg_decor_uni"/>
+    </record>
+    <record id="style_marbre_sauge" model="mae.style.ongles">
+        <field name="name">Marbre sauge</field><field name="description">Effet pierre veinée, fini mat.</field><field name="sequence">70</field>
+        <field name="forme_id" ref="cfg_forme_carree"/><field name="longueur_id" ref="cfg_longueur_moyenne"/><field name="teinte_id" ref="cfg_teinte_sauge"/>
+        <field name="finition_id" ref="cfg_finition_mate"/><field name="decor_id" ref="cfg_decor_marbre"/>
+    </record>
+    <record id="style_bordeaux_strass" model="mae.style.ongles">
+        <field name="name">Bordeaux &amp; strass</field><field name="description">Profond et élégant, avec quelques éclats.</field><field name="sequence">80</field>
+        <field name="forme_id" ref="cfg_forme_ballerine"/><field name="longueur_id" ref="cfg_longueur_moyenne"/><field name="teinte_id" ref="cfg_teinte_bordeaux"/>
+        <field name="finition_id" ref="cfg_finition_brillante"/><field name="decor_id" ref="cfg_decor_strass"/>
+    </record>
+    <record id="style_fleur_ete" model="mae.style.ongles">
+        <field name="name">Fleur d'été</field><field name="description">Corail lumineux et petite fleur sur l'annulaire.</field><field name="sequence">90</field>
+        <field name="forme_id" ref="cfg_forme_ronde"/><field name="longueur_id" ref="cfg_longueur_moyenne"/><field name="teinte_id" ref="cfg_teinte_corail"/>
+        <field name="finition_id" ref="cfg_finition_brillante"/><field name="decor_id" ref="cfg_decor_accent"/>
+    </record>
+    <record id="style_nuit_mate" model="mae.style.ongles">
+        <field name="name">Nuit mate</field><field name="description">Bleu nuit velouté et french blanche.</field><field name="sequence">100</field>
+        <field name="forme_id" ref="cfg_forme_amande"/><field name="longueur_id" ref="cfg_longueur_moyenne"/><field name="teinte_id" ref="cfg_teinte_nuit"/>
+        <field name="finition_id" ref="cfg_finition_mate"/><field name="decor_id" ref="cfg_decor_french"/>
+    </record>
+
+    <!-- Galerie de la fiche produit : visuels générés à partir des styles -->
+    <record id="image_style_french_moderne" model="product.image">
+        <field name="name">French moderne</field><field name="sequence">1</field>
+        <field name="product_tmpl_id" ref="produit_sur_mesure"/>
+        <field name="image_1920" type="base64" file="website_mae_beauty/static/src/img/ongles/french-moderne.png"/>
+    </record>
+    <record id="image_style_babyboomer" model="product.image">
+        <field name="name">Babyboomer</field><field name="sequence">2</field>
+        <field name="product_tmpl_id" ref="produit_sur_mesure"/>
+        <field name="image_1920" type="base64" file="website_mae_beauty/static/src/img/ongles/babyboomer.png"/>
+    </record>
+    <record id="image_style_rouge_glamour" model="product.image">
+        <field name="name">Rouge glamour</field><field name="sequence">3</field>
+        <field name="product_tmpl_id" ref="produit_sur_mesure"/>
+        <field name="image_1920" type="base64" file="website_mae_beauty/static/src/img/ongles/rouge-glamour.png"/>
+    </record>
+    <record id="image_style_chrome_dore" model="product.image">
+        <field name="name">Chrome doré</field><field name="sequence">4</field>
+        <field name="product_tmpl_id" ref="produit_sur_mesure"/>
+        <field name="image_1920" type="base64" file="website_mae_beauty/static/src/img/ongles/chrome-dore.png"/>
+    </record>
+    <record id="image_style_lilas_paillete" model="product.image">
+        <field name="name">Lilas pailleté</field><field name="sequence">5</field>
+        <field name="product_tmpl_id" ref="produit_sur_mesure"/>
+        <field name="image_1920" type="base64" file="website_mae_beauty/static/src/img/ongles/lilas-paillete.png"/>
+    </record>
+    <record id="image_style_marbre_sauge" model="product.image">
+        <field name="name">Marbre sauge</field><field name="sequence">6</field>
+        <field name="product_tmpl_id" ref="produit_sur_mesure"/>
+        <field name="image_1920" type="base64" file="website_mae_beauty/static/src/img/ongles/marbre-sauge.png"/>
+    </record>
+
+    <record id="menu_site_configurateur" model="website.menu">
+        <field name="name">Créer mes ongles</field>
+        <field name="url">/configurateur</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">27</field>
+    </record>
+</odoo>
