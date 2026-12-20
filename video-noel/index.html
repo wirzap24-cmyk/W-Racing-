@@ -2,197 +2,353 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>WR Racing – Concours de Noël</title>
+<title>WR Racing – Les cadeaux de Noël</title>
 <style>
-  html,body{margin:0;padding:0;background:#0A0A0B;}
-  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;
-    font-family:"Inter","Inter Display",sans-serif;color:#fff;
-    background:radial-gradient(ellipse at 50% 35%,#2a0605 0%,#140303 45%,#0A0A0B 80%);}
+  html,body{margin:0;padding:0;background:#000;}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0A0A0B;
+    font-family:"Inter Display","Inter",sans-serif;color:#fff;}
+  #cam{position:absolute;inset:0;transform-origin:50% 50%;}
   .layer{position:absolute;inset:0;}
+  .scene{position:absolute;inset:0;display:none;overflow:hidden;}
   .center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
-  #snow{position:absolute;inset:0;z-index:5;pointer-events:none}
-  #lights{z-index:6}
-  #bar{z-index:7}
-  .stripes{position:absolute;left:-200px;width:1500px;height:26px;background:#E10600;transform:rotate(-12deg);}
-  .kicker{font-weight:800;letter-spacing:14px;font-size:40px;color:#E10600;text-transform:uppercase;}
-  .big{font-family:"Inter Display","Inter",sans-serif;font-weight:900;font-size:150px;line-height:.95;letter-spacing:-4px;text-transform:uppercase;}
-  .mid{font-weight:800;font-size:86px;line-height:1.02;letter-spacing:-2px;text-transform:uppercase;}
-  .sub{font-weight:500;font-size:44px;color:#d4d4d8;line-height:1.3;}
-  .tag{display:inline-block;background:#E10600;color:#fff;font-weight:900;font-size:46px;padding:14px 34px;border-radius:14px;letter-spacing:4px;text-transform:uppercase;}
-  .num{font-family:"Inter Display";font-weight:900;font-size:300px;color:#E10600;line-height:1;}
-  .glow{text-shadow:0 0 40px rgba(225,6,0,.55);}
-  #bar{position:absolute;left:0;bottom:0;height:12px;background:#E10600;}
+  .H{font-weight:900;text-transform:uppercase;letter-spacing:-3px;line-height:.92;}
+  .out{color:transparent;-webkit-text-stroke:4px #fff;}
+  .outR{color:transparent;-webkit-text-stroke:4px #E10600;}
+  .red{color:#E10600;}
+  .kick{font-family:"Inter";font-weight:800;letter-spacing:12px;font-size:36px;text-transform:uppercase;}
+  .cm{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 1px;margin:0 -1px;}
+  .c{display:inline-block;will-change:transform;}
+  .band{position:absolute;left:-300px;width:1700px;height:96px;background:#E10600;display:flex;align-items:center;overflow:hidden;white-space:nowrap;}
+  .band span{font-weight:900;font-size:50px;letter-spacing:4px;text-transform:uppercase;padding-left:20px;}
+  .band.w{background:#fff;color:#0A0A0B;}
+  .band.k{background:#0A0A0B;color:#fff;border-top:4px solid #E10600;border-bottom:4px solid #E10600;}
+  .tag{display:inline-block;background:#E10600;color:#fff;font-family:"Inter";font-weight:900;font-size:40px;padding:12px 28px;letter-spacing:6px;text-transform:uppercase;transform:skewX(-12deg);}
+  .bracket{position:absolute;width:110px;height:110px;border:10px solid #E10600;}
+  #fx,#snow{position:absolute;inset:0;pointer-events:none;}
+  #wipe{position:absolute;inset:0;pointer-events:none;z-index:20;}
+  #wipe div{position:absolute;top:-300px;height:2520px;width:900px;transform:skewX(-18deg);}
+  #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:21;}
+  #vign{position:absolute;inset:0;pointer-events:none;z-index:19;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%);}
+  .badge{position:absolute;font-family:"Inter";font-weight:900;font-size:64px;color:#0A0A0B;background:#fff;padding:10px 26px;border-radius:60px;transform:scale(0);box-shadow:0 12px 30px rgba(0,0,0,.35);}
 </style>
 </head>
 <body>
 <div id="stage">
-  <svg id="lights" class="layer" width="1080" height="1920"></svg>
-  <canvas id="snow" width="1080" height="1920"></canvas>
+<div id="cam">
 
-  <!-- SCENE 1 : intro -->
-  <div id="s1" class="layer center">
-    <img id="logo1" src="logo-noel.png" width="900" style="margin-top:-60px;filter:drop-shadow(0 0 40px rgba(225,6,0,.45))">
-    <div id="s1k" class="kicker" style="margin-top:10px">Jeu des points WR Racing</div>
-    <div id="s1t" class="big glow" style="margin-top:40px;font-size:124px">Les cadeaux<br><span style="color:#E10600">de Noël</span></div>
-  </div>
-
-  <!-- SCENE 2 : à gagner -->
-  <div id="s2" class="layer center">
-    <div id="s2n" class="num glow">2</div>
-    <div id="s2t" class="mid">cadeaux<br>à remporter</div>
-    <svg id="gift" width="420" height="420" viewBox="0 0 200 200" style="margin-top:60px">
-      <g id="giftlid">
-        <rect x="22" y="62" width="156" height="34" rx="6" fill="#E10600"/>
-        <rect x="90" y="62" width="20" height="34" fill="#fff"/>
-        <path d="M100 62 C 70 20, 40 40, 70 58 Z" fill="#fff"/>
-        <path d="M100 62 C 130 20, 160 40, 130 58 Z" fill="#fff"/>
-      </g>
-      <rect x="32" y="96" width="136" height="96" rx="6" fill="#A30400"/>
-      <rect x="90" y="96" width="20" height="96" fill="#fff"/>
-    </svg>
-  </div>
-
-  <!-- SCENE 3 : pull (vraie vidéo) -->
-  <div id="s3" class="layer">
-    <img id="pullimg" class="layer" style="width:1080px;height:1920px;object-fit:cover">
-    <div class="layer" style="background:linear-gradient(#0A0A0B 0%,rgba(10,10,11,.85) 18%,rgba(10,10,11,0) 32%)"></div>
-    <div class="layer" style="display:flex;flex-direction:column;align-items:center;padding-top:200px;text-align:center">
-      <div id="s3k" class="tag">Cadeau n°1</div>
-      <div id="s3t" class="mid" style="margin-top:26px;font-size:92px">Le pull <span style="color:#E10600">de Noël</span></div>
-      <div id="s3s" class="sub" style="margin-top:8px;font-size:40px;letter-spacing:8px;font-weight:800;color:#fff">WR RACING</div>
+  <!-- ============ S1 : INTRO ============ -->
+  <div id="s1" class="scene" style="background:radial-gradient(ellipse at 50% 40%,#3a0705 0%,#120202 50%,#0A0A0B 85%)">
+    <div id="slash" class="layer" style="background:linear-gradient(115deg,transparent 46%,#E10600 46%,#E10600 54%,transparent 54%)"></div>
+    <div id="slash2" class="layer" style="background:linear-gradient(115deg,transparent 56%,#fff 56%,#fff 57.4%,transparent 57.4%)"></div>
+    <div class="band" id="b1a" style="top:150px;transform:rotate(-7deg)"><span class="mq">Jeu des points ✦ WR Racing ✦ Noël 2026 ✦ Jeu des points ✦ WR Racing ✦ Noël 2026 ✦ Jeu des points ✦ WR Racing ✦ Noël 2026 ✦</span></div>
+    <div class="band k" id="b1b" style="top:1660px;transform:rotate(-7deg)"><span class="mq">Les cadeaux de Noël ✦ Les cadeaux de Noël ✦ Les cadeaux de Noël ✦ Les cadeaux de Noël ✦ Les cadeaux de Noël ✦</span></div>
+    <div class="layer center">
+      <img id="logo1" src="logo-noel.png" width="940" style="filter:drop-shadow(0 0 50px rgba(225,6,0,.55))">
+      <div id="t1a" class="H kt" style="font-size:150px;margin-top:10px">Les cadeaux</div>
+      <div id="t1b" class="H kt red" style="font-size:150px">de Noël</div>
     </div>
   </div>
 
-  <!-- SCENE 4 : faisceau (photo) -->
-  <div id="s4" class="layer">
-    <div id="photobg" class="layer" style="background:url(media/faisceau.jpg) center/cover;filter:blur(40px) brightness(.45);transform:scale(1.2)"></div>
-    <div class="layer" style="display:flex;flex-direction:column;align-items:center;padding-top:190px;text-align:center">
-      <div id="s4k" class="tag">Cadeau n°2</div>
-      <div style="margin-top:44px;width:880px;height:1140px;overflow:hidden;border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 6px #E10600">
-        <img id="photo" src="media/faisceau.jpg" style="width:880px;height:1140px;object-fit:cover">
+  <!-- ============ S2 : 2 CADEAUX ============ -->
+  <div id="s2" class="scene" style="background:#0A0A0B">
+    <div id="rays" class="layer" style="inset:-600px;background:repeating-conic-gradient(from 0deg at 50% 50%,#2a0503 0deg 9deg,#0A0A0B 9deg 18deg)"></div>
+    <div class="layer" style="background:radial-gradient(circle at 50% 45%,rgba(10,10,11,0) 0%,rgba(10,10,11,.2) 30%,#0A0A0B 75%)"></div>
+    <div class="layer center">
+      <div style="position:relative;height:720px;width:1080px">
+        <div id="n2o" class="H out" style="position:absolute;left:0;right:0;top:-40px;font-size:820px;letter-spacing:0">2</div>
+        <div id="n2" class="H red" style="position:absolute;left:0;right:0;top:-40px;font-size:820px;letter-spacing:0;text-shadow:0 0 80px rgba(225,6,0,.6)">2</div>
       </div>
-      <div id="s4t" class="mid" style="margin-top:44px;font-size:84px">Un faisceau<br><span style="color:#E10600">électrique</span></div>
+      <div id="t2a" class="H" style="font-size:150px">Cadeaux</div>
+      <div id="t2b" class="H outR" style="font-size:118px;-webkit-text-stroke-width:5px">à remporter</div>
+      <div id="t2c" class="kick" style="margin-top:46px;color:#d4d4d8">Pour les meilleurs scores</div>
     </div>
   </div>
 
-  <!-- SCENE 4b : phare qui s'allume (vraie vidéo) -->
-  <div id="s4b" class="layer">
-    <img id="phareimg" class="layer" style="width:1080px;height:1920px;object-fit:cover">
-    <div class="layer" style="background:linear-gradient(rgba(10,10,11,0) 62%,rgba(10,10,11,.85) 80%,#0A0A0B 100%)"></div>
-    <div class="layer" style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:170px;text-align:center">
-      <div id="s4bk" class="tag">Cadeau n°2</div>
-      <div id="s4bt" class="mid" style="margin-top:24px;font-size:84px">Branché, testé…<br><span style="color:#E10600">ça s'allume ⚡</span></div>
+  <!-- ============ S3 : PULL ============ -->
+  <div id="s3" class="scene">
+    <img id="pullimg" class="layer" style="width:1080px;height:1920px;object-fit:cover">
+    <div class="layer" style="background:linear-gradient(#0A0A0B 0%,rgba(10,10,11,.9) 17%,rgba(10,10,11,0) 30%)"></div>
+    <div id="n01" class="H outR" style="position:absolute;right:40px;top:120px;font-size:300px;letter-spacing:-8px;-webkit-text-stroke-width:5px">01</div>
+    <div style="position:absolute;left:70px;top:170px">
+      <div id="tag3"><span class="tag">Cadeau n°1</span></div>
+      <div id="t3a" class="H kt" style="font-size:120px;margin-top:26px">Le pull</div>
+      <div id="t3b" class="H kt red" style="font-size:120px">de Noël</div>
+      <div id="bar3" style="height:12px;background:#fff;width:0;margin-top:18px"></div>
+    </div>
+    <div class="bracket" id="br1" style="left:40px;bottom:40px;border-top:none;border-right:none"></div>
+    <div class="bracket" id="br2" style="right:40px;bottom:40px;border-top:none;border-left:none"></div>
+  </div>
+
+  <!-- ============ S4 : FAISCEAU PHOTO ============ -->
+  <div id="s4" class="scene" style="background:#0A0A0B">
+    <div id="stripes4" class="layer" style="inset:-400px;background:repeating-linear-gradient(-60deg,#1a0302 0 60px,#0A0A0B 60px 120px)"></div>
+    <div id="n02" class="H outR" style="position:absolute;left:-40px;top:40px;font-size:640px;letter-spacing:-20px;opacity:.9">02</div>
+    <div style="position:absolute;left:0;right:0;top:150px;display:flex;justify-content:center">
+      <div id="tag4"><span class="tag">Cadeau n°2</span></div>
+    </div>
+    <div style="position:absolute;left:140px;top:300px;width:800px;height:1066px;perspective:1600px">
+      <div id="card" style="position:absolute;inset:0;transform-style:preserve-3d">
+        <div style="position:absolute;inset:0;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.8)">
+          <img id="photo" src="media/faisceau.jpg" style="width:800px;height:1066px;object-fit:cover">
+        </div>
+        <svg width="800" height="1066" style="position:absolute;inset:0;overflow:visible">
+          <rect id="zap" x="-14" y="-14" width="828" height="1094" fill="none" stroke="#E10600" stroke-width="12"/>
+        </svg>
+      </div>
+    </div>
+    <div style="position:absolute;left:0;right:0;top:1440px;text-align:center">
+      <div id="t4a" class="H kt" style="font-size:132px">Un faisceau</div>
+      <div id="t4b" class="H kt red" style="font-size:132px">électrique</div>
     </div>
   </div>
 
-  <!-- SCENE 5 : fin -->
-  <div id="s5" class="layer center">
-    <div id="s5k" class="kicker">Le jeu continue</div>
-    <div id="s5t" class="big glow" style="margin-top:30px;font-size:124px">Cumule tes<br><span style="color:#E10600">points !</span></div>
-    <div id="s5s" class="sub" style="margin-top:44px;font-size:46px">Les meilleurs scores remportent<br>les cadeaux 🏆</div>
-    <img id="logo5" src="logo-noel.png" width="640" style="margin-top:40px;filter:drop-shadow(0 0 30px rgba(225,6,0,.4))">
-    <div id="s5j" class="mid" style="font-size:72px;margin-top:10px">Joyeux Noël 🎅</div>
+  <!-- ============ S5 : PHARE ============ -->
+  <div id="s5" class="scene" style="background:#0A0A0B">
+    <div id="iris" class="layer">
+      <img id="phareimg" class="layer" style="width:1080px;height:1920px;object-fit:cover">
+      <div class="layer" style="background:linear-gradient(rgba(10,10,11,0) 55%,rgba(10,10,11,.85) 75%,#0A0A0B 100%)"></div>
+    </div>
+    <svg id="ring" class="layer" width="1080" height="1920"><circle id="ringc" cx="540" cy="900" r="0" fill="none" stroke="#E10600" stroke-width="14"/></svg>
+    <div style="position:absolute;left:0;right:0;bottom:150px;text-align:center">
+      <div id="tag5"><span class="tag">Cadeau n°2</span></div>
+      <div style="margin-top:30px">
+        <span id="w5a" class="H" style="font-size:112px;display:inline-block">Branché.</span>
+        <span id="w5b" class="H out" style="font-size:112px;display:inline-block;margin-left:30px">Testé.</span>
+      </div>
+      <div id="w5c" class="H red" style="font-size:136px;margin-top:6px">Ça s'allume ⚡</div>
+    </div>
   </div>
 
-  <div id="bar"></div>
+  <!-- ============ S6 : CUMULE TES POINTS ============ -->
+  <div id="s6" class="scene" style="background:#E10600">
+    <div class="band k" id="b6a" style="top:110px;transform:rotate(-6deg)"><span class="mq">Le jeu continue ✦ Le jeu continue ✦ Le jeu continue ✦ Le jeu continue ✦ Le jeu continue ✦ Le jeu continue ✦</span></div>
+    <div class="band w" id="b6b" style="top:1700px;transform:rotate(-6deg)"><span class="mq">Jeu des points ✦ WR Racing ✦ Jeu des points ✦ WR Racing ✦ Jeu des points ✦ WR Racing ✦</span></div>
+    <div class="layer center" style="gap:0">
+      <div id="w6a" class="H" style="font-size:205px;color:#0A0A0B">Cumule</div>
+      <div id="w6b" class="H out" style="font-size:205px;-webkit-text-stroke:7px #fff">tes</div>
+      <div id="w6c" class="H" style="font-size:205px;color:#fff">points</div>
+    </div>
+    <div class="badge" id="bg1" style="left:90px;top:560px">+10</div>
+    <div class="badge" id="bg2" style="right:80px;top:820px">+50</div>
+    <div class="badge" id="bg3" style="left:140px;top:1300px">+100</div>
+  </div>
+
+  <!-- ============ S7 : FIN ============ -->
+  <div id="s7" class="scene" style="background:radial-gradient(ellipse at 50% 40%,#3a0705 0%,#120202 50%,#0A0A0B 85%)">
+    <div class="layer center">
+      <img id="logo7" src="logo-noel.png" width="860" style="filter:drop-shadow(0 0 50px rgba(225,6,0,.55));margin-top:-60px">
+      <div id="t7a" class="H kt" style="font-size:84px;letter-spacing:-1px;margin-top:20px">Les meilleurs scores</div>
+      <div id="t7b" class="H kt" style="font-size:84px;letter-spacing:-1px">remportent</div>
+      <div id="t7c" class="H kt red" style="font-size:84px;letter-spacing:-1px">les cadeaux 🏆</div>
+      <div id="t7d" style="margin-top:60px"><span class="tag" style="font-size:56px;padding:16px 40px">Joyeux Noël 🎅</span></div>
+      <div id="t7e" style="margin-top:40px;font-family:Inter;font-weight:700;font-size:40px;color:#d4d4d8">@wr_racing.officielle</div>
+    </div>
+    <div class="band" id="b7" style="top:1780px;transform:rotate(0deg)"><span class="mq">WR Racing ✦ Jeu des points ✦ Noël 2026 ✦ WR Racing ✦ Jeu des points ✦ Noël 2026 ✦ WR Racing ✦</span></div>
+  </div>
+
+  <canvas id="snow" width="1080" height="1920"></canvas>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+</div>
+  <div id="vign"></div>
+  <div id="wipe"><div id="wp1" style="background:#E10600"></div><div id="wp2" style="background:#fff"></div><div id="wp3" style="background:#0A0A0B"></div></div>
+  <div id="flash"></div>
 </div>
 
 <script>
 const DURATION = 24;
-const W = 1080, H = 1920;
-const $ = id => document.getElementById(id);
-const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
-const prog = (t,a,b)=>clamp((t-a)/(b-a));
-const easeOut = x=>1-Math.pow(1-x,3);
-const easeBack = x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
-function rng(seed){return ()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};}
+const W=1080,H=1920;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,p)=>a+(b-a)*p;
+const eOut=x=>1-Math.pow(1-x,3);
+const eExpo=x=>x>=1?1:1-Math.pow(2,-10*x);
+const eInExpo=x=>x<=0?0:Math.pow(2,10*x-10);
+const eBack=x=>{const c1=2.2,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const eInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function rng(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646;};}
 
-// neige
-const r = rng(42);
-const flakes = Array.from({length:180},()=>({x:r()*W,y:r()*H,s:2+r()*7,v:60+r()*160,a:r()*6.28,w:20+r()*40,o:.35+r()*.6}));
-const ctx = $('snow').getContext('2d');
-function drawSnow(t){
-  ctx.clearRect(0,0,W,H);
-  for(const f of flakes){
-    const y=((f.y+f.v*t)%(H+40))-20;
-    const x=f.x+Math.sin(f.a+t*1.3)*f.w;
-    ctx.globalAlpha=f.o; ctx.fillStyle='#fff';
-    ctx.beginPath(); ctx.arc(x,y,f.s,0,6.283); ctx.fill();
-  }
-  ctx.globalAlpha=1;
+/* ---------- timeline (beats : 0.3 + 0.4k) ---------- */
+const SCENES=[['s1',0,3.5],['s2',3.5,5.1],['s3',5.1,10.7],['s4',10.7,13.9],['s5',13.9,18.5],['s6',18.5,21.1],['s7',21.1,99]];
+const WIPES=[3.5,5.1,10.7,18.5];
+const FLASH=[0.7,7.3,14.3,21.1];
+const HITS=[0.7,3.9,7.3,11.1,14.3,15.6,18.7,19.1,19.5,21.1];
+window.TIMELINE={WIPES,FLASH,HITS};
+
+/* ---------- split letters ---------- */
+document.querySelectorAll('.kt').forEach(el=>{
+  const txt=el.textContent; el.textContent='';
+  [...txt].forEach(ch=>{
+    const m=document.createElement('span'); m.className='cm';
+    const c=document.createElement('span'); c.className='c'; c.innerHTML=ch===' '?'&nbsp;':ch;
+    m.appendChild(c); el.appendChild(m);
+  });
+});
+function kin(id,t,start,st=0.028,dur=0.5,outAt=null){
+  const cs=$(id).querySelectorAll('.c');
+  cs.forEach((c,i)=>{
+    const p=eExpo(prog(t,start+i*st,start+i*st+dur));
+    let y=(1-p)*115, r=(1-p)*14;
+    if(outAt!==null){ const q=eInExpo(prog(t,outAt+i*st*0.6,outAt+i*st*0.6+0.3)); y-=q*115; }
+    c.style.transform=`translateY(${y}%) rotate(${r}deg)`;
+  });
+}
+function show(id,o){ $(id).style.opacity=o; }
+function slam(id,t,a,from=2.6,dur=0.28){
+  const p=prog(t,a,a+dur), e=eOut(p);
+  const el=$(id); el.style.opacity=p>0?1:0;
+  el.style.transform=`scale(${lerp(from,1,e)})`;
+  el.style.filter=p<1?`blur(${(1-e)*14}px)`:'none';
+}
+function slide(id,t,a,dx,dur=0.45,extra=''){
+  const p=eExpo(prog(t,a,a+dur)); const el=$(id);
+  el.style.opacity=p>0?1:0; el.style.transform=`translateX(${(1-p)*dx}px) skewX(${(1-p)*-20}deg) ${extra}`;
+}
+function popIn(id,t,a,dur=0.45){
+  const p=prog(t,a,a+dur); const e=eBack(p); const el=$(id);
+  el.style.transform=`scale(${Math.max(0,e)}) rotate(${(1-e)*-10}deg)`; el.style.opacity=p>0?1:0;
 }
 
-// guirlande lumineuse en haut
-const lights=$('lights');
-const NS='http://www.w3.org/2000/svg';
-const bulbs=[];
-(function(){
-  const path=document.createElementNS(NS,'path');
-  let d='M-20 70'; for(let i=0;i<=6;i++){const x0=-20+i*190;d+=` Q ${x0+95} 170 ${x0+190} 70`;}
-  path.setAttribute('d',d);path.setAttribute('stroke','#333');path.setAttribute('stroke-width','4');path.setAttribute('fill','none');
-  lights.appendChild(path);
-  const cols=['#E10600','#FFD23F','#22C55E','#3B82F6','#ffffff'];
-  for(let i=0;i<24;i++){
-    const L=path.getTotalLength(); const p=path.getPointAtLength(L*(i+0.5)/24);
-    const c=document.createElementNS(NS,'circle');
-    c.setAttribute('cx',p.x);c.setAttribute('cy',p.y+14);c.setAttribute('r',13);c.setAttribute('fill',cols[i%5]);
-    lights.appendChild(c); bulbs.push(c);
+/* ---------- snow ---------- */
+const r=rng(7);
+const flakes=Array.from({length:120},()=>({x:r()*W,y:r()*H,s:1.5+r()*5,v:50+r()*140,a:r()*6.28,w:15+r()*35,o:.25+r()*.5}));
+const sctx=$('snow').getContext('2d');
+function drawSnow(t,amt){
+  sctx.clearRect(0,0,W,H); if(amt<=0) return;
+  sctx.fillStyle='#fff';
+  for(const f of flakes){
+    const y=((f.y+f.v*t)%(H+40))-20, x=f.x+Math.sin(f.a+t*1.3)*f.w;
+    sctx.globalAlpha=f.o*amt; sctx.beginPath(); sctx.arc(x,y,f.s,0,6.283); sctx.fill();
   }
-})();
+  sctx.globalAlpha=1;
+}
+/* ---------- speed lines ---------- */
+const r2=rng(99);
+const streaks=Array.from({length:40},()=>({y:r2()*H*1.4-200,len:200+r2()*700,sp:3000+r2()*4000,off:r2()*3000,w:2+r2()*8,red:r2()<.4}));
+const fctx=$('fx').getContext('2d');
+function drawStreaks(t,amt){
+  fctx.clearRect(0,0,W,H); if(amt<=0) return;
+  fctx.save(); fctx.translate(W/2,H/2); fctx.rotate(-25*Math.PI/180); fctx.translate(-W/2,-H/2);
+  for(const s of streaks){
+    const x=((s.off+t*s.sp)%(W+2400))-1200;
+    fctx.globalAlpha=.7*amt; fctx.fillStyle=s.red?'#E10600':'#fff';
+    fctx.fillRect(x,s.y,s.len,s.w);
+  }
+  fctx.restore(); fctx.globalAlpha=1;
+}
 
+/* ---------- media frames ---------- */
 const pad=n=>String(n).padStart(4,'0');
 async function setFrame(id,dir,t,t0,count){
   const i=Math.max(1,Math.min(count,Math.floor((t-t0)*30)+1));
   const el=$(id), src=`media/${dir}/${pad(i)}.jpg`;
   if(el.getAttribute('src')!==src){ el.setAttribute('src',src); await el.decode().catch(()=>{}); }
 }
-function scene(el,t,a,b,fade=0.35){
-  const o=Math.min(prog(t,a,a+fade),1-prog(t,b-fade,b));
-  $(el).style.opacity=o; $(el).style.visibility=o<=0?'hidden':'visible'; return o;
-}
-function pop(id,t,a,d=0.5,dy=80){
-  const p=prog(t,a,a+d); const e=easeBack(p);
-  const el=$(id); el.style.opacity=clamp(p*2); el.style.transform=`translateY(${(1-e)*dy}px) scale(${0.85+0.15*e})`;
-}
 
+/* ---------- camera shake / flash / wipe ---------- */
+function shake(t){
+  let x=0,y=0,rot=0,z=1;
+  for(const h of HITS){ const d=t-h; if(d>=0&&d<0.35){ const k=Math.pow(1-d/0.35,2);
+    x+=Math.sin(d*90)*22*k; y+=Math.cos(d*77)*18*k; rot+=Math.sin(d*60)*0.8*k; z+=0.04*k; } }
+  $('cam').style.transform=`translate(${x}px,${y}px) rotate(${rot}deg) scale(${z})`;
+}
+function flash(t){ let o=0; for(const f of FLASH){ const d=t-f; if(d>=0&&d<0.25) o=Math.max(o,(1-d/0.25)*.85);} $('flash').style.opacity=o; }
+function wipe(t){
+  let active=null; for(const w of WIPES){ if(t>w-0.4&&t<w+0.4) active=w; }
+  ['wp1','wp2','wp3'].forEach((id,i)=>{
+    const el=$(id);
+    if(active===null){ el.style.left='-2000px'; return; }
+    const p=eInOut(prog(t,active-0.4+i*0.05,active+0.4-0.1+i*0.05));
+    el.style.left=lerp(-1700,1900,p)+'px';
+    el.style.width=(i===1?160:900)+'px';
+    el.style.marginLeft=(i===0?0:i===1?-80:-500)+'px';
+  });
+}
+function marquee(t){ document.querySelectorAll('.mq').forEach((m,i)=>{ const dir=i%2?1:-1; m.style.transform=`translateX(${dir>0?-600+((t*220)%600):-((t*220)%600)}px)`; }); }
+
+/* ================= RENDER ================= */
 async function render(t){
-  drawSnow(t);
-  bulbs.forEach((b,i)=>b.setAttribute('opacity',(Math.floor(t*3)+i)%3===0?0.35:1));
-  $('bar').style.width=(t/DURATION*100)+'%';
+  for(const [id,a,b] of SCENES) $(id).style.display=(t>=a&&t<b)?'block':'none';
+  shake(t); flash(t); wipe(t); marquee(t);
+  const inS=(a,b)=>t>=a&&t<b;
+  drawSnow(t, inS(0,3.5)||inS(3.5,5.1)||inS(21.1,99)?1:inS(10.7,13.9)?.6:0);
+  drawStreaks(t, inS(0,0.9)?1-prog(t,0.6,0.9): inS(18.5,19.0)?1-prog(t,18.7,19.0): 0);
 
-  // S1 0–3.4
-  scene('s1',t,0,3.2);
-  { const p=easeBack(prog(t,0.1,0.9)); $('logo1').style.transform=`scale(${0.4+0.6*p}) rotate(${(1-p)*-12}deg)`; $('logo1').style.opacity=clamp(prog(t,0.1,0.5)); }
-  pop('s1k',t,0.7); pop('s1t',t,1.0,0.6,140);
-
-  // S2 3.4–6.6
-  scene('s2',t,3.2,5.9);
-  pop('s2n',t,3.3,0.6,200); pop('s2t',t,3.6);
-  { const sh=prog(t,4.0,5.1); const wob=Math.sin(sh*34)*8*(1-prog(t,4.9,5.15));
-    $('gift').style.transform=`rotate(${wob}deg)`;
-    const open=easeOut(prog(t,5.1,5.5)); $('giftlid').setAttribute('transform',`translate(${open*30} ${-open*80}) rotate(${open*25} 100 80)`); }
-
-  // S3 pull 5.8–11.4
-  const o3=scene('s3',t,5.8,11.4,0.3);
-  if(o3>0){ if(t<8.0) await setFrame('pullimg','pullA',t,5.8,66); else await setFrame('pullimg','pullB',t,8.0,102); }
-  pop('s3k',t,5.9); pop('s3t',t,6.1,0.55,60); pop('s3s',t,6.4,0.5,30);
-
-  // S4 photo 11.4–14.7
-  scene('s4',t,11.4,14.7,0.3);
-  pop('s4k',t,11.5);
-  { const p=prog(t,11.4,14.7); $('photo').style.transform=`scale(${1.12-0.12*easeOut(p)}) translateY(${(1-p)*30}px)`; }
-  pop('s4t',t,12.0,0.55,60);
-
-  // S4b phare 14.6–19.3
-  const o4=scene('s4b',t,14.6,19.3,0.3);
-  if(o4>0) await setFrame('phareimg','phare',t,14.6,138);
-  pop('s4bk',t,14.8); pop('s4bt',t,15.1,0.55,60);
-
-  // S5 19.2–24
-  scene('s5',t,19.2,24.4);
-  pop('s5k',t,19.3); pop('s5t',t,19.5,0.6,140); pop('s5s',t,20.2,0.5,40);
-  { const p=easeBack(prog(t,20.6,21.2)); $('logo5').style.transform=`scale(${p})`; $('logo5').style.opacity=clamp(p); }
-  pop('s5j',t,21.1);
+  /* S1 0–3.5 */
+  if(inS(0,3.5)){
+    const sl=eExpo(prog(t,0.25,0.6));
+    $('slash').style.clipPath=`inset(0 ${100-sl*100}% 0 0)`;
+    $('slash2').style.clipPath=`inset(0 0 0 ${100-eExpo(prog(t,0.4,0.75))*100}%)`;
+    $('slash').style.opacity=1-prog(t,1.3,1.8)*.75; $('slash2').style.opacity=1-prog(t,1.3,1.8)*.75;
+    slam('logo1',t,0.42,3.2,0.28);
+    const up=eInOut(prog(t,1.3,1.75)); $('logo1').style.transform+=` translateY(${-up*40}px)`;
+    $('logo1').style.width=lerp(940,780,up)+'px';
+    $('b1a').style.transform=`rotate(-7deg) translateX(${(1-eExpo(prog(t,0.9,1.4)))*-1800}px)`;
+    $('b1b').style.transform=`rotate(-7deg) translateX(${(1-eExpo(prog(t,1.0,1.5)))*1800}px)`;
+    kin('t1a',t,1.5); kin('t1b',t,1.9);
+    $('t1a').style.display=$('t1b').style.display=t<1.3?'none':'block';
+  }
+  /* S2 3.5–5.1 */
+  if(inS(3.5,5.1)){
+    $('rays').style.transform=`rotate(${t*25}deg) scale(${1+prog(t,3.5,5.1)*.2})`;
+    const p=eExpo(prog(t,3.5,3.85));
+    $('n2o').style.transform=`scale(${lerp(.3,1,p)}) rotate(${(1-p)*-90}deg)`; $('n2o').style.opacity=p;
+    const f=prog(t,3.9,3.92); $('n2').style.clipPath=`inset(${(1-eExpo(prog(t,3.85,4.1)))*100}% 0 0 0)`;
+    $('n2').style.transform=`scale(${1+Math.sin(prog(t,3.9,4.2)*Math.PI)*.06})`;
+    slide('t2a',t,4.0,-1200); slide('t2b',t,4.25,1200);
+    $('t2c').style.opacity=prog(t,4.5,4.8); $('t2c').style.letterSpacing=lerp(30,12,eOut(prog(t,4.5,4.9)))+'px';
+  }
+  /* S3 5.1–10.7 */
+  if(inS(5.1,10.7)){
+    if(t<7.3) await setFrame('pullimg','pullA',t,5.1,66); else await setFrame('pullimg','pullB',t,7.3,102);
+    const punch = t<7.3 ? lerp(1.18,1.04,eOut(prog(t,5.1,7.3))) : lerp(1.15,1.0,eOut(prog(t,7.3,10.7)));
+    $('pullimg').style.transform=`scale(${punch})`;
+    popIn('tag3',t,5.35); kin('t3a',t,5.5); kin('t3b',t,5.8);
+    $('bar3').style.width=eExpo(prog(t,6.1,6.6))*520+'px';
+    const n=eExpo(prog(t,5.3,5.9)); $('n01').style.transform=`translateX(${(1-n)*500}px)`; $('n01').style.opacity=n;
+    const b=eExpo(prog(t,5.6,6.1)); ['br1','br2'].forEach(id=>{$(id).style.opacity=b; $(id).style.transform=`scale(${lerp(2,1,b)})`;});
+  }
+  /* S4 10.7–13.9 */
+  if(inS(10.7,13.9)){
+    $('stripes4').style.transform=`translateX(${(t*140)%139}px)`;
+    const n=prog(t,10.7,13.9); $('n02').style.transform=`translateY(${lerp(80,-80,n)}px)`;
+    const c=eExpo(prog(t,10.8,11.3));
+    const wob=Math.sin(t*1.8)*4;
+    $('card').style.transform=`translateY(${(1-c)*1400}px) rotateY(${lerp(-55,-8,c)+wob}deg) rotateX(${lerp(25,4,c)}deg) rotateZ(${lerp(-12,-2,c)}deg)`;
+    $('photo').style.transform=`scale(${lerp(1.25,1.05,eOut(n))})`;
+    const z=$('zap'); const L=2*(828+1094); z.style.strokeDasharray=L; z.style.strokeDashoffset=L*(1-eInOut(prog(t,11.1,11.9)));
+    popIn('tag4',t,10.9);
+    kin('t4a',t,11.3); kin('t4b',t,11.6);
+  }
+  /* S5 13.9–18.5 */
+  if(inS(13.9,18.5)){
+    await setFrame('phareimg','phare',t,13.9,138);
+    const ir=eInOut(prog(t,13.9,14.35)); const R=lerp(0,1250,ir);
+    $('iris').style.clipPath=`circle(${R}px at 540px 900px)`;
+    $('ringc').setAttribute('r',R); $('ringc').style.opacity=1-prog(t,14.2,14.5);
+    $('phareimg').style.transform=`scale(${lerp(1.12,1.0,eOut(prog(t,13.9,18.5)))})`;
+    popIn('tag5',t,14.5);
+    slam('w5a',t,14.7,2.2,0.22); slam('w5b',t,15.1,2.2,0.22);
+    slam('w5c',t,15.5,2.6,0.25);
+    const g=t>15.6&&t<16.2?Math.sin(t*120)*8:0;
+    $('w5c').style.textShadow=`${g}px 0 0 rgba(0,255,255,.7), ${-g}px 0 0 rgba(255,210,0,.7), 0 0 60px rgba(225,6,0,.7)`;
+  }
+  /* S6 18.5–21.1 */
+  if(inS(18.5,21.1)){
+    $('b6a').style.transform=`rotate(-6deg) translateX(${(1-eExpo(prog(t,18.5,18.9)))*-1800}px)`;
+    $('b6b').style.transform=`rotate(-6deg) translateX(${(1-eExpo(prog(t,18.6,19.0)))*1800}px)`;
+    slam('w6a',t,18.7,3,0.22); slam('w6b',t,19.1,3,0.22); slam('w6c',t,19.5,3,0.22);
+    popIn('bg1',t,19.85,0.35); popIn('bg2',t,20.05,0.35); popIn('bg3',t,20.25,0.35);
+    ['bg1','bg2','bg3'].forEach((id,i)=>{ if(t>19.85+i*.2) $(id).style.transform+=` translateY(${Math.sin(t*4+i)*10}px)`; });
+  }
+  /* S7 21.1– */
+  if(t>=21.1){
+    slam('logo7',t,21.1,2.8,0.3);
+    $('logo7').style.transform+=` rotate(${Math.sin(t*1.5)*1.2}deg)`;
+    kin('t7a',t,21.6,0.022); kin('t7b',t,21.85,0.022); kin('t7c',t,22.1,0.022);
+    popIn('t7d',t,22.7,0.5); $('t7e').style.opacity=prog(t,23.0,23.4); $('t7e').style.transform=`translateY(${(1-eOut(prog(t,23.0,23.4)))*30}px)`;
+    $('b7').style.transform=`translateY(${(1-eExpo(prog(t,21.4,21.9)))*200}px)`;
+  }
 }
 window.render=render; window.DURATION=DURATION;
 render(0);
