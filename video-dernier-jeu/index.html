@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>WR Racing – Dernier jeu du jour</title>
+<style>
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0A0A0B;color:#fff;font-family:"Inter Display",Inter,sans-serif}
+#cam,.f{position:absolute;inset:0}.s{position:absolute;inset:0;display:none;overflow:hidden}
+.a{position:absolute}.H{font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.035em;line-height:.98;white-space:nowrap;word-spacing:.13em}
+.fit{position:absolute;left:80px}.m{display:block;overflow:hidden;padding:.12em .1em .04em .06em;margin:-.12em -.1em -.04em -.06em}.m>i{display:block;font-style:inherit}
+.red{color:#E10600}.k{color:#0A0A0B}
+.tag{display:inline-block;background:#E10600;font-weight:900;font-style:italic;font-size:46px;padding:14px 30px;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+canvas{position:absolute;inset:0;pointer-events:none}
+.lamp{position:absolute;width:124px;height:124px;border-radius:50%}
+</style></head><body><div id="stage"><div id="cam">
+
+<div id="s1" class="s" style="background:#0A0A0B">
+  <div id="glow1" class="f" style="background:radial-gradient(ellipse 900px 700px at 50% 26%,rgba(225,6,0,.55),transparent)"></div>
+  <div id="gantry" class="a" style="left:0;top:300px;width:1080px;height:420px"></div>
+  <div id="words" class="f"></div>
+  <div id="full" class="f">
+    <div class="H fit" data-w="920" style="top:880px"><span class="m"><i>Il reste</i></span></div>
+    <div class="H fit" data-w="920" style="top:1130px"><span class="m"><i>un dernier</i></span></div>
+    <div class="H fit red" data-w="560" style="top:1330px"><span class="m"><i>jeu.</i></span></div>
+  </div>
+</div>
+
+<div id="s2" class="s"><canvas id="flag" width="1080" height="1920"></canvas>
+  <div class="f" style="background:linear-gradient(rgba(10,10,11,.25),rgba(10,10,11,.9) 52%,rgba(10,10,11,.9) 80%,rgba(10,10,11,.45))"></div>
+  <img id="logo2" class="a" src="media/logo-noel.png" style="left:180px;width:720px;top:240px">
+  <div id="t2a" class="H fit" data-w="920" style="top:905px"><span class="m"><i>Dernier</i></span></div>
+  <div id="t2b" class="H fit red" data-w="920" style="top:1145px"><span class="m"><i>jeu du jour</i></span></div>
+  <div id="t2c" class="a" style="left:80px;top:1350px"><span class="tag" style="background:#fff;color:#0A0A0B">Spécial Noël</span></div>
+</div>
+
+<div id="s3" class="s" style="background:#E10600">
+  <div id="s3a" class="f"><div id="n1" class="H a k" style="left:70px;top:250px;font-size:1050px;line-height:.9">1</div>
+    <div class="H fit" data-w="920" style="top:1290px"><span class="m"><i>seul gagnant</i></span></div></div>
+  <div id="s3b" class="f" style="background:#fff"><div id="n2" class="H a red" style="left:70px;top:250px;font-size:1050px;line-height:.9">2</div>
+    <div class="H fit k" data-w="920" style="top:1270px"><span class="m"><i>cadeaux</i></span></div></div>
+</div>
+
+<div id="s4" class="s" style="background:#0d0d0e">
+  <div id="fr" class="a" style="left:0;top:560px;width:1080px;height:940px;-webkit-mask:linear-gradient(transparent,#000 12%,#000 80%,transparent)"><img src="media/front.png" style="width:100%"></div>
+  <div id="bk" class="a" style="left:0;top:600px;width:1080px;height:960px;-webkit-mask:linear-gradient(transparent,#000 3%,#000 88%,transparent)"><img src="media/back.png" style="width:100%"></div>
+  <div id="g4" class="a" style="left:80px;top:215px"><span class="tag">Cadeau n°1</span></div>
+  <div id="t4a" class="H fit" data-w="560" style="top:310px"><span class="m"><i>Un pull</i></span></div>
+  <div id="t4b" class="H fit red" data-w="920" style="top:478px"><span class="m"><i>personnalisé Noël</i></span></div>
+</div>
+
+<div id="s5" class="s">
+  <div id="ph" class="f"><img src="media/faisceau.jpg" style="position:absolute;left:0;top:-70px;width:1080px"></div>
+  <div id="vd" class="f"><img id="vimg" style="position:absolute;top:-270px;width:1080px;height:1920px"></div>
+  <div class="f" style="background:linear-gradient(rgba(10,10,11,.85),rgba(10,10,11,0) 24%,rgba(10,10,11,0) 50%,rgba(10,10,11,.96) 68%,#0A0A0B 71%)"></div>
+  <div id="g5" class="a" style="left:80px;top:1130px"><span class="tag">Cadeau n°2</span></div>
+  <div id="t5a" class="H fit" data-w="920" style="top:1225px"><span class="m"><i>Un faisceau</i></span></div>
+  <div id="t5b" class="H fit red" data-w="800" style="top:1395px"><span class="m"><i>électrique</i></span></div>
+</div>
+
+<div id="s6" class="s" style="background:#0A0A0B">
+  <div id="bar6" class="a" style="left:-200px;top:0;width:1500px;height:1010px;background:#E10600;transform-origin:0 0"></div>
+  <div id="pp" class="a" style="left:270px;top:400px;width:540px;height:540px;border-radius:50%;background:#fff">
+    <div class="a" style="inset:14px;border-radius:50%;overflow:hidden;background:#0c0c0c"><img src="media/partenaire.png" style="position:absolute;left:-19px;top:-19px;width:550px"></div></div>
+  <div id="t6o" class="H fit" data-w="920" style="top:235px"><span class="m"><i>Faisceau offert par</i></span></div>
+  <div id="t6a" class="H fit" data-w="920" style="top:1110px;text-transform:none"><span class="m"><i>@track_balou</i></span></div>
+  <div id="g6" class="a" style="left:80px;top:1290px"><span class="tag" style="background:#fff;color:#0A0A0B">Notre partenaire</span></div>
+</div>
+
+<div id="s7" class="s"><canvas id="flag7" width="1080" height="1920"></canvas>
+  <div class="f" style="background:linear-gradient(rgba(10,10,11,.55),rgba(10,10,11,.93) 40%,rgba(10,10,11,.93) 82%,rgba(10,10,11,.6))"></div>
+  <img id="logo7" class="a" src="media/logo-noel.png" style="left:210px;width:660px;top:220px">
+  <div id="t7a" class="H fit" data-w="920" style="top:800px"><span class="m"><i>À toi de</i></span></div>
+  <div id="t7b" class="H fit red" data-w="920" style="top:1035px"><span class="m"><i>jouer !</i></span></div>
+  <div id="r1" class="a H" style="left:80px;top:1340px;font-size:62px;letter-spacing:-.02em"><span class="m"><i>1 pull personnalisé Noël</i></span></div>
+  <div id="r2" class="a H" style="left:80px;top:1412px;font-size:62px;letter-spacing:-.02em"><span class="m"><i>+ 1 faisceau électrique</i></span></div>
+  <div id="r3" class="a" style="left:80px;top:1500px;font-weight:700;font-size:40px;color:#d4d4d8">Faisceau offert par @track_balou</div>
+</div>
+<canvas id="snow" width="1080" height="1920"></canvas></div>
+<canvas id="wipe" width="1080" height="1920"></canvas>
+<div id="fl" class="f" style="background:#fff;opacity:0"></div></div>
+<script>
+const DURATION=26.4,$=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),pr=(t,a,b)=>cl((t-a)/(b-a)),L=(a,b,p)=>a+(b-a)*p;
+const ex=x=>x>=1?1:1-2**(-10*x),io=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,bk=x=>1+2.4*(x-1)**3+1.4*(x-1)**2;
+const SC=[['s1',0,3.2],['s2',3.2,6.4],['s3',6.4,8.8],['s4',8.8,13.6],['s5',13.6,17.6],['s6',17.6,21.6],['s7',21.6,99]];
+const WP=[6.4,8.8,13.6,17.6,21.6],HIT=[3.2,7.6,10.8,16,18.4,21.6],FLASH=[3.2,10.8,16];
+// feux
+let h='<div class="a" style="left:0;top:60px;width:1080px;height:22px;background:#2a2a2d"></div>';
+for(let i=0;i<5;i++)h+=`<div class="a" style="left:${70+i*192}px;top:30px;width:172px;height:330px;border-radius:22px;background:#1b1b1e"><div class="lamp L${i}" style="left:24px;top:28px"></div><div class="lamp L${i}" style="left:24px;top:178px"></div></div>`;
+$('gantry').innerHTML=h;
+const WD=[['Il',400],['reste',800],['un',560],['dernier',920],['jeu',760]];
+$('words').innerHTML=WD.map(([w,s],i)=>`<div id="w${i}" class="H fit" data-w="${s}" style="top:900px">${w}</div>`).join('');
+async function init(){await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.src).map(i=>i.decode()));
+ SC.forEach(s=>$(s[0]).style.display='block');
+ document.querySelectorAll('.fit').forEach(e=>{e.style.fontSize='100px';const c=e.querySelector('i')||e;const r=document.createRange();r.selectNodeContents(c);e.style.fontSize=100*e.dataset.w/r.getBoundingClientRect().width+'px'});}
+function up(el,t,a,d=.5){const i=(typeof el=='string'?$(el):el).querySelector('.m>i');i.style.transform=`translateY(${(1-ex(pr(t,a,a+d)))*118}%)`}
+function pop(id,t,a,dx=-700){const p=ex(pr(t,a,a+.5));$(id).style.transform=`translateX(${(1-p)*dx}px)`;$(id).style.opacity=p>0?1:0}
+function flag(id,t){const c=$(id).getContext('2d');c.fillStyle='#0A0A0B';c.fillRect(0,0,1080,1920);const q=135,n=27;
+ const P=(u,v)=>{const w=Math.sin(u*.0062-t*4.2+v*.0016);return[u+Math.sin(v*.004+t*2)*22-60,v+w*62-u*.12+60]};
+ for(let i=-1;i<10;i++)for(let j=-1;j<16;j++)for(let k=0;k<3;k++){const u=i*q+k*q/3,v=j*q;const s=.5+.5*Math.cos((u+q/6)*.0062-t*4.2+v*.0016);
+  const w=(i+j)&1,b=w?Math.round(L(120,255,s)):Math.round(L(8,38,s));c.fillStyle=`rgb(${b},${b},${b})`;c.beginPath();
+  [[u,v],[u+q/3+1,v],[u+q/3+1,v+q+1],[u,v+q+1]].forEach((z,m)=>{const[x,y]=P(...z);m?c.lineTo(x,y):c.moveTo(x,y)});c.fill()}}
+let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;
+const FK=Array.from({length:110},()=>({x:R()*1080,y:R()*1960,s:1.5+R()*5,v:70+R()*160,a:R()*6.28,w:12+R()*30,o:.25+R()*.5}));
+function snow(t,a){const c=$('snow').getContext('2d');c.clearRect(0,0,1080,1920);if(!a)return;c.fillStyle='#fff';for(const f of FK){c.globalAlpha=f.o*a;c.beginPath();c.arc(f.x+Math.sin(f.a+t*1.3)*f.w,(f.y+f.v*t)%1960-20,f.s,0,7);c.fill()}c.globalAlpha=1}
+// volet damier : couvre l'écran exactement au moment de la coupe
+function wipe(t){const c=$('wipe').getContext('2d');c.clearRect(0,0,1080,1920);const w=WP.find(w=>Math.abs(t-w)<.34);if(w===undefined)return;
+ const x=L(-2590,1770,io(pr(t,w-.34,w+.34)));c.save();c.transform(1,0,-.3,1,x+290,0);
+ c.fillStyle='#E10600';c.fillRect(0,0,240,1920);c.fillStyle='#0A0A0B';c.fillRect(240,0,1500,1920);c.fillStyle='#fff';
+ const q=120;for(let i=0;i<4;i++)for(let j=0;j<16;j++)if((i+j)&1)c.fillRect(1740+i*q-480,j*q,q,q);
+ c.fillStyle='#E10600';c.fillRect(1740,0,150,1920);c.restore()}
+async function render(t){
+ for(const[i,a,b]of SC)$(i).style.display=t>=a&&t<b?'block':'none';
+ let x=0,y=0,z=1;for(const k of HIT){const d=t-k;if(d>=0&&d<.35){const e=(1-d/.35)**2;x+=Math.sin(d*90)*20*e;y+=Math.cos(d*77)*16*e;z+=.045*e}}
+ $('cam').style.transform=`translate(${x}px,${y}px) scale(${z})`;
+ let o=0;for(const f of FLASH){const d=t-f;if(d>=0&&d<.25)o=(1-d/.25)*.85}$('fl').style.opacity=o;wipe(t);
+ const S=(a,b)=>t>=a&&t<b;snow(t,S(3.2,6.4)||t>=21.6?1:S(8.8,13.6)?.7:0);
+ if(t<3.2){for(let i=0;i<5;i++){const on=t>=i*.4,f=on?1-.35*pr(t,i*.4,i*.4+.3):0;
+   document.querySelectorAll('.L'+i).forEach(e=>{e.style.background=on?`radial-gradient(circle at 50% 45%,#ff${f>.8?'9a8a':'5a48'},#E10600 55%,#a80400)`:'#0c0c0d';e.style.boxShadow=on?`0 0 ${60+60*f}px ${8+14*f}px rgba(225,6,0,.75)`:'inset 0 6px 14px #000'});
+   const w=$('w'+i),a=i*.4;w.style.opacity=t>=a&&t<a+.4&&t<2?1:0;w.style.transform=`scale(${L(1.22,1,ex(pr(t,a,a+.22)))})`;w.style.transformOrigin='0 50%'}
+  $('glow1').style.opacity=Math.min(5,Math.floor(t/.4)+1)/5;
+  $('full').style.opacity=t>=2?1:0;[...$('full').children].forEach((e,i)=>up(e,t,2+i*.07,.4));
+  const j=pr(t,2,3.2)**2*7;$('gantry').style.transform=`translate(${Math.sin(t*170)*j}px,${Math.cos(t*143)*j}px)`}
+ if(S(3.2,6.4)){flag('flag',t);const p=pr(t,3.2,3.65);$('logo2').style.transform=`scale(${L(1.9,1,ex(p))+.03*pr(t,3.6,6.4)})`;up('t2a',t,3.6);up('t2b',t,4.0);pop('t2c',t,4.4)}
+ if(S(6.4,8.8)){const b=t>=7.6;$('s3b').style.display=b?'block':'none';
+  $('n1').style.transform=`scale(${L(1.35,1,ex(pr(t,6.4,6.9)))})`;$('n2').style.transform=`scale(${L(1.35,1,ex(pr(t,7.6,8)))})`;up('s3a',t,6.55);up('s3b',t,7.65,.4)}
+ if(S(8.8,13.6)){const b=t>=10.8;$('fr').style.display=b?'none':'block';$('bk').style.display=b?'block':'none';
+  $('fr').style.transform=`scale(${L(1.0,1.14,pr(t,8.8,10.8))})`;$('bk').style.transform=`scale(${L(1.12,1,ex(pr(t,10.8,11.6)))+.0*t})`;
+  pop('g4',t,8.95);up('t4a',t,9.1);up('t4b',t,9.4)}
+ if(S(13.6,17.6)){const v=t>=15.6;$('ph').style.display=v?'none':'block';$('vd').style.display=v?'block':'none';
+  $('ph').style.transform=`scale(${L(1.14,1.02,ex(pr(t,13.6,15.6)))})`;
+  if(v){const n=Math.max(1,Math.min(180,Math.round(ON+(t-16)*30)));const s=`media/on/${String(n).padStart(4,'0')}.jpg`,e=$('vimg');if(e.getAttribute('src')!=s){e.src=s;await e.decode()}}
+  pop('g5',t,13.8);up('t5a',t,14);up('t5b',t,14.2)}
+ if(S(17.6,21.6)){$('bar6').style.transform=`translateY(${L(-900,0,ex(pr(t,17.6,18.2)))}px) rotate(-5deg)`;up('t6o',t,17.95);
+  const p=pr(t,18.1,18.5);$('pp').style.transform=`scale(${p?bk(p)*(1+.03*pr(t,18.5,21.6)):0}) rotate(${(1-ex(p))*-25}deg)`;up('t6a',t,18.4);pop('g6',t,18.8)}
+ if(t>=21.6){flag('flag7',t);$('logo7').style.transform=`scale(${L(1.6,1,ex(pr(t,21.6,22.1)))}) rotate(${Math.sin(t*1.5)}deg)`;up('t7a',t,22);up('t7b',t,22.4);up('r1',t,22.9);up('r2',t,23.1);$('r3').style.opacity=pr(t,23.4,23.8)}
+}
+const ON=26;
+</script></body></html>
