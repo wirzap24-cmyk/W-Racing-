@@ -32,7 +32,7 @@ chord=[(48,(60,64,67)),(48,(60,64,67)),(53,(60,65,69)),(55,(59,62,67))]
 t0=3.2;nb=int(round((24.8-t0)/b))
 for k in range(nb):
     u=t0+k*b
-    if 17.6-.01<=u<18.4-.01: 
+    if 12.8-.01<=u<13.6-.01: 
         put(mix,u,jing,.3);continue
     put(mix,u,kick,.85);put(mix,u+b/2,hat,.2,.2);put(mix,u,jing,.24,-.2);put(mix,u+b/2,jing,.18,.2)
     if k%2:put(mix,u,clap,.55)
@@ -51,11 +51,11 @@ for n,l in mel:
     put(mix,u,bell(n+12),.2,.15);put(mix,u,bell(n),.2,-.15);u+=l*b
 boom(24.8)
 for n in(60,64,67,72,84):put(mix,24.8,bell(n,1.6),.17)
-for h in(3.2,10.8,16.0,18.4,21.6):boom(h,.75)
+for h in(3.2,11.2,13.6,18.8,21.6):boom(h,.75)
 boom(7.6,.45)
-for w in(6.4,8.8,13.6,17.6,21.6):whoosh(w)
+for w in(6.4,8.8,12.8,16.8,21.6):whoosh(w)
 # allumage du phare
-t=T(.35);put(mix,16.0,np.sign(np.sin(2*np.pi*100*t))*np.exp(-t*12)*hp(nz(.35),2000),.3)
+t=T(.35);put(mix,11.2,np.sign(np.sin(2*np.pi*100*t))*np.exp(-t*12)*hp(nz(.35),2000),.3)
 g=np.ones(N)
 for k in range(nb):
     i=int((t0+k*b)*SR);m=int(SR*.3);g[i:i+m]=np.minimum(g[i:i+m],np.linspace(.25,1,m)[:len(g[i:i+m])])
