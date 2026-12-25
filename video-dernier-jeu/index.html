@@ -55,12 +55,13 @@ canvas{position:absolute;inset:0;pointer-events:none}
 </div>
 
 <div id="s6" class="s" style="background:#0A0A0B">
-  <div id="bar6" class="a" style="left:-200px;top:0;width:1500px;height:1010px;background:#E10600;transform-origin:0 0"></div>
-  <div id="pp" class="a" style="left:270px;top:400px;width:540px;height:540px;border-radius:50%;background:#fff">
-    <div class="a" style="inset:14px;border-radius:50%;overflow:hidden;background:#0c0c0c"><img src="media/partenaire.png" style="position:absolute;left:-19px;top:-19px;width:550px"></div></div>
+  <div id="bar6" class="a" style="left:-200px;top:0;width:1500px;height:900px;background:#E10600;transform-origin:0 0"></div>
+  <div id="pp" class="a" style="left:215px;top:375px;width:650px;height:650px">
+    <div class="f" style="border-radius:50%;background:#fff"></div>
+    <div class="a" style="inset:14px;border-radius:50%;overflow:hidden"><img src="media/partenaire.png" style="position:absolute;left:-6px;top:-8px;width:634px"></div>
+    <div class="a H" style="left:-20px;top:28px;width:690px;height:132px;line-height:132px;text-align:center;font-size:64px;background:#0A0A0B">Notre partenaire</div></div>
   <div id="t6o" class="H fit" data-w="920" style="top:235px"><span class="m"><i>Faisceau offert par</i></span></div>
-  <div id="t6a" class="H fit" data-w="920" style="top:1110px;text-transform:none"><span class="m"><i>@track_balou</i></span></div>
-  <div id="g6" class="a" style="left:80px;top:1290px"><span class="tag" style="background:#fff;color:#0A0A0B">Notre partenaire</span></div>
+  <div id="t6a" class="H fit" data-w="920" style="top:1130px;text-transform:none"><span class="m" style="padding-bottom:.25em"><i>@track_balou</i></span></div>
 </div>
 
 <div id="s7" class="s"><canvas id="flag7" width="1080" height="1920"></canvas>
@@ -128,7 +129,7 @@ async function render(t){
   if(v){const n=Math.max(1,Math.min(180,Math.round(ON+(t-16)*30)));const s=`media/on/${String(n).padStart(4,'0')}.jpg`,e=$('vimg');if(e.getAttribute('src')!=s){e.src=s;await e.decode()}}
   pop('g5',t,13.8);up('t5a',t,14);up('t5b',t,14.2)})(t+4.8)
  if(S(12.8,16.8))await(async t=>{$('bar6').style.transform=`translateY(${L(-900,0,ex(pr(t,17.6,18.2)))}px) rotate(-5deg)`;up('t6o',t,17.95);
-  const p=pr(t,18.1,18.5);$('pp').style.transform=`scale(${p?bk(p)*(1+.03*pr(t,18.5,21.6)):0}) rotate(${(1-ex(p))*-25}deg)`;up('t6a',t,18.4);pop('g6',t,18.8)})(t+4.8)
+  const p=pr(t,18.1,18.5);$('pp').style.transform=`scale(${p?bk(p)*(1+.03*pr(t,18.5,21.6)):0}) rotate(${(1-ex(p))*-25}deg)`;up('t6a',t,18.4)})(t+4.8)
  if(t>=21.6){flag('flag7',t);$('logo7').style.transform=`scale(${L(1.6,1,ex(pr(t,21.6,22.1)))}) rotate(${Math.sin(t*1.5)}deg)`;up('t7a',t,22);up('t7b',t,22.4);up('r1',t,22.9);up('r2',t,23.1);$('r3').style.opacity=pr(t,23.4,23.8)}
 }
 const ON=26;
