@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>Jeu du jour – devinette</title><style>
+body{margin:0;background:#0A0A0B;color:#fff;font-family:"Inter Display",Inter,sans-serif}
+#p{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0A0A0B}
+.st #p{height:1920px}
+canvas{position:absolute;inset:0}.sh{position:absolute;inset:0;background:linear-gradient(rgba(10,10,11,.45),rgba(10,10,11,.9) 34%,rgba(10,10,11,.96))}
+.in{position:absolute;inset:52px 64px 56px;display:flex;flex-direction:column;justify-content:space-between}
+.st .in{inset:235px 64px 300px}
+.H{font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.035em;word-spacing:.12em;line-height:.95;white-space:nowrap}
+.r{color:#E10600}.top{display:flex;align-items:center;justify-content:space-between}
+.top .H{font-size:98px}.top img{width:310px}
+.st .top .H{font-size:100px}
+.q{background:#fff;color:#0A0A0B;padding:38px 44px 40px;font-weight:700;font-size:39px;line-height:1.36;letter-spacing:-.012em}
+.q .t{display:inline-block;background:#E10600;color:#fff;font-size:40px;padding:12px 22px 11px;margin:-62px 0 24px;letter-spacing:-.02em}
+.q .w{font-size:84px;margin-top:22px}
+.st .q{font-size:42px;padding:46px 44px}
+.l{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.c{position:relative;height:370px;overflow:hidden;background:#141416}.st .c{height:450px}
+.c img{position:absolute}.c:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(10,10,11,.95) 76%)}
+.c div{position:absolute;z-index:1;left:22px;bottom:20px}.c b{display:inline-block;background:#E10600;font-size:32px;padding:8px 14px;margin-bottom:12px}
+.c .n{font-size:42px;line-height:1.02}.c small{display:block;font-weight:600;font-size:25px;margin-top:8px;color:#e4e4e7;min-height:30px}
+.f{font-weight:700;font-size:32px}
+</style><div id="p"><canvas id="c" width="1080" height="1920"></canvas><div class="sh"></div><div class="in">
+<div class="top"><div class="H">Dernier<br><span class="r">jeu du jour</span></div><img src="../media/logo-noel.png"></div>
+<div class="q"><span class="t H">La devinette</span><br>Sans moi, ton moteur serre.<br>Avec trop de moi, il claque.<br>On me mesure au centième,<br>et pourtant je suis vide.<br>Ce soir je suis le dernier, et tu es déjà dedans.<div class="H w">Qui suis-je ?</div></div>
+<div class="l"><div class="c"><img src="../media/faisceau.jpg" style="width:466px;left:0;top:-128px"><div><b class="H">1er</b><span class="H n" style="display:block">Un faisceau<br>électrique</span><small>Offert par @track_balou</small></div></div>
+<div class="c"><img src="../media/back.png" style="width:500px;left:-10px;top:-8px"><div><b class="H">2e</b><span class="H n" style="display:block">Un pull de Noël<br>personnalisé</span><small>WR Racing</small></div></div></div>
+<div class="f">@wr_racing.officiel</div></div></div>
+<script>
+if(location.hash=='#story')document.body.className='st';
+const c=document.getElementById('c').getContext('2d'),q=135,t=1.1,L=(a,b,p)=>a+(b-a)*p;
+const P=(u,v)=>[u+Math.sin(v*.004+t*2)*22-60,v+Math.sin(u*.0062-t*4.2+v*.0016)*62-u*.12+60];
+for(let i=-1;i<10;i++)for(let j=-1;j<16;j++)for(let k=0;k<9;k++){const u=i*q+k*q/9,v=j*q,s=.5+.5*Math.cos((u+q/18)*.0062-t*4.2+v*.0016),b=(i+j)&1?L(120,255,s)|0:L(8,38,s)|0;
+c.fillStyle=`rgb(${b},${b},${b})`;c.beginPath();[[u,v],[u+q/9+1,v],[u+q/9+1,v+q+1],[u,v+q+1]].forEach((z,m)=>{const[x,y]=P(...z);m?c.lineTo(x,y):c.moveTo(x,y)});c.fill()}
+let a=7;const R=()=>(a=a*16807%2147483647)/2147483647;c.fillStyle='#fff';for(let i=0;i<110;i++){c.globalAlpha=.3+R()*.6;c.beginPath();c.arc(R()*1080,R()*1920,1.5+R()*4,0,7);c.fill()}
+</script></html>
