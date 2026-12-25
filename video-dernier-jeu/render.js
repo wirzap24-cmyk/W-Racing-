@@ -6,5 +6,5 @@ await p.goto('file://'+path.join(__dirname,'index.html'));await p.evaluate(()=>i
 const D=await p.evaluate(()=>DURATION),n=Math.round(D*fps);let J;
 if(sel&&sel.includes('/')){const[k,m]=sel.split('/').map(Number);J=[...Array(n).keys()].filter(i=>i%m==k&&i>=from&&i<=to).map(i=>[i,i/fps])}
 else J=sel.split(',').map((t,i)=>[i,+t]);
-for(const[i,t]of J){await p.evaluate(t=>render(t),t);await p.screenshot({path:`${out}/${String(i).padStart(5,'0')}.jpg`,type:'jpeg',quality:93})}
+for(const[i,t]of J){await p.evaluate(t=>render(t*VIT),t);await p.screenshot({path:`${out}/${String(i).padStart(5,'0')}.jpg`,type:'jpeg',quality:93})}
 await b.close()})()
