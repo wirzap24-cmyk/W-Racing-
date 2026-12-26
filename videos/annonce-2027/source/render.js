@@ -1,0 +1,7 @@
+const{chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');
+const D=__dirname,mode=process.argv[2],v=process.argv[3];
+(async()=>{const s=http.createServer((q,r)=>{fs.readFile(path.join(D,decodeURIComponent(q.url.split('?')[0])),(e,b)=>{if(e){r.writeHead(404);r.end()}else{r.writeHead(200,q.url.endsWith('html')?{'content-type':'text/html; charset=utf-8'}:{});r.end(b)}})}).listen(0,'127.0.0.1');await new Promise(r=>s.on('listening',r));
+const b=await chromium.launch();const open=async()=>{const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(`http://127.0.0.1:${s.address().port}/v.html`);await p.evaluate(()=>window.ready);return p};
+if(mode=='s'){const p=await open();fs.mkdirSync(D+'/st',{recursive:true});for(const f of fs.readdirSync(D+'/st'))if(f[0]==v)fs.unlinkSync(D+'/st/'+f);let i=0;for(const t of process.argv[4].split(',')){fs.writeFileSync(`${D}/st/${v}${String(i++).padStart(2,'0')}.jpg`,Buffer.from(await p.evaluate(([v,f])=>go(v,f),[v,Math.round(t*30)]),'base64'))}}
+else{const N=Math.round({A:14,B:15.5,C:15}[v]*30),dir=D+'/fr'+v;fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir);let n=0;const t0=Date.now();await Promise.all([0,1,2,3].map(async()=>{const p=await open();while(n<N){const f=n++;fs.writeFileSync(`${dir}/${String(f).padStart(4,'0')}.jpg`,Buffer.from(await p.evaluate(([v,f])=>go(v,f),[v,f]),'base64'))}}));console.log(v,N,(Date.now()-t0)/1000+'s')}
+await b.close();s.close()})()

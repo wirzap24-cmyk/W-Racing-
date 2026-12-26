@@ -14,3 +14,8 @@ android/
 *.p12
 *.key
 *.mobileprovision
+
+# Vidéos générées
+videos/**/*.mp4
+videos/**/*.wav
+videos/**/source/fr*/
